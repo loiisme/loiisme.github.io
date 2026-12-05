@@ -15,15 +15,108 @@ header{padding:22px 0 15px}
 .brand-text .part1{color:#ffffff;text-shadow:0 0 12px rgba(255,255,255,0.4)}
 .brand-text .part2{color:#ffc55c;text-shadow:0 0 12px rgba(255,197,92,0.5)}
 .brand-text .part3{color:#80e8f3;text-shadow:0 0 12px rgba(128,232,243,0.5)}
-.hero{padding:30px 0 25px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--cyan);font-weight:850}.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:9px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
+.hero{padding:30px 0 25px}
+
+/* Slogan điểm nhấn */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  letter-spacing:1.4px;
+  font-weight:900;
+  text-transform:uppercase;
+  padding:7px 15px;
+  border-radius:999px;
+  color:#ffffff;
+  background:linear-gradient(90deg,rgba(14,165,233,0.28),rgba(139,92,246,0.28),rgba(245,158,11,0.24));
+  border:1px solid rgba(128,232,243,0.55);
+  box-shadow:0 0 18px rgba(128,232,243,0.2),inset 0 1px 0 rgba(255,255,255,0.28);
+  text-shadow:0 1px 8px rgba(128,232,243,0.45)
+}
+.eyebrow::before{
+  content:"✦";
+  color:#ffc55c;
+  font-size:13px;
+  text-shadow:0 0 8px rgba(255,197,92,0.8)
+}
+
+.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:12px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
 .catalog{margin:18px 0 34px;padding:20px;border:1px solid #354966;border-radius:25px;background:linear-gradient(150deg,#1b273a,#111a2b);box-shadow:0 20px 70px #0005}
 .catalog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.catalog-head h2{font-size:23px;margin:0}
-.category{margin-top:22px}
-.category-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;font-size:clamp(16px,2.4vw,20px);font-weight:800;color:#ffffff;padding:14px 18px;border-radius:20px;position:relative;overflow:hidden;text-shadow:0 1px 4px #00000045;transition:transform .2s ease,box-shadow .2s ease}
-.category-title--os4{background:linear-gradient(180deg,#4886ff 0%,#2663eb 58%,#1b4ec4 100%);border:1px solid #7fb0ff;box-shadow:inset 0 2px 1px #ffffff55,inset 0 -3px 2px #0f328788,0 8px 22px #0a256670}
-.category-title--os3{background:linear-gradient(180deg,#25997d 0%,#157560 58%,#0e5949 100%);border:1px solid #59d4b6;box-shadow:inset 0 2px 1px #ffffff45,inset 0 -3px 2px #07382e88,0 8px 22px #06382d70}
-.category-title--bonus{background:linear-gradient(180deg,#7c5cff 0%,#5838d9 58%,#3e24ab 100%);border:1px solid #a894ff;box-shadow:inset 0 2px 1px #ffffff50,inset 0 -3px 2px #26127888,0 8px 22px #21106670}
-.os-badge{font-size:11px;padding:5px 11px;border-radius:99px;background:#ffffff24;color:#ffffff;border:1px solid #ffffff48;box-shadow:inset 0 1px 0 #ffffff35;letter-spacing:.5px;font-weight:800;white-space:nowrap}
+.category{margin-top:24px}
+
+/* 3 thanh tiêu đề danh mục nổi bật tách biệt rõ rệt với theme */
+.category-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 14px;
+  font-size:clamp(16px,2.4vw,20px);
+  font-weight:900;
+  letter-spacing:.25px;
+  color:#ffffff;
+  padding:15px 18px 15px 22px;
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+  text-shadow:0 2px 6px rgba(0,0,0,0.45);
+  transition:transform .2s ease,box-shadow .2s ease
+}
+.category-title::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:7px;
+  background:#ffffff;
+  box-shadow:0 0 12px rgba(255,255,255,0.8)
+}
+.category-title::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,0.16) 45%,transparent 75%);
+  pointer-events:none
+}
+.category-title--os4{
+  background:linear-gradient(95deg,#1d4ed8 0%,#2563eb 52%,#06b6d4 100%);
+  border:1.5px solid #93c5fd;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,0.45),0 10px 24px rgba(14,116,144,0.45)
+}
+.category-title--os4::before{background:#a5f3fc;box-shadow:0 0 14px #67e8f9}
+
+.category-title--os3{
+  background:linear-gradient(95deg,#047857 0%,#059669 52%,#10b981 100%);
+  border:1.5px solid #6ee7b7;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,0.42),0 10px 24px rgba(5,150,105,0.42)
+}
+.category-title--os3::before{background:#fde047;box-shadow:0 0 14px #facc15}
+
+.category-title--bonus{
+  background:linear-gradient(95deg,#6d28d9 0%,#9333ea 52%,#db2777 100%);
+  border:1.5px solid #f0abfc;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,0.45),0 10px 24px rgba(147,51,234,0.45)
+}
+.category-title--bonus::before{background:#fda4af;box-shadow:0 0 14px #fb7185}
+
+.os-badge{
+  position:relative;
+  z-index:1;
+  font-size:11px;
+  padding:5px 12px;
+  border-radius:99px;
+  background:rgba(9,14,27,0.38);
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,0.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 2px 8px rgba(0,0,0,0.25);
+  letter-spacing:.7px;
+  font-weight:900;
+  white-space:nowrap
+}
+
 .theme-list{display:grid;gap:12px}
 .theme-row{min-height:84px;padding:12px 16px;border:1.5px solid #ffffff3b;border-radius:20px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;background:linear-gradient(95deg,rgba(86,62,118,.94),rgba(58,54,108,.94) 55%,rgba(44,68,120,.94));box-shadow:inset 0 1px 0 #ffffff29,0 8px 20px #00000045;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .theme-row:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 22%,#ffffff10 48%,transparent 74%);pointer-events:none}
@@ -67,7 +160,7 @@ footer{text-align:center;padding:6px 0 25px;color:#8493aa;font-size:12px}
 .slider-dot.active{background:var(--cyan);transform:scale(1.2)}
 .dialog-note{color:var(--muted);font-size:13px;margin:12px 2px 2px}
 
-@media(max-width:540px){.catalog{padding:15px;border-radius:21px}.category-title{padding:12px 14px;border-radius:16px}.theme-row{padding:11px 12px;gap:10px;min-height:74px;border-radius:17px}.theme-icon{width:38px;height:38px;flex-basis:38px;font-size:17px}.theme-name{font-size:14.5px}.theme-desc{font-size:12px}.rank-badge,.preview-btn{font-size:12px;padding:7px 10px;border-radius:10px}.catalog-head h2{font-size:20px}.slide-item{min-height:220px}}
+@media(max-width:540px){.catalog{padding:15px;border-radius:21px}.category-title{padding:12px 14px 12px 18px;border-radius:16px}.theme-row{padding:11px 12px;gap:10px;min-height:74px;border-radius:17px}.theme-icon{width:38px;height:38px;flex-basis:38px;font-size:17px}.theme-name{font-size:14.5px}.theme-desc{font-size:12px}.rank-badge,.preview-btn{font-size:12px;padding:7px 10px;border-radius:10px}.catalog-head h2{font-size:20px}.slide-item{min-height:220px}}
 </style>
 <style>
 /* Donate panel */
@@ -106,16 +199,16 @@ footer{text-align:center;padding:6px 0 25px;color:#8493aa;font-size:12px}
   <div class="brand">
     <div class="logo">LN</div>
     <div class="brand-text">
-      <span class="part1">LỢI</span>
-      <span class="part2">NGUYỄN</span>
+      <span class="part1">Lợi</span>
+      <span class="part2">Nguyễn</span>
       <span class="part3">THEME</span>
     </div>
   </div>
 </header>
-<section class="hero"><div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA</div><h1>Chọn theme phù hợp<br><span style="color:var(--cyan)">cho thiết bị Xiaomi của bạn</span></h1><p>Xem trước thông tin, xếp hạng và ảnh demo từng theme trước khi liên hệ đặt mua. Chọn đúng phiên bản hệ điều hành để hạn chế lỗi tương thích.</p></section>
+<section class="hero"><div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA</div><h1>Chọn theme phù hợp<br><span style="color:var(--cyan)">cho thiết bị Xiaomi của bạn</span></h1><p>"VÌ CỘNG ĐỒNG" nên bên mình đang có chương trình khuyến mãi khi mua Theme bên mình chỉ 50k thì không chỉ nhận Full theme cho từng OS bên mình đang phát hành mà còn được TẶNG KÈM FREE 2 Theme được quảng cáo Việt Hóa tới 100% của Tool X nào đó đang được bán với giá 79k/1 Theme :))</p></section>
 
 <main class="catalog">
- <div class="catalog-head"><h2>Danh mục chủ đề</h2><span style="font-size:25px;color:#cbd5e1">✦</span></div>
+ <div class="catalog-head"><h2>Danh mục chủ đề</h2><span style="font-size:25px;color:#cbd5e1">💎</span></div>
  <section class="category"><h3 class="category-title category-title--os4"><span>Theme dành cho HyperOS 4</span> <span class="os-badge">OS 4</span></h3><div class="theme-list" id="os4"></div></section>
  <section class="category"><h3 class="category-title category-title--os3"><span>Theme dành cho HyperOS 3</span> <span class="os-badge">OS 3</span></h3><div class="theme-list" id="os3"></div></section>
  <section class="category"><h3 class="category-title category-title--bonus"><span>THEME TẶNG KÈM OS4+OS3</span> <span class="os-badge">FREE</span></h3><div class="theme-list" id="bonus"></div></section>
@@ -131,7 +224,7 @@ footer{text-align:center;padding:6px 0 25px;color:#8493aa;font-size:12px}
   </div>
   <div class="donate-info">
     <div class="donate-details">
-      <h2 class="donate-title">DONATE ỦNG HỘ</h2>
+      <h2 class="donate-title">TT NGÂN HÀNG</h2>
       <span class="donate-bank">Techcombank</span>
       <div class="donate-account">19030390259015</div>
       <div class="donate-holder">NGUYEN DUC LOI</div>
@@ -171,47 +264,47 @@ const THEMES = {
  os4: [
   {
    name:"THEME_MTZOS4_kính lỏng.mtz",
-   desc:"Mô tả cho THEME_MTZOS4_kính lỏng.mtz — nhập nội dung mô tả của bạn tại đây.",
-   rank:"Hạng : S",
-   icon:"✦"
+   desc:"Việt hóa đầy đủ, giữ lại kính lỏng mặc định của máy.",
+   rank:"Hạng : A",
+   icon:"👑"
   },
   {
    name:"THEME_VHOS4_Dark Icon.mtz",
-   desc:"Mô tả cho THEME_VHOS4_Dark Icon.mtz — nhập nội dung mô tả của bạn tại đây.",
+   desc:"Việt hóa đầy đủ, thêm Dark Icon.",
    rank:"Hạng : A",
-   icon:"◈"
+   icon:"👑"
   },
   {
    name:"THEME_VHOS4_Thường.mtz",
-   desc:"Mô tả cho THEME_VHOS4_Thường.mtz — nhập nội dung mô tả của bạn tại đây.",
+   desc:"Việt hóa đầy đủ, thêm Âm lịch thanh trạng thái.",
    rank:"Hạng : A",
-   icon:"❖"
+   icon:"👑"
   }
  ],
  os3: [
   {
    name:"THEME_VHPremium_AL_Official.mtz",
-   desc:"Mô tả cho THEME_VHPremium_AL_Official.mtz — nhập nội dung mô tả của bạn tại đây.",
+   desc:"Việt hóa đầy đủ nhất, giao diện đẹp, thêm âm lịch thanh trạng thái.",
    rank:"Hạng : S",
-   icon:"◇"
+   icon:"👑"
   },
   {
    name:"THEMEVH_Bản Tối Giản.mtz",
-   desc:"Mô tả cho THEMEVH_Bản Tối Giản.mtz — nhập nội dung mô tả của bạn tại đây.",
-   rank:"Hạng : A",
-   icon:"♧"
+   desc:"Việt hóa đầy đủ, giao diện tối giản.",
+   rank:"Hạng : B",
+   icon:"👑"
   },
   {
    name:"THEMEVH_Standard Version.mtz",
-   desc:"Mô tả cho THEMEVH_Standard Version.mtz — nhập nội dung mô tả của bạn tại đây.",
-   rank:"Hạng : B",
-   icon:"✿"
+   desc:"Việt hóa đầy đủ, giao diện đẹp.",
+   rank:"Hạng : A",
+   icon:"👑"
   }
  ],
  bonus: [
   {
    name:"Viet-hoa-Duo.mtz",
-   desc:"Mô tả cho Viet-hoa-Duo.mtz — nhập nội dung mô tả của bạn tại đây.",
+   desc:"Giao diện tối giản, Việt hóa 99% (theo lời QC).",
    icon:"🎁",
    previews:[
     "viet-hoa-duo-1.jpg",
@@ -221,8 +314,8 @@ const THEMES = {
   },
   {
    name:"Viet_Hoa_iOS_27_Duo.mtz",
-   desc:"Mô tả cho Viet_Hoa_iOS_27_Duo.mtz — nhập nội dung mô tả của bạn tại đây.",
-   icon:"✨",
+   desc:"Giao diện iOS đẹp, Việt hóa 100% (theo lời QC).",
+   icon:"🎁",
    previews:[
     "viet-hoa-ios-27-duo-1.jpg",
     "viet-hoa-ios-27-duo-2.jpg",
@@ -243,7 +336,7 @@ function renderList(id,items,mode){
   const rightSide = mode === "preview"
    ? `<button class="preview-btn" type="button" data-os="${id}" data-index="${i}">Xem trước</button>`
    : `<div class="rank-badge">${escapeHtml(t.rank||"Hạng : S")}</div>`;
-  return `<article class="theme-row"><div class="theme-icon">${escapeHtml(t.icon||"✦")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-desc">${escapeHtml(t.desc||"")}</div></div>${rightSide}</article>`;
+  return `<article class="theme-row"><div class="theme-icon">${escapeHtml(t.icon||"👑")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-desc">${escapeHtml(t.desc||"")}</div></div>${rightSide}</article>`;
  }).join("");
 
  if(mode === "preview"){
