@@ -11,7 +11,7 @@
 header{padding:22px 0 15px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.4px;font-size:18px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#07111e;background:linear-gradient(135deg,var(--cyan),#8ca2ff);font-weight:950}
 .hero{padding:30px 0 25px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--cyan);font-weight:850}.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:9px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
 .catalog{margin:18px 0 34px;padding:20px;border:1px solid #354966;border-radius:25px;background:linear-gradient(150deg,#1b273a,#111a2b);box-shadow:0 20px 70px #0005}
-.catalog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.catalog-head h2{font-size:23px;margin:0}.close-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#34445d,#182338);border:1px solid #63738c;color:#fff;font-size:23px}
+.catalog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.catalog-head h2{font-size:23px;margin:0}
 .category{margin-top:22px}
 .category-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;font-size:clamp(16px,2.4vw,20px);font-weight:800;color:#ffffff;padding:14px 18px;border-radius:20px;position:relative;overflow:hidden;text-shadow:0 1px 4px #00000045;transition:transform .2s ease,box-shadow .2s ease}
 .category-title--os4{background:linear-gradient(180deg,#4886ff 0%,#2663eb 58%,#1b4ec4 100%);border:1px solid #7fb0ff;box-shadow:inset 0 2px 1px #ffffff55,inset 0 -3px 2px #0f328788,0 8px 22px #0a256670}
@@ -28,55 +28,55 @@ header{padding:22px 0 15px}.brand{display:flex;align-items:center;gap:12px;font-
 .theme-info{min-width:0;flex:1;position:relative;z-index:1}
 .theme-name{font-size:clamp(15px,2.2vw,17.5px);font-weight:750;letter-spacing:.1px;overflow-wrap:anywhere;color:#ffffff;text-shadow:0 1px 4px #00000040}
 .theme-desc{font-size:13px;color:#e6eef8d9;margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
-.preview-btn{border:1px solid rgba(114,226,154,.45);background:rgba(29,112,64,.82);color:#9bf5b9;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;position:relative;z-index:1;box-shadow:inset 0 1px 0 #ffffff22,0 3px 9px #00000035;transition:background .2s ease,transform .2s ease}
-.preview-btn:hover{background:rgba(36,136,78,.95);color:#c7ffd9}
-.preview-btn:active,.contact-btn:active{transform:scale(.98)}
+.rank-badge{border:1px solid rgba(114,226,154,.45);background:rgba(29,112,64,.82);color:#9bf5b9;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:800;white-space:nowrap;position:relative;z-index:1;box-shadow:inset 0 1px 0 #ffffff22,0 3px 9px #00000035;letter-spacing:.2px}
 .empty-preview{padding:28px 16px;text-align:center;border:1px dashed #60718c;border-radius:15px;color:var(--muted);background:#0b1423}
 .contact-panel{margin:28px 0 35px;padding:23px;border-radius:22px;border:1px solid #3c5977;background:linear-gradient(115deg,#18364b,#29264d);text-align:center}.contact-panel h2{margin:0 0 5px}.contact-panel p{margin:0 0 16px;color:#c2ccdc}.contact-btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,#2aabee,#167bb4);color:white;padding:13px 21px;border-radius:13px;font-weight:900;text-decoration:none;box-shadow:0 8px 24px #0004}
+.contact-btn:active{transform:scale(.98)}
 footer{text-align:center;padding:0 0 25px;color:#8493aa;font-size:12px}
-.modal{display:none;position:fixed;inset:0;z-index:20;background:#02050bd9;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{width:min(760px,100%);max-height:92vh;overflow:auto;background:#111d30;border:1px solid #526783;border-radius:22px;padding:17px;box-shadow:0 25px 90px #000b}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog-head h3{margin:0;font-size:20px}.x{border:0;background:#293b56;color:white;border-radius:10px;padding:8px 12px;font-size:17px}.gallery{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shot{min-height:240px;border-radius:14px;border:1px solid #405878;background:linear-gradient(145deg,#253f63,#111a2c);display:grid;place-items:center;overflow:hidden}.shot img{width:100%;height:100%;max-height:520px;object-fit:contain;display:block}.shot-placeholder{padding:20px;text-align:center;color:#c5d3e8}.shot-placeholder b{display:block;font-size:25px;color:var(--cyan);margin-bottom:6px}.dialog-note{color:var(--muted);font-size:13px;margin:12px 2px 2px}
-@media(max-width:540px){.catalog{padding:15px;border-radius:21px}.category-title{padding:12px 14px;border-radius:16px}.theme-row{padding:11px 12px;gap:10px;min-height:74px;border-radius:17px}.theme-icon{width:38px;height:38px;flex-basis:38px;font-size:17px}.theme-name{font-size:14.5px}.theme-desc{font-size:12px}.preview-btn{font-size:12px;padding:7px 10px;border-radius:10px}.gallery{grid-template-columns:1fr}.shot{min-height:200px}.catalog-head h2{font-size:20px}}
+@media(max-width:540px){.catalog{padding:15px;border-radius:21px}.category-title{padding:12px 14px;border-radius:16px}.theme-row{padding:11px 12px;gap:10px;min-height:74px;border-radius:17px}.theme-icon{width:38px;height:38px;flex-basis:38px;font-size:17px}.theme-name{font-size:14.5px}.theme-desc{font-size:12px}.rank-badge{font-size:12px;padding:7px 10px;border-radius:10px}.catalog-head h2{font-size:20px}}
 </style>
 <style>
 /* Donate panel */
-.donate-card{width:min(100%,720px);margin:18px auto 26px;padding:16px 20px;border:1px solid #344765;border-radius:25px;background:#10182b;box-shadow:0 12px 38px #0004;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:stretch;gap:clamp(18px,3vw,30px)}
-.donate-left{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:12px}
-.donate-qr-frame{width:min(100%,150px);aspect-ratio:1;background:#fff;border:3px solid #e9eef7;border-radius:17px;padding:6px;box-shadow:0 3px 10px #0003}
+.donate-card{width:min(100%,720px);margin:18px auto 26px;padding:18px 22px;border:1px solid #344765;border-radius:25px;background:#10182b;box-shadow:0 12px 38px #0004;display:grid;grid-template-columns:156px minmax(0,1fr);align-items:center;gap:clamp(18px,3.2vw,32px)}
+.donate-left{display:flex;flex-direction:column;align-items:center;gap:10px}
+.donate-qr-frame{width:156px;aspect-ratio:1;background:#fff;border:3px solid #e9eef7;border-radius:17px;padding:6px;box-shadow:0 3px 10px #0003}
 .donate-qr-frame img{width:100%;height:100%;object-fit:contain;display:block}
 .donate-download,.donate-copy{min-height:42px;border:1px solid #3d5275;border-radius:13px;background:#1a2944;color:#91bfff;font:750 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,Arial;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff12,0 3px 9px #0002;transition:background .2s,transform .2s}
+.donate-download{width:156px}
 .donate-download:hover,.donate-copy:hover{background:#223653}
 .donate-download:active,.donate-copy:active{transform:scale(.98)}
-.donate-info{text-align:right;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:12px}
+.donate-info{min-height:100%;text-align:right;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:14px}
 .donate-details{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.donate-title{color:#ff704e;font-size:clamp(19px,2.8vw,27px);line-height:1.15;font-weight:850;letter-spacing:.2px;margin:0 0 4px;text-transform:uppercase}
-.donate-bank{display:inline-block;background:#103c2c;color:#75e8a9;border-radius:999px;padding:4px 15px;font-size:16px;font-weight:850}
-.donate-account{font-size:clamp(20px,3vw,27px);font-weight:850;letter-spacing:.7px;line-height:1.2}
-.donate-holder{font-size:clamp(15px,2.2vw,20px);color:#aab4c7;font-weight:450;letter-spacing:.3px;margin-top:1px}
-.donate-copy{align-self:flex-end}
+.donate-title{color:#ff704e;font-size:clamp(19px,2.8vw,26px);line-height:1.15;font-weight:850;letter-spacing:.2px;margin:0 0 2px;text-transform:uppercase}
+.donate-bank{display:inline-block;background:#103c2c;color:#75e8a9;border-radius:999px;padding:4px 15px;font-size:15px;font-weight:850}
+.donate-account{font-size:clamp(20px,3vw,26px);font-weight:850;letter-spacing:.7px;line-height:1.2;color:#f5f7fc}
+.donate-holder{font-size:clamp(14px,2vw,18px);color:#aab4c7;font-weight:500;letter-spacing:.4px}
+.donate-copy{min-width:156px;margin-top:2px}
 @media(max-width:540px){
-  .donate-card{width:100%;grid-template-columns:112px minmax(0,1fr);padding:13px 11px;border-radius:20px;gap:12px}
-  .donate-left{gap:10px}
-  .donate-qr-frame{width:112px;border-radius:14px;padding:5px}
-  .donate-download,.donate-copy{min-height:38px;padding:8px 10px;font-size:12px;border-radius:11px}
+  .donate-card{width:100%;grid-template-columns:114px minmax(0,1fr);padding:14px 12px;border-radius:20px;gap:14px}
+  .donate-left{gap:9px}
+  .donate-qr-frame{width:114px;border-radius:14px;padding:5px}
+  .donate-download{width:114px;min-height:38px;padding:8px 8px;font-size:12px;border-radius:11px}
+  .donate-copy{min-width:114px;min-height:38px;padding:8px 10px;font-size:12px;border-radius:11px}
   .donate-info{gap:10px}
   .donate-details{gap:5px}
-  .donate-title{font-size:clamp(16px,4vw,21px)}
-  .donate-bank{font-size:13px;padding:4px 11px}
-  .donate-account{font-size:clamp(15px,3.8vw,20px);letter-spacing:0}
-  .donate-holder{font-size:clamp(12px,3vw,15px)}
+  .donate-title{font-size:clamp(16px,4vw,20px)}
+  .donate-bank{font-size:12.5px;padding:3px 11px}
+  .donate-account{font-size:clamp(15px,3.8vw,19px);letter-spacing:.3px}
+  .donate-holder{font-size:clamp(12px,3vw,14px)}
 }
 </style></head>
 <body>
 <div class="wrap">
 <header><div class="brand"><div class="logo">LN</div><span>LỢI NGUYỄN THEME</span></div></header>
-<section class="hero"><div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA</div><h1>Chọn theme phù hợp<br><span style="color:var(--cyan)">cho thiết bị Xiaomi của bạn</span></h1><p>Xem trước giao diện từng theme trước khi liên hệ đặt mua. Chọn đúng phiên bản hệ điều hành để hạn chế lỗi tương thích.</p></section>
+<section class="hero"><div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA</div><h1>Chọn theme phù hợp<br><span style="color:var(--cyan)">cho thiết bị Xiaomi của bạn</span></h1><p>Xem trước thông tin và xếp hạng từng theme trước khi liên hệ đặt mua. Chọn đúng phiên bản hệ điều hành để hạn chế lỗi tương thích.</p></section>
 
 <section class="donate-card" aria-label="Donate ủng hộ">
   <div class="donate-left">
     <div class="donate-qr-frame">
-      <img src="images/qr-techcombank.png" alt="Mã QR chuyển khoản Techcombank của Nguyễn Đức Lợi">
+      <img src="images/designer_donation_qr.png" alt="Mã QR chuyển khoản Techcombank của Nguyễn Đức Lợi">
     </div>
-    <a class="donate-download" href="images/qr-techcombank.png" download="QR-Techcombank-Nguyen-Duc-Loi.png">Tải xuống QR</a>
+    <a class="donate-download" href="images/designer_donation_qr.png" download="designer_donation_qr.png">Tải xuống QR</a>
   </div>
   <div class="donate-info">
     <div class="donate-details">
@@ -97,62 +97,54 @@ footer{text-align:center;padding:0 0 25px;color:#8493aa;font-size:12px}
 <section class="contact-panel"><h2>Liên hệ mua Theme</h2><p>Muốn mua theme hoặc cần tư vấn phiên bản tương thích? Nhắn trực tiếp cho Lợi Nguyễn qua Telegram.</p><a class="contact-btn" href="https://t.me/loiisme" target="_blank" rel="noopener">✈ Nhắn Telegram @loiisme</a></section>
 <footer>© <span id="year"></span> Lợi Nguyễn Theme · Xiaomi & HyperOS</footer>
 </div>
-<div class="modal" id="previewModal"><div class="dialog"><div class="dialog-head"><h3 id="modalTitle">Xem trước theme</h3><button class="x" id="closeModal">✕</button></div><div class="gallery" id="gallery"></div><p class="dialog-note">Ảnh xem trước chỉ mang tính minh họa giao diện. Hãy kiểm tra phiên bản HyperOS và thiết bị tương thích trước khi mua.</p></div></div>
 <script>
 /*
  * CẬP NHẬT DANH SÁCH:
  * Mỗi theme gồm:
  * - name: tên hiển thị / tên file theme
  * - desc: phần mô tả nằm ngay dưới tên theme (tùy chỉnh văn bản tự do tại đây)
- * - version: phiên bản hệ điều hành
+ * - rank: phần xếp hạng hiển thị ở khung bên phải, ví dụ: "Hạng : S"
  * - icon: biểu tượng trong khung tròn bên trái
- * - previews: mảng đường dẫn ảnh xem trước, ví dụ ["images/anh1.jpg","images/anh2.jpg"]
  */
 const THEMES = {
  os4: [
   {
    name:"THEME_MTZOS4_kính lỏng.mtz",
    desc:"Mô tả cho THEME_MTZOS4_kính lỏng.mtz — nhập nội dung mô tả của bạn tại đây.",
-   version:"HyperOS 4",
-   icon:"✦",
-   previews:[]
+   rank:"Hạng : S",
+   icon:"✦"
   },
   {
    name:"THEME_VHOS4_Dark Icon.mtz",
    desc:"Mô tả cho THEME_VHOS4_Dark Icon.mtz — nhập nội dung mô tả của bạn tại đây.",
-   version:"HyperOS 4",
-   icon:"◈",
-   previews:[]
+   rank:"Hạng : A",
+   icon:"◈"
   },
   {
    name:"THEME_VHOS4_Thường.mtz",
    desc:"Mô tả cho THEME_VHOS4_Thường.mtz — nhập nội dung mô tả của bạn tại đây.",
-   version:"HyperOS 4",
-   icon:"❖",
-   previews:[]
+   rank:"Hạng : A",
+   icon:"❖"
   }
  ],
  os3: [
   {
    name:"THEME_VHPremium_AL_Official.mtz",
    desc:"Mô tả cho THEME_VHPremium_AL_Official.mtz — nhập nội dung mô tả của bạn tại đây.",
-   version:"HyperOS 3",
-   icon:"◇",
-   previews:[]
+   rank:"Hạng : S",
+   icon:"◇"
   },
   {
    name:"THEMEVH_Bản Tối Giản.mtz",
    desc:"Mô tả cho THEMEVH_Bản Tối Giản.mtz — nhập nội dung mô tả của bạn tại đây.",
-   version:"HyperOS 3",
-   icon:"♧",
-   previews:[]
+   rank:"Hạng : A",
+   icon:"♧"
   },
   {
    name:"THEMEVH_Standard Version.mtz",
    desc:"Mô tả cho THEMEVH_Standard Version.mtz — nhập nội dung mô tả của bạn tại đây.",
-   version:"HyperOS 3",
-   icon:"✿",
-   previews:[]
+   rank:"Hạng : B",
+   icon:"✿"
   }
  ]
 };
@@ -160,23 +152,9 @@ const $=s=>document.querySelector(s);
 function renderList(id,items){
  const el=document.getElementById(id);
  if(!items.length){el.innerHTML='<div class="empty-preview">Danh mục đang được cập nhật.</div>';return}
- el.innerHTML=items.map((t,i)=>`<article class="theme-row"><div class="theme-icon">${escapeHtml(t.icon||"✦")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-desc">${escapeHtml(t.desc||"")}</div></div><button class="preview-btn" data-os="${id}" data-index="${i}">Xem trước</button></article>`).join("");
- el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>openPreview(THEMES[b.dataset.os][Number(b.dataset.index)])));
+ el.innerHTML=items.map(t=>`<article class="theme-row"><div class="theme-icon">${escapeHtml(t.icon||"✦")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-desc">${escapeHtml(t.desc||"")}</div></div><div class="rank-badge">${escapeHtml(t.rank||"Hạng : S")}</div></article>`).join("");
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openPreview(theme){
- $("#modalTitle").textContent=theme.name+" — Xem trước";
- const gallery=$("#gallery");
- if(theme.previews&&theme.previews.length){
-  gallery.innerHTML=theme.previews.map(src=>`<div class="shot"><img src="${escapeHtml(src)}" alt="Ảnh xem trước ${escapeHtml(theme.name)}"></div>`).join("");
- }else{
-  gallery.innerHTML='<div class="shot"><div class="shot-placeholder"><b>ẢNH PREVIEW 1</b>Chưa thêm ảnh cho theme này</div></div><div class="shot"><div class="shot-placeholder"><b>ẢNH PREVIEW 2</b>Thêm ảnh màn hình chính / màn hình khóa tại thư mục images</div></div>';
- }
- $("#previewModal").classList.add("show");
-}
-$("#closeModal").onclick=()=>$("#previewModal").classList.remove("show");
-$("#previewModal").addEventListener("click",e=>{if(e.target.id==="previewModal")e.currentTarget.classList.remove("show")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#previewModal").classList.remove("show")});
 
 const copyDonateButton = document.getElementById("copyDonateAccount");
 copyDonateButton.addEventListener("click", async () => {
