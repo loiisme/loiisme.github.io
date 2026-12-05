@@ -8,116 +8,474 @@
 :root{--bg:#080d18;--panel:#121d30;--line:#344765;--muted:#aab7cb;--cyan:#80e8f3;--blue:#6e96ff;--gold:#f5c777}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#243e64 0,transparent 45%),var(--bg);color:#f5f7fc;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
 .wrap{width:min(900px,calc(100% - 28px));margin:auto}
-header{padding:22px 0 15px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.4px;font-size:18px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#07111e;background:linear-gradient(135deg,var(--cyan),#8ca2ff);font-weight:950}
-.hero{padding:30px 0 25px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--cyan);font-weight:850}.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:9px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
+header{padding:22px 0 15px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.6px;font-size:20px;user-select:none}
+.logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#07111e;background:radial-gradient(circle at 30% 30%,#80e8f3 0%,#6e96ff 50%,#f5c777 100%);font-weight:950;font-size:17px;border:2px solid #80e8f3;box-shadow:0 0 15px rgba(128,232,243,0.6),inset 0 0 6px #ffffff}
+.brand-text{display:inline-flex;align-items:center;gap:6px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-transform:uppercase;font-weight:900}
+.brand-text .part1{color:#ffffff;text-shadow:0 0 12px rgba(255,255,255,0.4)}
+.brand-text .part2{color:#ffc55c;text-shadow:0 0 12px rgba(255,197,92,0.5)}
+.brand-text .part3{color:#80e8f3;text-shadow:0 0 12px rgba(128,232,243,0.5)}
+.hero{padding:30px 0 25px}
+
+/* Slogan điểm nhấn */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  letter-spacing:1.4px;
+  font-weight:900;
+  text-transform:uppercase;
+  padding:7px 15px;
+  border-radius:999px;
+  color:#ffffff;
+  background:linear-gradient(90deg,rgba(14,165,233,0.28),rgba(139,92,246,0.28),rgba(245,158,11,0.24));
+  border:1px solid rgba(128,232,243,0.55);
+  box-shadow:0 0 18px rgba(128,232,243,0.2),inset 0 1px 0 rgba(255,255,255,0.28);
+  text-shadow:0 1px 8px rgba(128,232,243,0.45)
+}
+.eyebrow::before{
+  content:"✦";
+  color:#ffc55c;
+  font-size:13px;
+  text-shadow:0 0 8px rgba(255,197,92,0.8)
+}
+
+.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:12px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
 .catalog{margin:18px 0 34px;padding:20px;border:1px solid #354966;border-radius:25px;background:linear-gradient(150deg,#1b273a,#111a2b);box-shadow:0 20px 70px #0005}
-.catalog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.catalog-head h2{font-size:23px;margin:0}.close-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#34445d,#182338);border:1px solid #63738c;color:#fff;font-size:23px}
-.category{margin-top:22px}.category-title{display:flex;align-items:center;gap:10px;margin:0 0 13px;font-size:18px;padding:0 0 10px;border-bottom:1px solid #ffffff20}.os-badge{font-size:11px;padding:5px 10px;border-radius:99px;background:linear-gradient(110deg,#214d66,#39396b);color:#baf5ff;border:1px solid #8bdcf766;box-shadow:0 3px 10px #0003;letter-spacing:.5px}
-.theme-list{display:grid;gap:12px}.theme-row{min-height:88px;padding:13px 15px;border:1px solid #ffffff38;border-radius:19px;display:flex;align-items:center;gap:13px;position:relative;overflow:hidden;background:linear-gradient(112deg,rgba(36,91,116,.96),rgba(57,53,112,.96) 58%,rgba(83,45,111,.96));box-shadow:inset 0 1px 0 #ffffff35,0 8px 22px #0005;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.theme-row:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff12 48%,transparent 72%);pointer-events:none}.theme-row:after{content:"";position:absolute;width:125px;height:125px;right:-48px;top:-72px;border-radius:50%;background:#ffffff12;filter:blur(2px);pointer-events:none}.theme-row:hover{transform:translateY(-2px);border-color:#b8e9ff99;box-shadow:inset 0 1px 0 #ffffff45,0 13px 28px #0007}.theme-row:nth-child(4n+2){background:linear-gradient(112deg,#6a453f,#65416d 58%,#384d83)}.theme-row:nth-child(4n+3){background:linear-gradient(112deg,#285c50,#246c78 58%,#345b91)}.theme-row:nth-child(4n){background:linear-gradient(112deg,#66502f,#76513d 55%,#59416e)}
-.theme-icon{width:49px;height:49px;flex:0 0 49px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#ffcf83,#ee8d55 55%,#b75b53);color:#fff8e9;font-size:23px;border:1px solid #ffffff55;box-shadow:inset 0 1px 4px #ffffff66,0 5px 13px #0004;position:relative;z-index:1}
-.theme-info{min-width:0;flex:1;position:relative;z-index:1}.theme-name{font-size:17px;font-weight:750;letter-spacing:.1px;overflow-wrap:anywhere;text-shadow:0 1px 5px #0003}.theme-meta{font-size:11px;color:#e1e9f4c9;margin-top:3px;letter-spacing:.35px}
-.preview-btn{border:1px solid #b9f4e7a8;background:linear-gradient(145deg,#e0fff5,#8ee9d2 48%,#54c9b5);color:#073b39;padding:9px 14px;border-radius:12px;font-weight:900;white-space:nowrap;cursor:pointer;position:relative;z-index:1;box-shadow:inset 0 1px 0 #ffffffd9,0 4px 11px #001c244d;text-shadow:0 1px #ffffff55}.preview-btn:hover{background:linear-gradient(145deg,#f1fff9,#a7f2df 48%,#6bd9c6);box-shadow:inset 0 1px 0 #fff,0 6px 16px #001c2466}
-.preview-btn:active,.contact-btn:active{transform:scale(.98)}
+.catalog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.catalog-head h2{font-size:23px;margin:0}
+.category{margin-top:24px}
+
+/* 3 thanh tiêu đề danh mục nổi bật tách biệt rõ rệt với theme */
+.category-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0;
+  font-size:clamp(16px,2.4vw,20px);
+  font-weight:900;
+  letter-spacing:.25px;
+  color:#ffffff;
+  padding:15px 18px 15px 22px;
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+  text-shadow:0 2px 6px rgba(0,0,0,0.45);
+  transition:transform .2s ease,box-shadow .2s ease
+}
+.category-title::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:7px;
+  background:#ffffff;
+  box-shadow:0 0 12px rgba(255,255,255,0.8)
+}
+.category-title::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,0.16) 45%,transparent 75%);
+  pointer-events:none
+}
+.category-title--os4{
+  background:linear-gradient(95deg,#1d4ed8 0%,#2563eb 52%,#06b6d4 100%);
+  border:1.5px solid #93c5fd;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,0.45),0 10px 24px rgba(14,116,144,0.45)
+}
+.category-title--os4::before{background:#a5f3fc;box-shadow:0 0 14px #67e8f9}
+
+.category-title--os3{
+  background:linear-gradient(95deg,#047857 0%,#059669 52%,#10b981 100%);
+  border:1.5px solid #6ee7b7;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,0.42),0 10px 24px rgba(5,150,105,0.42)
+}
+.category-title--os3::before{background:#fde047;box-shadow:0 0 14px #facc15}
+
+.category-title--bonus{
+  background:linear-gradient(95deg,#6d28d9 0%,#9333ea 52%,#db2777 100%);
+  border:1.5px solid #f0abfc;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,0.45),0 10px 24px rgba(147,51,234,0.45)
+}
+.category-title--bonus::before{background:#fda4af;box-shadow:0 0 14px #fb7185}
+
+.os-badge{
+  position:relative;
+  z-index:1;
+  font-size:11px;
+  padding:5px 12px;
+  border-radius:99px;
+  background:rgba(9,14,27,0.38);
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,0.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 2px 8px rgba(0,0,0,0.25);
+  letter-spacing:.7px;
+  font-weight:900;
+  white-space:nowrap
+}
+
+/* Dây treo nối dưới mỗi thanh tiêu đề */
+.hanger-bridge{
+  display:flex;
+  justify-content:space-evenly;
+  align-items:center;
+  height:20px;
+  padding:0 22px;
+  position:relative;
+  z-index:2
+}
+.hanger-cord{
+  position:relative;
+  width:3px;
+  height:22px;
+  margin-top:-2px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#d8e6ff,#8ca2c4 55%,#5a6f91);
+  box-shadow:0 0 8px rgba(148,184,255,0.35),0 2px 4px rgba(0,0,0,0.55)
+}
+.hanger-cord::before,.hanger-cord::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:7px;
+  height:7px;
+  border-radius:999px;
+  background:#eef5ff;
+  border:1.5px solid #7d96be;
+  box-shadow:0 0 6px rgba(165,243,252,0.55)
+}
+.hanger-cord::before{top:-2px}
+.hanger-cord::after{bottom:-2px}
+
+.theme-list{display:grid;gap:12px}
+.theme-row{min-height:84px;padding:12px 16px;border:1.5px solid #ffffff3b;border-radius:20px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;background:linear-gradient(95deg,rgba(86,62,118,.94),rgba(58,54,108,.94) 55%,rgba(44,68,120,.94));box-shadow:inset 0 1px 0 #ffffff29,0 8px 20px #00000045;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.theme-row:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 22%,#ffffff10 48%,transparent 74%);pointer-events:none}
+.theme-row:hover{transform:translateY(-2px);border-color:#b8e9ff99;box-shadow:inset 0 1px 0 #ffffff45,0 13px 28px #0007}
+.theme-row:nth-child(4n+2){background:linear-gradient(95deg,rgba(116,66,52,.94),rgba(96,64,46,.94) 55%,rgba(62,78,108,.94))}
+.theme-row:nth-child(4n+3){background:linear-gradient(95deg,rgba(42,96,74,.94),rgba(34,88,68,.94) 55%,rgba(36,78,104,.94))}
+.theme-row:nth-child(4n){background:linear-gradient(95deg,rgba(88,46,92,.94),rgba(74,42,88,.94) 55%,rgba(46,66,114,.94))}
+.theme-icon{width:42px;height:42px;flex:0 0 42px;border-radius:999px;display:grid;place-items:center;background:rgba(126,76,48,.58);color:#f3b582;font-size:19px;border:1px solid rgba(235,166,118,.35);box-shadow:inset 0 1px 2px #ffffff24,0 3px 8px #0003;position:relative;z-index:1}
+.theme-info{min-width:0;flex:1;position:relative;z-index:1}
+.theme-name{font-size:clamp(15px,2.2vw,17.5px);font-weight:750;letter-spacing:.1px;overflow-wrap:anywhere;color:#ffffff;text-shadow:0 1px 4px #00000040}
+.theme-desc{font-size:13px;color:#e6eef8d9;margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
+.rank-badge{border:1px solid rgba(114,226,154,.45);background:rgba(29,112,64,.82);color:#9bf5b9;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:800;white-space:nowrap;position:relative;z-index:1;box-shadow:inset 0 1px 0 #ffffff22,0 3px 9px #00000035;letter-spacing:.2px}
+.preview-btn{border:1px solid rgba(136,227,245,.5);background:linear-gradient(145deg,#205b78,#17435c);color:#baf5ff;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;position:relative;z-index:1;box-shadow:inset 0 1px 0 #ffffff26,0 3px 9px #00000038;transition:background .2s ease,transform .2s ease,color .2s ease}
+.preview-btn:hover{background:linear-gradient(145deg,#297296,#1d5675);color:#ffffff}
+.preview-btn:active,.contact-btn:active,.slider-nav:active{transform:scale(.97)}
 .empty-preview{padding:28px 16px;text-align:center;border:1px dashed #60718c;border-radius:15px;color:var(--muted);background:#0b1423}
-.contact-panel{margin:28px 0 35px;padding:23px;border-radius:22px;border:1px solid #3c5977;background:linear-gradient(115deg,#18364b,#29264d);text-align:center}.contact-panel h2{margin:0 0 5px}.contact-panel p{margin:0 0 16px;color:#c2ccdc}.contact-btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,#2aabee,#167bb4);color:white;padding:13px 21px;border-radius:13px;font-weight:900;text-decoration:none;box-shadow:0 8px 24px #0004}
-footer{text-align:center;padding:0 0 25px;color:#8493aa;font-size:12px}
-.modal{display:none;position:fixed;inset:0;z-index:20;background:#02050bd9;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{width:min(760px,100%);max-height:92vh;overflow:auto;background:#111d30;border:1px solid #526783;border-radius:22px;padding:17px;box-shadow:0 25px 90px #000b}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog-head h3{margin:0;font-size:20px}.x{border:0;background:#293b56;color:white;border-radius:10px;padding:8px 12px;font-size:17px}.gallery{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shot{min-height:240px;border-radius:14px;border:1px solid #405878;background:linear-gradient(145deg,#253f63,#111a2c);display:grid;place-items:center;overflow:hidden}.shot img{width:100%;height:100%;max-height:520px;object-fit:contain;display:block}.shot-placeholder{padding:20px;text-align:center;color:#c5d3e8}.shot-placeholder b{display:block;font-size:25px;color:var(--cyan);margin-bottom:6px}.dialog-note{color:var(--muted);font-size:13px;margin:12px 2px 2px}
-@media(max-width:540px){.catalog{padding:15px;border-radius:21px}.theme-row{padding:10px;gap:9px;min-height:74px}.theme-icon{width:42px;height:42px;flex-basis:42px}.theme-name{font-size:15px}.preview-btn{font-size:12px;padding:8px 9px}.gallery{grid-template-columns:1fr}.shot{min-height:200px}.catalog-head h2{font-size:20px}}
+.contact-panel{margin:28px 0 24px;padding:23px;border-radius:22px;border:1px solid #3c5977;background:linear-gradient(115deg,#18364b,#29264d);text-align:center}.contact-panel h2{margin:0 0 5px}.contact-panel p{margin:0 0 16px;color:#c2ccdc}.contact-btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,#2aabee,#167bb4);color:white;padding:13px 21px;border-radius:13px;font-weight:900;text-decoration:none;box-shadow:0 8px 24px #0004}
+footer{text-align:center;padding:6px 0 25px;color:#8493aa;font-size:12px}
+
+/* Modal preview 3 ảnh lướt trái / phải */
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#02050be0;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.dialog{width:min(760px,100%);max-height:92vh;overflow:auto;background:#111d30;border:1px solid #526783;border-radius:22px;padding:18px;box-shadow:0 25px 90px #000b}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.dialog-head h3{margin:0;font-size:clamp(16px,2.4vw,20px);overflow-wrap:anywhere}
+.x{border:0;background:#293b56;color:#fff;border-radius:10px;padding:8px 12px;font-size:17px;cursor:pointer;flex:0 0 auto}
+.x:hover{background:#364d70}
+.slider-wrap{position:relative}
+.slider-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.slider-track::-webkit-scrollbar{display:none}
+.slide-item{scroll-snap-align:start;min-height:280px;max-height:62vh;border-radius:16px;border:1px solid #405878;background:linear-gradient(145deg,#253f63,#111a2c);display:grid;place-items:center;overflow:hidden;position:relative}
+.slide-item img{width:100%;height:100%;max-height:62vh;object-fit:contain;display:block}
+.shot-placeholder{padding:24px 18px;text-align:center;color:#c5d3e8}
+.shot-placeholder b{display:block;font-size:22px;color:var(--cyan);margin-bottom:6px}
+.shot-placeholder span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.slider-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.slider-nav{border:1px solid #486285;background:#1b2c47;color:#e6f1ff;border-radius:11px;padding:7px 14px;font-size:13px;font-weight:800;cursor:pointer}
+.slider-nav:hover{background:#253c61}
+.slider-dots{display:flex;align-items:center;justify-content:center;gap:8px}
+.slider-dot{width:9px;height:9px;border-radius:999px;border:0;padding:0;background:#485d7c;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.slider-dot.active{background:var(--cyan);transform:scale(1.2)}
+.dialog-note{color:var(--muted);font-size:13px;margin:12px 2px 2px}
+
+@media(max-width:540px){
+  .catalog{padding:15px;border-radius:21px}
+  .category-title{padding:12px 14px 12px 18px;border-radius:16px}
+  .hanger-bridge{height:18px;padding:0 12px}
+  .hanger-cord{height:20px}
+  .theme-row{padding:11px 12px;gap:10px;min-height:74px;border-radius:17px}
+  .theme-icon{width:38px;height:38px;flex-basis:38px;font-size:17px}
+  .theme-name{font-size:14.5px}
+  .theme-desc{font-size:12px}
+  .rank-badge,.preview-btn{font-size:12px;padding:7px 10px;border-radius:10px}
+  .catalog-head h2{font-size:20px}
+  .slide-item{min-height:220px}
+}
 </style>
 <style>
 /* Donate panel */
-.donate-card{width:min(100%,720px);margin:18px auto 26px;padding:16px 20px;border:1px solid #344765;border-radius:25px;background:#10182b;box-shadow:0 12px 38px #0004;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,30px)}
-.donate-left{display:flex;flex-direction:column;align-items:center;gap:10px}
-.donate-qr-frame{width:min(100%,150px);aspect-ratio:1;background:#fff;border:3px solid #e9eef7;border-radius:17px;padding:6px;box-shadow:0 3px 10px #0003}
+.donate-card{width:min(100%,720px);margin:0 auto 24px;padding:18px 22px;border:1px solid #344765;border-radius:25px;background:#10182b;box-shadow:0 12px 38px #0004;display:grid;grid-template-columns:156px minmax(0,1fr);align-items:stretch;gap:clamp(18px,3.2vw,32px)}
+.donate-left{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:12px}
+.donate-qr-frame{width:156px;aspect-ratio:1;background:#fff;border:3px solid #e9eef7;border-radius:17px;padding:6px;box-shadow:0 3px 10px #0003}
 .donate-qr-frame img{width:100%;height:100%;object-fit:contain;display:block}
-.donate-download,.donate-copy{min-height:42px;border:1px solid #3d5275;border-radius:13px;background:#1a2944;color:#91bfff;font:750 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,Arial;padding:9px 13px;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff12,0 3px 9px #0002;transition:background .2s,transform .2s}
-.donate-download{width:150px}
+.donate-download,.donate-copy{height:42px;min-height:42px;border:1px solid #3d5275;border-radius:13px;background:#1a2944;color:#91bfff;font:750 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,Arial;padding:0 15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff12,0 3px 9px #0002;transition:background .2s,transform .2s}
+.donate-download{width:156px}
 .donate-download:hover,.donate-copy:hover{background:#223653}
 .donate-download:active,.donate-copy:active{transform:scale(.98)}
-.donate-info{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.donate-title{color:#ff704e;font-size:clamp(19px,2.8vw,27px);line-height:1.15;font-weight:850;letter-spacing:.2px;margin:0 0 4px;text-transform:uppercase}
-.donate-bank{display:inline-block;background:#103c2c;color:#75e8a9;border-radius:999px;padding:4px 15px;font-size:16px;font-weight:850}
-.donate-account{font-size:clamp(20px,3vw,27px);font-weight:850;letter-spacing:.7px;line-height:1.2}
-.donate-holder{font-size:clamp(15px,2.2vw,20px);color:#aab4c7;font-weight:450;letter-spacing:.3px;margin-top:1px}
-.donate-copy{margin-top:12px;min-width:245px;font-size:15px}
-@media(max-width:540px){.donate-card{width:100%;grid-template-columns:112px minmax(0,1fr);padding:13px 11px;border-radius:20px;gap:12px}.donate-left{gap:8px}.donate-qr-frame{width:112px;border-radius:14px;padding:5px}.donate-download{width:112px;min-height:38px;padding:8px 5px;font-size:12px}.donate-info{gap:5px}.donate-title{font-size:clamp(16px,4vw,21px)}.donate-bank{font-size:13px;padding:4px 11px}.donate-account{font-size:clamp(15px,3.8vw,20px);letter-spacing:0}.donate-holder{font-size:clamp(12px,3vw,15px)}.donate-copy{min-width:0;width:100%;margin-top:7px;padding:8px 5px;font-size:12px;min-height:38px}}
+.donate-info{text-align:right;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:12px}
+.donate-details{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.donate-title{color:#ff704e;font-size:clamp(19px,2.8vw,26px);line-height:1.15;font-weight:850;letter-spacing:.2px;margin:0 0 2px;text-transform:uppercase}
+.donate-bank{display:inline-block;background:#103c2c;color:#75e8a9;border-radius:999px;padding:4px 15px;font-size:15px;font-weight:850}
+.donate-account{font-size:clamp(20px,3vw,26px);font-weight:850;letter-spacing:.7px;line-height:1.2;color:#f5f7fc}
+.donate-holder{font-size:clamp(14px,2vw,18px);color:#aab4c7;font-weight:500;letter-spacing:.4px}
+.donate-copy{min-width:156px;margin-top:0}
+@media(max-width:540px){
+  .donate-card{width:100%;grid-template-columns:114px minmax(0,1fr);padding:14px 12px;border-radius:20px;gap:14px}
+  .donate-left{gap:10px}
+  .donate-qr-frame{width:114px;border-radius:14px;padding:5px}
+  .donate-download{width:114px;height:38px;min-height:38px;padding:0 8px;font-size:12px;border-radius:11px}
+  .donate-copy{min-width:114px;height:38px;min-height:38px;padding:0 10px;font-size:12px;border-radius:11px}
+  .donate-info{gap:10px}
+  .donate-details{gap:5px}
+  .donate-title{font-size:clamp(16px,4vw,20px)}
+  .donate-bank{font-size:12.5px;padding:3px 11px}
+  .donate-account{font-size:clamp(15px,3.8vw,19px);letter-spacing:.3px}
+  .donate-holder{font-size:clamp(12px,3vw,14px)}
+}
 </style></head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">LN</div><span>LỢI NGUYỄN THEME</span></div></header>
-<section class="hero"><div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA</div><h1>Chọn theme phù hợp<br><span style="color:var(--cyan)">cho thiết bị Xiaomi của bạn</span></h1><p>Xem trước giao diện từng theme trước khi liên hệ đặt mua. Chọn đúng phiên bản hệ điều hành để hạn chế lỗi tương thích.</p></section>
+<header>
+  <div class="brand">
+    <div class="logo">LN</div>
+    <div class="brand-text">
+      <span class="part1">Lợi</span>
+      <span class="part2">Nguyễn</span>
+      <span class="part3">THEME</span>
+    </div>
+  </div>
+</header>
+<section class="hero"><div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA</div><h1>Chọn theme phù hợp<br><span style="color:var(--cyan)">cho thiết bị Xiaomi của bạn</span></h1><p>"VÌ CỘNG ĐỒNG" nên bên mình đang có chương trình khuyến mãi khi mua Theme bên mình chỉ 50k thì không chỉ nhận Full theme cho từng OS bên mình đang phát hành mà còn được TẶNG KÈM FREE 2 Theme được quảng cáo Việt Hóa tới 100% của Tool X nào đó đang được bán với giá 79k/1 Theme :))</p></section>
+
+<main class="catalog">
+ <div class="catalog-head"><h2>Danh mục chủ đề</h2><span style="font-size:25px;color:#cbd5e1">💎</span></div>
+ <section class="category">
+  <h3 class="category-title category-title--os4"><span>Theme dành cho HyperOS 4</span> <span class="os-badge">OS 4</span></h3>
+  <div class="hanger-bridge" aria-hidden="true"><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span></div>
+  <div class="theme-list" id="os4"></div>
+ </section>
+ <section class="category">
+  <h3 class="category-title category-title--os3"><span>Theme dành cho HyperOS 3</span> <span class="os-badge">OS 3</span></h3>
+  <div class="hanger-bridge" aria-hidden="true"><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span></div>
+  <div class="theme-list" id="os3"></div>
+ </section>
+ <section class="category">
+  <h3 class="category-title category-title--bonus"><span>THEME TẶNG KÈM OS4+OS3</span> <span class="os-badge">FREE</span></h3>
+  <div class="hanger-bridge" aria-hidden="true"><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span></div>
+  <div class="theme-list" id="bonus"></div>
+ </section>
+</main>
+<section class="contact-panel"><h2>Liên hệ mua Theme</h2><p>Muốn mua theme hoặc cần tư vấn phiên bản tương thích.Hãy liên hệ với mình qua Telegram.</p><a class="contact-btn" href="https://t.me/loiisme" target="_blank" rel="noopener">✈ Nhắn Telegram</a></section>
 
 <section class="donate-card" aria-label="Donate ủng hộ">
   <div class="donate-left">
     <div class="donate-qr-frame">
-      <img src="images/qr-techcombank.png" alt="Mã QR chuyển khoản Techcombank của Nguyễn Đức Lợi">
+      <img src="designer_donation_qr.png" alt="Mã QR chuyển khoản Techcombank của Nguyễn Đức Lợi">
     </div>
-    <a class="donate-download" href="images/qr-techcombank.png" download="QR-Techcombank-Nguyen-Duc-Loi.png" style="text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center">Tải xuống QR</a>
+    <a class="donate-download" href="donate-qr-poster.jpg" download="donate-qr-poster.jpg">Tải xuống QR</a>
   </div>
   <div class="donate-info">
-    <h2 class="donate-title">DONATE ỦNG HỘ</h2>
-    <span class="donate-bank">Techcombank</span>
-    <div class="donate-account">19030390259015</div>
-    <div class="donate-holder">NGUYEN DUC LOI</div>
+    <div class="donate-details">
+      <h2 class="donate-title">TT NGÂN HÀNG</h2>
+      <span class="donate-bank">Techcombank</span>
+      <div class="donate-account">19030390259015</div>
+      <div class="donate-holder">NGUYEN DUC LOI</div>
+    </div>
     <button class="donate-copy" id="copyDonateAccount" type="button">Sao chép STK</button>
   </div>
 </section>
 
-<main class="catalog">
- <div class="catalog-head"><h2>Danh mục chủ đề</h2><span style="font-size:25px;color:#cbd5e1">✦</span></div>
- <section class="category"><h3 class="category-title">Theme dành cho HyperOS 4 <span class="os-badge">OS 4</span></h3><div class="theme-list" id="os4"></div></section>
- <section class="category"><h3 class="category-title">Theme dành cho HyperOS 3 <span class="os-badge">OS 3</span></h3><div class="theme-list" id="os3"></div></section>
-</main>
-<section class="contact-panel"><h2>Liên hệ mua Theme</h2><p>Muốn mua theme hoặc cần tư vấn phiên bản tương thích.Liên hệ với mình qua Telegram.</p><a class="contact-btn" href="https://t.me/loiisme" target="_blank" rel="noopener">✈ Nhắn Telegram @loiisme</a></section>
 <footer>© <span id="year"></span> Lợi Nguyễn Theme · Xiaomi & HyperOS</footer>
 </div>
-<div class="modal" id="previewModal"><div class="dialog"><div class="dialog-head"><h3 id="modalTitle">Xem trước theme</h3><button class="x" id="closeModal">✕</button></div><div class="gallery" id="gallery"></div><p class="dialog-note">Ảnh xem trước chỉ mang tính minh họa giao diện. Hãy kiểm tra phiên bản HyperOS và thiết bị tương thích trước khi mua.</p></div></div>
+
+<div class="modal" id="previewModal" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dialog-head">
+      <h3 id="modalTitle">Xem trước theme</h3>
+      <button class="x" id="closeModal" type="button" aria-label="Đóng">✕</button>
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-track" id="sliderTrack"></div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-nav" id="prevSlide" type="button">← Trái</button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-nav" id="nextSlide" type="button">Phải →</button>
+    </div>
+    <p class="dialog-note">Lướt ngang qua trái/phải hoặc bấm nút để xem đủ 3 ảnh preview của theme tặng kèm.</p>
+  </div>
+</div>
+
 <script>
 /*
  * CẬP NHẬT DANH SÁCH:
- * Mỗi theme gồm name, version, icon và previews.
- * previews là đường dẫn ảnh; ví dụ: ["images/vh-toi-gian-1.jpg","images/vh-toi-gian-2.jpg"].
- * Đặt ảnh vào thư mục public/images/ rồi ghi đúng đường dẫn.
+ * - os4 & os3: dùng `rank` để hiển thị xếp hạng ở khung bên phải.
+ * - bonus (THEME TẶNG KÈM OS4+OS3): dùng `previews` (mảng 3 ảnh) để mở khung preview lướt trái/phải khi bấm Xem trước.
  */
 const THEMES = {
  os4: [
-  {name:"Theme Việt Hóa OS4 01",version:"HyperOS 4",icon:"✦",previews:[]},
-  {name:"Theme Việt Hóa OS4 02",version:"HyperOS 4",icon:"◈",previews:[]},
-  {name:"Theme Việt Hóa OS4 03",version:"HyperOS 4",icon:"❖",previews:[]}
+  {
+   name:"THEME_MTZOS4_kính lỏng.mtz",
+   desc:"Việt hóa đầy đủ, giữ lại kính lỏng mặc định của máy.",
+   rank:"Hạng : A",
+   icon:"👑"
+  },
+  {
+   name:"THEME_VHOS4_Dark Icon.mtz",
+   desc:"Việt hóa đầy đủ, thêm Dark Icon.",
+   rank:"Hạng : A",
+   icon:"👑"
+  },
+  {
+   name:"THEME_VHOS4_Thường.mtz",
+   desc:"Việt hóa đầy đủ, thêm Âm lịch thanh trạng thái.",
+   rank:"Hạng : A",
+   icon:"👑"
+  }
  ],
  os3: [
-  {name:"VH Tối Giản",version:"HyperOS 3",icon:"♧",previews:[]},
-  {name:"MyThemeMixTG",version:"HyperOS 3",icon:"▣",previews:[]},
-  {name:"VHPremiumLN",version:"HyperOS 3",icon:"◇",previews:[]},
-  {name:"Leica Vibrant",version:"HyperOS 3",icon:"◉",previews:[]},
-  {name:"Trường Sa (âm lịch)",version:"HyperOS 3",icon:"♧",previews:[]},
-  {name:"Hoàng Sa",version:"HyperOS 3",icon:"♧",previews:[]},
-  {name:"Snow Việt",version:"HyperOS 3",icon:"❄",previews:[]},
-  {name:"RG Standard Version",version:"HyperOS 3",icon:"✿",previews:[]},
-  {name:"Widget Đồng Hồ FG",version:"HyperOS 3",icon:"◷",previews:[]}
+  {
+   name:"THEME_VHPremium_AL_Official.mtz",
+   desc:"Việt hóa đầy đủ nhất, giao diện đẹp, thêm âm lịch thanh trạng thái.",
+   rank:"Hạng : S",
+   icon:"👑"
+  },
+  {
+   name:"THEMEVH_Bản Tối Giản.mtz",
+   desc:"Việt hóa đầy đủ, giao diện tối giản.",
+   rank:"Hạng : B",
+   icon:"👑"
+  },
+  {
+   name:"THEMEVH_Standard Version.mtz",
+   desc:"Việt hóa đầy đủ, giao diện đẹp.",
+   rank:"Hạng : A",
+   icon:"👑"
+  }
+ ],
+ bonus: [
+  {
+   name:"Viet-hoa-Duo.mtz",
+   desc:"Giao diện tối giản, Việt hóa 99% (theo lời QC).",
+   icon:"🎁",
+   previews:[
+    "viet-hoa-duo-1.jpg",
+    "viet-hoa-duo-2.jpg",
+    "viet-hoa-duo-3.jpg"
+   ]
+  },
+  {
+   name:"Viet_Hoa_iOS_27_Duo.mtz",
+   desc:"Giao diện iOS đẹp, Việt hóa 100% (theo lời QC).",
+   icon:"🎁",
+   previews:[
+    "viet-hoa-ios-27-duo-1.jpg",
+    "viet-hoa-ios-27-duo-2.jpg",
+    "viet-hoa-ios-27-duo-3.jpg"
+   ]
+  }
  ]
 };
+
 const $=s=>document.querySelector(s);
-function renderList(id,items){
+let activeSlideIndex = 0;
+let totalSlides = 3;
+
+function renderList(id,items,mode){
  const el=document.getElementById(id);
  if(!items.length){el.innerHTML='<div class="empty-preview">Danh mục đang được cập nhật.</div>';return}
- el.innerHTML=items.map((t,i)=>`<article class="theme-row"><div class="theme-icon">${escapeHtml(t.icon||"✦")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-meta">${escapeHtml(t.version)}</div></div><button class="preview-btn" data-os="${id}" data-index="${i}">Xem trước</button></article>`).join("");
- el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>openPreview(THEMES[b.dataset.os][Number(b.dataset.index)])));
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openPreview(theme){
- $("#modalTitle").textContent=theme.name+" — Xem trước";
- const gallery=$("#gallery");
- if(theme.previews&&theme.previews.length){
-  gallery.innerHTML=theme.previews.map(src=>`<div class="shot"><img src="${escapeHtml(src)}" alt="Ảnh xem trước ${escapeHtml(theme.name)}"></div>`).join("");
- }else{
-  gallery.innerHTML='<div class="shot"><div class="shot-placeholder"><b>ẢNH PREVIEW 1</b>Chưa thêm ảnh cho theme này</div></div><div class="shot"><div class="shot-placeholder"><b>ẢNH PREVIEW 2</b>Thêm ảnh màn hình chính / màn hình khóa tại thư mục images</div></div>';
+ el.innerHTML=items.map((t,i)=>{
+  const rightSide = mode === "preview"
+   ? `<button class="preview-btn" type="button" data-os="${id}" data-index="${i}">Xem trước</button>`
+   : `<div class="rank-badge">${escapeHtml(t.rank||"Hạng : S")}</div>`;
+  return `<article class="theme-row"><div class="theme-icon">${escapeHtml(t.icon||"👑")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-desc">${escapeHtml(t.desc||"")}</div></div>${rightSide}</article>`;
+ }).join("");
+
+ if(mode === "preview"){
+  el.querySelectorAll(".preview-btn").forEach(b=>{
+   b.addEventListener("click",()=>openPreview(THEMES[b.dataset.os][Number(b.dataset.index)]));
+  });
  }
- $("#previewModal").classList.add("show");
 }
-$("#closeModal").onclick=()=>$("#previewModal").classList.remove("show");
-$("#previewModal").addEventListener("click",e=>{if(e.target.id==="previewModal")e.currentTarget.classList.remove("show")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#previewModal").classList.remove("show")});
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function updateSlideUI(index){
+ const track = $("#sliderTrack");
+ const dots = [...$("#sliderDots").querySelectorAll(".slider-dot")];
+ totalSlides = dots.length || 3;
+ activeSlideIndex = Math.max(0, Math.min(index, totalSlides - 1));
+ dots.forEach((d, idx) => d.classList.toggle("active", idx === activeSlideIndex));
+}
+
+function goToSlide(index){
+ const track = $("#sliderTrack");
+ const dots = [...$("#sliderDots").querySelectorAll(".slider-dot")];
+ totalSlides = dots.length || 3;
+ const target = ((index % totalSlides) + totalSlides) % totalSlides;
+ activeSlideIndex = target;
+ track.scrollTo({ left: target * track.clientWidth, behavior: "smooth" });
+ updateSlideUI(target);
+}
+
+function openPreview(theme){
+ $("#modalTitle").textContent = theme.name + " — Xem trước";
+ const list = Array.isArray(theme.previews) && theme.previews.length ? theme.previews : ["","",""];
+ const slides = [list[0]||"", list[1]||"", list[2]||""];
+ const track = $("#sliderTrack");
+ const dots = $("#sliderDots");
+
+ track.innerHTML = slides.map((src, idx)=>`
+  <div class="slide-item">
+   ${src
+    ? `<img src="${escapeHtml(src)}" alt="Ảnh preview ${idx + 1} của ${escapeHtml(theme.name)}">`
+    : `<div class="shot-placeholder"><b>ẢNH PREVIEW ${idx + 1}</b><span>Chưa gắn đường dẫn ảnh #${idx + 1} cho theme này</span></div>`
+   }
+  </div>
+ `).join("");
+
+ dots.innerHTML = slides.map((_, idx)=>`
+  <button class="slider-dot${idx === 0 ? " active" : ""}" type="button" aria-label="Ảnh ${idx + 1}" data-slide="${idx}"></button>
+ `).join("");
+
+ dots.querySelectorAll(".slider-dot").forEach(dot=>{
+  dot.addEventListener("click",()=>goToSlide(Number(dot.dataset.slide)));
+ });
+
+ activeSlideIndex = 0;
+ $("#previewModal").classList.add("show");
+ $("#previewModal").setAttribute("aria-hidden","false");
+ track.scrollLeft = 0;
+}
+
+function closePreview(){
+ $("#previewModal").classList.remove("show");
+ $("#previewModal").setAttribute("aria-hidden","true");
+}
+
+$("#sliderTrack").addEventListener("scroll",()=>{
+ const track = $("#sliderTrack");
+ if(!track.clientWidth)return;
+ const idx = Math.round(track.scrollLeft / track.clientWidth);
+ updateSlideUI(idx);
+},{passive:true});
+
+$("#prevSlide").addEventListener("click",()=>goToSlide(activeSlideIndex - 1));
+$("#nextSlide").addEventListener("click",()=>goToSlide(activeSlideIndex + 1));
+$("#closeModal").addEventListener("click",closePreview);
+$("#previewModal").addEventListener("click",e=>{if(e.target.id==="previewModal")closePreview()});
+document.addEventListener("keydown",e=>{
+ if(!$("#previewModal").classList.contains("show"))return;
+ if(e.key==="Escape")closePreview();
+ if(e.key==="ArrowLeft")goToSlide(activeSlideIndex - 1);
+ if(e.key==="ArrowRight")goToSlide(activeSlideIndex + 1);
+});
 
 const copyDonateButton = document.getElementById("copyDonateAccount");
 copyDonateButton.addEventListener("click", async () => {
@@ -138,5 +496,7 @@ copyDonateButton.addEventListener("click", async () => {
 });
 
 $("#year").textContent=new Date().getFullYear();
-renderList("os4",THEMES.os4);renderList("os3",THEMES.os3);
+renderList("os4",THEMES.os4,"rank");
+renderList("os3",THEMES.os3,"rank");
+renderList("bonus",THEMES.bonus,"preview");
 </script></body></html>
