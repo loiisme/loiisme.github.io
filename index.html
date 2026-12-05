@@ -100,3 +100,236 @@ footer{text-align:center;padding:0 0 25px;color:#8493aa;font-size:12px}
 <section class="hero"><div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA</div><h1>Chọn theme phù hợp<br><span style="color:var(--cyan)">cho thiết bị Xiaomi của bạn</span></h1><p>Xem trước thông tin, xếp hạng và ảnh demo từng theme trước khi liên hệ đặt mua. Chọn đúng phiên bản hệ điều hành để hạn chế lỗi tương thích.</p></section>
 
 <section class="donate-card" aria-label="Donate ủng hộ">
+  <div class="donate-left">
+    <div class="donate-qr-frame">
+      <img src="images/designer_donation_qr.png" alt="Mã QR chuyển khoản Techcombank của Nguyễn Đức Lợi">
+    </div>
+    <a class="donate-download" href="images/designer_donation_qr.png" download="designer_donation_qr.png">Tải xuống QR</a>
+  </div>
+  <div class="donate-info">
+    <div class="donate-details">
+      <h2 class="donate-title">DONATE ỦNG HỘ</h2>
+      <span class="donate-bank">Techcombank</span>
+      <div class="donate-account">19030390259015</div>
+      <div class="donate-holder">NGUYEN DUC LOI</div>
+    </div>
+    <button class="donate-copy" id="copyDonateAccount" type="button">Sao chép STK</button>
+  </div>
+</section>
+
+<main class="catalog">
+ <div class="catalog-head"><h2>Danh mục chủ đề</h2><span style="font-size:25px;color:#cbd5e1">✦</span></div>
+ <section class="category"><h3 class="category-title category-title--os4"><span>Theme dành cho HyperOS 4</span> <span class="os-badge">OS 4</span></h3><div class="theme-list" id="os4"></div></section>
+ <section class="category"><h3 class="category-title category-title--os3"><span>Theme dành cho HyperOS 3</span> <span class="os-badge">OS 3</span></h3><div class="theme-list" id="os3"></div></section>
+ <section class="category"><h3 class="category-title category-title--bonus"><span>THEME TẶNG KÈM OS4+OS3</span> <span class="os-badge">FREE</span></h3><div class="theme-list" id="bonus"></div></section>
+</main>
+<section class="contact-panel"><h2>Liên hệ mua Theme</h2><p>Muốn mua theme hoặc cần tư vấn phiên bản tương thích? Nhắn trực tiếp cho Lợi Nguyễn qua Telegram.</p><a class="contact-btn" href="https://t.me/loiisme" target="_blank" rel="noopener">✈ Nhắn Telegram @loiisme</a></section>
+<footer>© <span id="year"></span> Lợi Nguyễn Theme · Xiaomi & HyperOS</footer>
+</div>
+
+<div class="modal" id="previewModal" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dialog-head">
+      <h3 id="modalTitle">Xem trước theme</h3>
+      <button class="x" id="closeModal" type="button" aria-label="Đóng">✕</button>
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-track" id="sliderTrack"></div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-nav" id="prevSlide" type="button">← Trái</button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-nav" id="nextSlide" type="button">Phải →</button>
+    </div>
+    <p class="dialog-note">Lướt ngang qua trái/phải hoặc bấm nút để xem đủ 3 ảnh preview của theme tặng kèm.</p>
+  </div>
+</div>
+
+<script>
+/*
+ * CẬP NHẬT DANH SÁCH:
+ * - os4 & os3: dùng `rank` để hiển thị xếp hạng ở khung bên phải.
+ * - bonus (THEME TẶNG KÈM OS4+OS3): dùng `previews` (mảng 3 ảnh) để mở khung preview lướt trái/phải khi bấm Xem trước.
+ */
+const THEMES = {
+ os4: [
+  {
+   name:"THEME_MTZOS4_kính lỏng.mtz",
+   desc:"Mô tả cho THEME_MTZOS4_kính lỏng.mtz — nhập nội dung mô tả của bạn tại đây.",
+   rank:"Hạng : S",
+   icon:"✦"
+  },
+  {
+   name:"THEME_VHOS4_Dark Icon.mtz",
+   desc:"Mô tả cho THEME_VHOS4_Dark Icon.mtz — nhập nội dung mô tả của bạn tại đây.",
+   rank:"Hạng : A",
+   icon:"◈"
+  },
+  {
+   name:"THEME_VHOS4_Thường.mtz",
+   desc:"Mô tả cho THEME_VHOS4_Thường.mtz — nhập nội dung mô tả của bạn tại đây.",
+   rank:"Hạng : A",
+   icon:"❖"
+  }
+ ],
+ os3: [
+  {
+   name:"THEME_VHPremium_AL_Official.mtz",
+   desc:"Mô tả cho THEME_VHPremium_AL_Official.mtz — nhập nội dung mô tả của bạn tại đây.",
+   rank:"Hạng : S",
+   icon:"◇"
+  },
+  {
+   name:"THEMEVH_Bản Tối Giản.mtz",
+   desc:"Mô tả cho THEMEVH_Bản Tối Giản.mtz — nhập nội dung mô tả của bạn tại đây.",
+   rank:"Hạng : A",
+   icon:"♧"
+  },
+  {
+   name:"THEMEVH_Standard Version.mtz",
+   desc:"Mô tả cho THEMEVH_Standard Version.mtz — nhập nội dung mô tả của bạn tại đây.",
+   rank:"Hạng : B",
+   icon:"✿"
+  }
+ ],
+ bonus: [
+  {
+   name:"Viet-hoa-Duo.mtz",
+   desc:"Mô tả cho Viet-hoa-Duo.mtz — nhập nội dung mô tả của bạn tại đây.",
+   icon:"🎁",
+   previews:[
+    "images/viet-hoa-duo-1.jpg",
+    "images/viet-hoa-duo-2.jpg",
+    "images/viet-hoa-duo-3.jpg"
+   ]
+  },
+  {
+   name:"Viet_Hoa_iOS_27_Duo.mtz",
+   desc:"Mô tả cho Viet_Hoa_iOS_27_Duo.mtz — nhập nội dung mô tả của bạn tại đây.",
+   icon:"✨",
+   previews:[
+    "images/viet-hoa-ios-27-duo-1.jpg",
+    "images/viet-hoa-ios-27-duo-2.jpg",
+    "images/viet-hoa-ios-27-duo-3.jpg"
+   ]
+  }
+ ]
+};
+
+const $=s=>document.querySelector(s);
+let activeSlideIndex = 0;
+let totalSlides = 3;
+
+function renderList(id,items,mode){
+ const el=document.getElementById(id);
+ if(!items.length){el.innerHTML='<div class="empty-preview">Danh mục đang được cập nhật.</div>';return}
+ el.innerHTML=items.map((t,i)=>{
+  const rightSide = mode === "preview"
+   ? `<button class="preview-btn" type="button" data-os="${id}" data-index="${i}">Xem trước</button>`
+   : `<div class="rank-badge">${escapeHtml(t.rank||"Hạng : S")}</div>`;
+  return `<article class="theme-row"><div class="theme-icon">${escapeHtml(t.icon||"✦")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-desc">${escapeHtml(t.desc||"")}</div></div>${rightSide}</article>`;
+ }).join("");
+
+ if(mode === "preview"){
+  el.querySelectorAll(".preview-btn").forEach(b=>{
+   b.addEventListener("click",()=>openPreview(THEMES[b.dataset.os][Number(b.dataset.index)]));
+  });
+ }
+}
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function updateSlideUI(index){
+ const track = $("#sliderTrack");
+ const dots = [...$("#sliderDots").querySelectorAll(".slider-dot")];
+ totalSlides = dots.length || 3;
+ activeSlideIndex = Math.max(0, Math.min(index, totalSlides - 1));
+ dots.forEach((d, idx) => d.classList.toggle("active", idx === activeSlideIndex));
+}
+
+function goToSlide(index){
+ const track = $("#sliderTrack");
+ const dots = [...$("#sliderDots").querySelectorAll(".slider-dot")];
+ totalSlides = dots.length || 3;
+ const target = ((index % totalSlides) + totalSlides) % totalSlides;
+ activeSlideIndex = target;
+ track.scrollTo({ left: target * track.clientWidth, behavior: "smooth" });
+ updateSlideUI(target);
+}
+
+function openPreview(theme){
+ $("#modalTitle").textContent = theme.name + " — Xem trước";
+ const list = Array.isArray(theme.previews) && theme.previews.length ? theme.previews : ["","",""];
+ const slides = [list[0]||"", list[1]||"", list[2]||""];
+ const track = $("#sliderTrack");
+ const dots = $("#sliderDots");
+
+ track.innerHTML = slides.map((src, idx)=>`
+  <div class="slide-item">
+   ${src
+    ? `<img src="${escapeHtml(src)}" alt="Ảnh preview ${idx + 1} của ${escapeHtml(theme.name)}">`
+    : `<div class="shot-placeholder"><b>ẢNH PREVIEW ${idx + 1}</b><span>Chưa gắn đường dẫn ảnh #${idx + 1} cho theme này</span></div>`
+   }
+  </div>
+ `).join("");
+
+ dots.innerHTML = slides.map((_, idx)=>`
+  <button class="slider-dot${idx === 0 ? " active" : ""}" type="button" aria-label="Ảnh ${idx + 1}" data-slide="${idx}"></button>
+ `).join("");
+
+ dots.querySelectorAll(".slider-dot").forEach(dot=>{
+  dot.addEventListener("click",()=>goToSlide(Number(dot.dataset.slide)));
+ });
+
+ activeSlideIndex = 0;
+ $("#previewModal").classList.add("show");
+ $("#previewModal").setAttribute("aria-hidden","false");
+ track.scrollLeft = 0;
+}
+
+function closePreview(){
+ $("#previewModal").classList.remove("show");
+ $("#previewModal").setAttribute("aria-hidden","true");
+}
+
+$("#sliderTrack").addEventListener("scroll",()=>{
+ const track = $("#sliderTrack");
+ if(!track.clientWidth)return;
+ const idx = Math.round(track.scrollLeft / track.clientWidth);
+ updateSlideUI(idx);
+},{passive:true});
+
+$("#prevSlide").addEventListener("click",()=>goToSlide(activeSlideIndex - 1));
+$("#nextSlide").addEventListener("click",()=>goToSlide(activeSlideIndex + 1));
+$("#closeModal").addEventListener("click",closePreview);
+$("#previewModal").addEventListener("click",e=>{if(e.target.id==="previewModal")closePreview()});
+document.addEventListener("keydown",e=>{
+ if(!$("#previewModal").classList.contains("show"))return;
+ if(e.key==="Escape")closePreview();
+ if(e.key==="ArrowLeft")goToSlide(activeSlideIndex - 1);
+ if(e.key==="ArrowRight")goToSlide(activeSlideIndex + 1);
+});
+
+const copyDonateButton = document.getElementById("copyDonateAccount");
+copyDonateButton.addEventListener("click", async () => {
+  const account = "19030390259015";
+  try {
+    await navigator.clipboard.writeText(account);
+    copyDonateButton.textContent = "Đã sao chép số tài khoản";
+  } catch (error) {
+    const field = document.createElement("textarea");
+    field.value = account;
+    document.body.appendChild(field);
+    field.select();
+    document.execCommand("copy");
+    field.remove();
+    copyDonateButton.textContent = "Đã sao chép số tài khoản";
+  }
+  setTimeout(() => copyDonateButton.textContent = "Sao chép STK", 2200);
+});
+
+$("#year").textContent=new Date().getFullYear();
+renderList("os4",THEMES.os4,"rank");
+renderList("os3",THEMES.os3,"rank");
+renderList("bonus",THEMES.bonus,"preview");
+</script></body></html>
