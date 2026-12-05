@@ -52,7 +52,7 @@ header{padding:22px 0 15px}
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  margin:0 0 14px;
+  margin:0;
   font-size:clamp(16px,2.4vw,20px);
   font-weight:900;
   letter-spacing:.25px;
@@ -117,6 +117,40 @@ header{padding:22px 0 15px}
   white-space:nowrap
 }
 
+/* Dây treo nối dưới mỗi thanh tiêu đề */
+.hanger-bridge{
+  display:flex;
+  justify-content:space-evenly;
+  align-items:center;
+  height:20px;
+  padding:0 22px;
+  position:relative;
+  z-index:2
+}
+.hanger-cord{
+  position:relative;
+  width:3px;
+  height:22px;
+  margin-top:-2px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#d8e6ff,#8ca2c4 55%,#5a6f91);
+  box-shadow:0 0 8px rgba(148,184,255,0.35),0 2px 4px rgba(0,0,0,0.55)
+}
+.hanger-cord::before,.hanger-cord::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:7px;
+  height:7px;
+  border-radius:999px;
+  background:#eef5ff;
+  border:1.5px solid #7d96be;
+  box-shadow:0 0 6px rgba(165,243,252,0.55)
+}
+.hanger-cord::before{top:-2px}
+.hanger-cord::after{bottom:-2px}
+
 .theme-list{display:grid;gap:12px}
 .theme-row{min-height:84px;padding:12px 16px;border:1.5px solid #ffffff3b;border-radius:20px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;background:linear-gradient(95deg,rgba(86,62,118,.94),rgba(58,54,108,.94) 55%,rgba(44,68,120,.94));box-shadow:inset 0 1px 0 #ffffff29,0 8px 20px #00000045;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .theme-row:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 22%,#ffffff10 48%,transparent 74%);pointer-events:none}
@@ -160,7 +194,19 @@ footer{text-align:center;padding:6px 0 25px;color:#8493aa;font-size:12px}
 .slider-dot.active{background:var(--cyan);transform:scale(1.2)}
 .dialog-note{color:var(--muted);font-size:13px;margin:12px 2px 2px}
 
-@media(max-width:540px){.catalog{padding:15px;border-radius:21px}.category-title{padding:12px 14px 12px 18px;border-radius:16px}.theme-row{padding:11px 12px;gap:10px;min-height:74px;border-radius:17px}.theme-icon{width:38px;height:38px;flex-basis:38px;font-size:17px}.theme-name{font-size:14.5px}.theme-desc{font-size:12px}.rank-badge,.preview-btn{font-size:12px;padding:7px 10px;border-radius:10px}.catalog-head h2{font-size:20px}.slide-item{min-height:220px}}
+@media(max-width:540px){
+  .catalog{padding:15px;border-radius:21px}
+  .category-title{padding:12px 14px 12px 18px;border-radius:16px}
+  .hanger-bridge{height:18px;padding:0 12px}
+  .hanger-cord{height:20px}
+  .theme-row{padding:11px 12px;gap:10px;min-height:74px;border-radius:17px}
+  .theme-icon{width:38px;height:38px;flex-basis:38px;font-size:17px}
+  .theme-name{font-size:14.5px}
+  .theme-desc{font-size:12px}
+  .rank-badge,.preview-btn{font-size:12px;padding:7px 10px;border-radius:10px}
+  .catalog-head h2{font-size:20px}
+  .slide-item{min-height:220px}
+}
 </style>
 <style>
 /* Donate panel */
@@ -209,9 +255,21 @@ footer{text-align:center;padding:6px 0 25px;color:#8493aa;font-size:12px}
 
 <main class="catalog">
  <div class="catalog-head"><h2>Danh mục chủ đề</h2><span style="font-size:25px;color:#cbd5e1">💎</span></div>
- <section class="category"><h3 class="category-title category-title--os4"><span>Theme dành cho HyperOS 4</span> <span class="os-badge">OS 4</span></h3><div class="theme-list" id="os4"></div></section>
- <section class="category"><h3 class="category-title category-title--os3"><span>Theme dành cho HyperOS 3</span> <span class="os-badge">OS 3</span></h3><div class="theme-list" id="os3"></div></section>
- <section class="category"><h3 class="category-title category-title--bonus"><span>THEME TẶNG KÈM OS4+OS3</span> <span class="os-badge">FREE</span></h3><div class="theme-list" id="bonus"></div></section>
+ <section class="category">
+  <h3 class="category-title category-title--os4"><span>Theme dành cho HyperOS 4</span> <span class="os-badge">OS 4</span></h3>
+  <div class="hanger-bridge" aria-hidden="true"><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span></div>
+  <div class="theme-list" id="os4"></div>
+ </section>
+ <section class="category">
+  <h3 class="category-title category-title--os3"><span>Theme dành cho HyperOS 3</span> <span class="os-badge">OS 3</span></h3>
+  <div class="hanger-bridge" aria-hidden="true"><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span></div>
+  <div class="theme-list" id="os3"></div>
+ </section>
+ <section class="category">
+  <h3 class="category-title category-title--bonus"><span>THEME TẶNG KÈM OS4+OS3</span> <span class="os-badge">FREE</span></h3>
+  <div class="hanger-bridge" aria-hidden="true"><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span></div>
+  <div class="theme-list" id="bonus"></div>
+ </section>
 </main>
 <section class="contact-panel"><h2>Liên hệ mua Theme</h2><p>Muốn mua theme hoặc cần tư vấn phiên bản tương thích? Nhắn trực tiếp cho Lợi Nguyễn qua Telegram.</p><a class="contact-btn" href="https://t.me/loiisme" target="_blank" rel="noopener">✈ Nhắn Telegram @loiisme</a></section>
 
@@ -442,3 +500,4 @@ renderList("os4",THEMES.os4,"rank");
 renderList("os3",THEMES.os3,"rank");
 renderList("bonus",THEMES.bonus,"preview");
 </script></body></html>
+ 
