@@ -464,6 +464,64 @@ footer{color:#9aa9c7}
  .donate-holder{font-size:clamp(11px,2.9vw,13px)}
 }
 
+
+/* ===== TINH CHỈNH: TIÊU ĐỀ DANH MỤC TƯƠI SÁNG HƠN ===== */
+.category-title{
+  filter:saturate(1.16) brightness(1.12);
+  box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.38);
+}
+.category-title--os4{
+  background:linear-gradient(105deg,#704cff 0%,#438cff 52%,#29cce0 100%);
+  border-color:#9bb5ff;
+}
+.category-title--os4::before{background:#d6ffff;box-shadow:0 0 16px #b8ffff}
+.category-title--os3{
+  background:linear-gradient(105deg,#08a99b 0%,#20c99c 52%,#83d94f 100%);
+  border-color:#78f0c9;
+}
+.category-title--os3::before{background:#e8ffad;box-shadow:0 0 16px #d6ff9b}
+.category-title--bonus{
+  background:linear-gradient(105deg,#bd4fe5 0%,#f05aa9 54%,#ff9a55 100%);
+  border-color:#ffc0dc;
+}
+.category-title--bonus::before{background:#fff0b8;box-shadow:0 0 16px #ffd6a0}
+.category-title .os-badge{
+  background:rgba(255,255,255,.24);
+  border-color:rgba(255,255,255,.72);
+  box-shadow:0 3px 12px rgba(35,20,80,.18);
+}
+@media(hover:hover){
+ .category-title:hover{filter:saturate(1.25) brightness(1.18);transform:translateY(-2px)}
+}
+
+
+/* ===== V3.2: ĐỒNG BỘ ICON, PHÂN CẤP CHỮ VÀ NHẤN TT NGÂN HÀNG ===== */
+/* Icon trước tên theme: cùng một nền gradient để danh sách gọn và thống nhất */
+.theme-icon,
+.theme-row:nth-child(4n+2) .theme-icon,
+.theme-row:nth-child(4n+3) .theme-icon,
+.theme-row:nth-child(4n) .theme-icon{
+  background:linear-gradient(140deg,#5968f4 0%,#397fe9 52%,#20bfc4 100%)!important;
+  color:#ffffff!important;
+  border:1px solid rgba(190,224,255,.78)!important;
+  box-shadow:0 4px 15px rgba(54,111,230,.42),inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+/* Tên theme sáng, nổi bật; chú thích dịu hơn để tạo thứ bậc */
+.theme-name{
+  color:#ffe08a!important;
+  font-weight:850!important;
+  text-shadow:0 1px 8px rgba(255,190,75,.22)!important;
+}
+.theme-desc{
+  color:#c4d2eb!important;
+  font-weight:500;
+}
+/* Tiêu đề thông tin ngân hàng chuyển sang đỏ nổi bật */
+.donate-title{
+  color:#ff525f!important;
+  text-shadow:0 2px 13px rgba(255,65,90,.28)!important;
+}
+
 </style>
 </head>
 <body>
