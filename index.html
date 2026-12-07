@@ -143,6 +143,43 @@ header{padding:25px 0 15px}
 .hanger-cord::before{top:-2px}
 .hanger-cord::after{bottom:-2px}
 
+/* Download buttons under each OS category */
+.theme-downloads{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ width:100%;
+ margin:18px auto 22px;
+ text-align:center;
+}
+.theme-download-btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ min-height:46px;
+ max-width:100%;
+ padding:10px 24px;
+ border:1px solid rgba(151,226,255,.8);
+ border-radius:14px;
+ background:linear-gradient(105deg,#12aeb9 0%,#3978ed 52%,#9850d8 100%);
+ color:#fff;
+ font:800 15px/1.25 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+ letter-spacing:.15px;
+ text-align:center;
+ white-space:normal;
+ box-shadow:0 7px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.38),0 0 16px rgba(65,125,235,.2);
+ cursor:pointer;
+ transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.theme-download-btn:hover{
+ filter:brightness(1.12) saturate(1.08);
+ transform:translateY(-2px);
+ box-shadow:0 10px 24px rgba(0,0,0,.32),0 0 20px rgba(82,132,255,.35);
+}
+.theme-download-btn:active{transform:scale(.97)}
+.theme-download-btn:focus-visible{outline:2px solid #b8f4ff;outline-offset:3px}
+
 /* Theme rows */
 .theme-list{display:grid;gap:12px}
 .theme-row{
