@@ -298,8 +298,18 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  background:linear-gradient(145deg,#1b2948,#111b32);color:#fff;
  box-shadow:0 25px 90px #000b;
 }
-.access-dialog .dialog-head{padding-right:30px;margin-bottom:10px}
-.access-dialog .access-title{font-size:clamp(17px,4vw,21px);font-weight:950;letter-spacing:.3px;color:#fff;margin:0}
+.access-dialog .dialog-head{
+ position:relative;display:flex;justify-content:center;align-items:center;
+ padding:0 38px 0 12px;margin:0 0 15px;
+ min-height:54px;border:1px solid #5b83bc;border-radius:15px;
+ background:linear-gradient(105deg,#168da9,#4168e9 58%,#8952d5);
+ box-shadow:0 7px 20px #0005, inset 0 1px 0 #ffffff35;
+}
+.access-dialog .access-title{
+ width:100%;text-align:center;font-size:clamp(17px,4vw,21px);
+ font-weight:950;letter-spacing:.35px;color:#fff;margin:0;
+ text-shadow:0 1px 5px #10234d88;
+}
 .access-dialog .x{
  position:absolute;right:10px;top:10px;width:27px;height:27px;padding:0;
  display:grid;place-items:center;border:1px solid #64769b;border-radius:50%;
@@ -311,10 +321,15 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 .access-label{display:block;color:#d8e3f7;font-size:13px;font-weight:750;margin:0 0 6px}
 .access-input{width:100%;padding:12px 13px;border:1px solid #5c719f;border-radius:11px;background:#0f1930;color:#fff;font:14px system-ui;outline:none}
 .access-input:focus{border-color:#65e1dc;box-shadow:0 0 0 3px #65e1dc22}
-.access-actions{display:flex;justify-content:center;margin-top:13px}
-.access-download{width:100%;padding:12px 18px;border:1px solid #9be7ff;border-radius:12px;background:linear-gradient(105deg,#168da9,#4168e9 58%,#8952d5);color:#fff;font-size:15px;font-weight:950;cursor:pointer;box-shadow:0 7px 18px #0005}
-.access-download:hover{filter:brightness(1.12)}
-.access-hint{margin:10px 1px 0;color:#b9c8e2;font-size:12px;line-height:1.55;text-align:center}
+.access-actions{display:flex;justify-content:center;margin:15px 0 2px}
+.access-download{
+ width:auto;min-width:145px;max-width:210px;padding:10px 25px;
+ border:1px solid #83e8f4;border-radius:999px;
+ background:linear-gradient(105deg,#10a9b8,#4168e9 58%,#9850d7);
+ color:#fff;font-size:15px;font-weight:950;letter-spacing:.15px;
+ cursor:pointer;box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;
+}
+.access-download:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .access-support{margin-top:17px;padding-top:15px;border-top:1px solid #ffffff2b;text-align:center}
 .access-support-question{margin:0 0 10px;color:#fff;font-size:14px;font-weight:850}
 .access-support-links{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}
@@ -504,15 +519,9 @@ cho phiên bản OS phù hợp với thiết bị của bạn.
    <button class="x" id="closeAccessModal" type="button" aria-label="Đóng">✕</button>
   </div>
   <div class="access-request">Xin quyền truy cập tải File</div>
-  <form id="accessRequestForm">
-   <label class="access-check"><input id="viewerCheck" type="checkbox" required><span><strong>NGƯỜI XEM</strong></span></label>
-   <label class="access-label" for="contactName">Lời nhắn (Tên Facebook hoặc Telegram)</label>
-   <input class="access-input" id="contactName" type="text" placeholder="Nhập tên Facebook hoặc Telegram..." required maxlength="100">
-   <div class="access-actions">
-    <button class="access-download" id="accessDownload" type="submit">Tải xuống</button>
-   </div>
-   <p class="access-hint">Điền thông tin rồi bấm Tải xuống để mở Google Drive. Tại đó, chọn “Yêu cầu quyền truy cập” bằng tài khoản Google của bạn.</p>
-  </form>
+  <div class="access-actions">
+   <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
+  </div>
   <section class="access-support" aria-label="Ủng hộ nhà phát triển">
    <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
    <div class="access-support-links">
@@ -593,13 +602,16 @@ function renderList(id,items,mode){
    b.addEventListener("click",()=>openPreview(THEMES[b.dataset.os][Number(b.dataset.index)]));
   });
  }
- const downloads=document.createElement("div");
- downloads.className="theme-downloads";
- downloads.innerHTML='<button class="theme-download-btn" type="button" data-download-os="os4">⬇ Download Theme OS4</button><button class="theme-download-btn os3" type="button" data-download-os="os3">⬇ Download Theme OS3</button>';
- el.appendChild(downloads);
- downloads.querySelectorAll("[data-download-os]").forEach(button=>{
-  button.addEventListener("click",()=>openAccess(button.dataset.downloadOs));
- });
+ if(id==="os4" || id==="os3"){
+  const downloads=document.createElement("div");
+  downloads.className="theme-downloads";
+  const os=id.toUpperCase();
+  downloads.innerHTML=`<button class="theme-download-btn ${id}" type="button" data-download-os="${id}">⬇ Download THEME ${os}</button>`;
+  el.appendChild(downloads);
+  downloads.querySelectorAll("[data-download-os]").forEach(button=>{
+   button.addEventListener("click",()=>openAccess(button.dataset.downloadOs));
+  });
+ }
 }
 
 function updateSlideUI(index){
@@ -738,18 +750,8 @@ $("#accessNotYet").addEventListener("click",e=>{
 $("#accessModal").addEventListener("click",e=>{
  if(e.target.id==="accessModal")closeAccess();
 });
-$("#accessRequestForm").addEventListener("submit",e=>{
- e.preventDefault();
- const contact=$("#contactName").value.trim();
- if(!$("#viewerCheck").checked){
-  $("#viewerCheck").reportValidity();
-  return;
- }
- if(!contact){
-  $("#contactName").reportValidity();
-  return;
- }
- // Mở Drive để khách tự gửi yêu cầu cấp quyền bằng tài khoản Google.
+$("#accessDownload").addEventListener("click",()=>{
+ // Mở đúng thư mục Drive theo phiên bản theme khách đã chọn.
  window.open(DOWNLOAD_LINKS[selectedDownloadOS],"_blank","noopener");
 });
 
