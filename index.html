@@ -146,10 +146,20 @@ header{padding:25px 0 15px}
 /* Download buttons under each OS category */
 .theme-downloads{
  display:flex;
+ flex-direction:column;
  justify-content:center;
  align-items:center;
+ gap:7px;
  width:100%;
  margin:8px auto 6px;
+ text-align:center;
+}
+.theme-download-note{
+ margin:0;
+ color:#c3cde4;
+ font-size:12px;
+ line-height:1.45;
+ font-weight:500;
  text-align:center;
 }
 .theme-download-btn{
@@ -596,9 +606,6 @@ cho phiên bản OS phù hợp với thiết bị của bạn.
     <li>Sau đó nhấn <strong>Gửi yêu cầu</strong>.</li>
    </ol>
   </div>
-  <div class="access-actions">
-   <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
-  </div>
   <section class="access-support" aria-label="Ủng hộ nhà phát triển">
    <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
    <div class="access-support-links">
@@ -606,6 +613,9 @@ cho phiên bản OS phù hợp với thiết bị của bạn.
     <a class="access-notyet" href="#" id="accessNotYet">Tôi chưa😢</a>
    </div>
    <p class="access-coffee-text">Hãy mời nhà phát triển 1 cốc cà phê để được phê duyệt quyền truy cập.</p>
+  <div class="access-actions">
+   <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
+  </div>
    <section class="donate-card" id="accessBankCard" aria-label="Thông tin ngân hàng">
     <div class="donate-left">
      <div class="donate-qr-frame">
@@ -692,7 +702,7 @@ function renderList(id,items,mode){
   const downloads=document.createElement("div");
   downloads.className="theme-downloads";
   const os=id.toUpperCase();
-  downloads.innerHTML=`<button class="theme-download-btn ${id}" type="button" data-download-os="${id}">⬇ Download THEME ${os}</button>`;
+  downloads.innerHTML=`<button class="theme-download-btn ${id}" type="button" data-download-os="${id}">⬇ Download THEME ${os}</button><p class="theme-download-note">Nhận Full THEME OS ${id==="os4"?"4":"3"} + các THEME mục tặng kèm</p>`;
   el.appendChild(downloads);
   downloads.querySelectorAll("[data-download-os]").forEach(button=>{
    button.addEventListener("click",()=>openAccess(button.dataset.downloadOs));
