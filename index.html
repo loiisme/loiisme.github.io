@@ -615,6 +615,42 @@ renderList("os4",THEMES.os4,"rank");
 renderList("os3",THEMES.os3,"rank");
 renderList("bonus",THEMES.bonus,"preview");
 </script>
+<!-- Bắt đầu bộ đếm truy cập theo ngày & tổng lượt (Firebase Realtime Database) -->
+<!-- Bắt đầu bộ đếm truy cập theo ngày & tổng lượt -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { getDatabase, ref, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyClM5zRd8sCCDFmGuCMn09c8mFxckKXaJE",
+    authDomain: "demtruycap-8c7ad.firebaseapp.com",
+    databaseURL: "https://demtruycap-8c7ad-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "demtruycap-8c7ad",
+    storageBucket: "demtruycap-8c7ad.firebasestorage.app",
+    messagingSenderId: "767477751548",
+    appId: "1:767477751548:web:a5c16ced05ffb109dc0179",
+    measurementId: "G-X7B5QQ75XP"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  const todayKey = `${yyyy}-${mm}-${dd}`;
+
+  const dayRef = ref(db, `daily_visits/${todayKey}/count`);
+  const totalRef = ref(db, `total_visits/count`);
+
+  Promise.all([
+    runTransaction(dayRef, (current) => (current || 0) + 1),
+    runTransaction(totalRef, (current) => (current || 0) + 1)
+  ]).catch((error) => {
+    console.error("Lỗi ghi nhận lượt truy cập:", error);
+  });
+</script>
+<!-- Kết thúc bộ đếm truy cập -->
 </body>
 </html>
- 
