@@ -290,6 +290,57 @@ header{padding:25px 0 15px}
 
 footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 
+/* Access / download popup */
+#accessModal{z-index:40;overflow-y:auto;align-items:flex-start;padding:18px 12px}
+.access-dialog{
+ position:relative;width:min(520px,100%);max-height:calc(100vh - 36px);overflow-y:auto;
+ margin:auto;padding:20px 17px 18px;border:1px solid #6276aa;border-radius:22px;
+ background:linear-gradient(145deg,#1b2948,#111b32);color:#fff;
+ box-shadow:0 25px 90px #000b;
+}
+.access-dialog .dialog-head{padding-right:30px;margin-bottom:10px}
+.access-dialog .access-title{font-size:clamp(17px,4vw,21px);font-weight:950;letter-spacing:.3px;color:#fff;margin:0}
+.access-dialog .x{
+ position:absolute;right:10px;top:10px;width:27px;height:27px;padding:0;
+ display:grid;place-items:center;border:1px solid #64769b;border-radius:50%;
+ background:#29395b;color:#fff;font-size:13px;line-height:1;z-index:2;
+}
+.access-request{text-align:center;color:#ffc96b;font-size:15px;font-weight:900;margin:4px 0 15px}
+.access-check{display:flex;align-items:center;gap:9px;margin:0 0 13px;padding:10px 12px;border:1px solid #53658e;border-radius:12px;background:#202f50;color:#fff}
+.access-check input{width:17px;height:17px;accent-color:#54d9d0}
+.access-label{display:block;color:#d8e3f7;font-size:13px;font-weight:750;margin:0 0 6px}
+.access-input{width:100%;padding:12px 13px;border:1px solid #5c719f;border-radius:11px;background:#0f1930;color:#fff;font:14px system-ui;outline:none}
+.access-input:focus{border-color:#65e1dc;box-shadow:0 0 0 3px #65e1dc22}
+.access-actions{display:flex;justify-content:center;margin-top:13px}
+.access-download{width:100%;padding:12px 18px;border:1px solid #9be7ff;border-radius:12px;background:linear-gradient(105deg,#168da9,#4168e9 58%,#8952d5);color:#fff;font-size:15px;font-weight:950;cursor:pointer;box-shadow:0 7px 18px #0005}
+.access-download:hover{filter:brightness(1.12)}
+.access-hint{margin:10px 1px 0;color:#b9c8e2;font-size:12px;line-height:1.55;text-align:center}
+.access-support{margin-top:17px;padding-top:15px;border-top:1px solid #ffffff2b;text-align:center}
+.access-support-question{margin:0 0 10px;color:#fff;font-size:14px;font-weight:850}
+.access-support-links{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.access-supported{color:#ffe18d;font-size:14px;font-weight:950;text-decoration:none;text-shadow:0 0 12px #ffc85755}
+.access-supported:hover{color:#fff1bd;text-decoration:underline}
+.access-notyet{color:#b8c5dc;font-size:13px;font-weight:400;text-decoration:none}
+.access-notyet:hover{color:#fff;text-decoration:underline}
+.access-coffee-text{margin:0 0 10px;color:#ffd98a;font-size:13px;line-height:1.5;font-weight:800}
+.access-bank-card{
+ display:grid;grid-template-columns:94px minmax(0,1fr);align-items:center;gap:12px;
+ padding:12px;border:1px solid #536a91;border-radius:15px;
+ background:linear-gradient(140deg,#202f50,#17233e);text-align:left;
+}
+@keyframes bankNudge{
+ 0%,100%{border-color:#536a91;box-shadow:0 0 0 0 rgba(255,201,107,0)}
+ 25%,75%{border-color:#ffd166;box-shadow:0 0 0 4px rgba(255,209,102,.28),0 0 22px rgba(255,209,102,.42)}
+ 50%{border-color:#fff0b3;box-shadow:0 0 0 6px rgba(255,209,102,.16),0 0 28px rgba(255,209,102,.55)}
+}
+.access-bank-card.nudge-once{animation:bankNudge 1.05s ease-in-out 1;}
+.access-bank-qr{width:94px;aspect-ratio:1;background:#fff;padding:4px;border:2px solid #fff;border-radius:10px;object-fit:contain}
+.access-bank-details{min-width:0;display:flex;flex-direction:column;gap:4px}
+.access-bank-name{align-self:flex-start;padding:3px 9px;border:1px solid #4bbd9a;border-radius:99px;background:#174e48;color:#a9ffe0;font-size:11px;font-weight:900}
+.access-bank-account{font-size:clamp(15px,3.8vw,19px);font-weight:950;letter-spacing:.25px;overflow-wrap:anywhere;color:#fff}
+.access-bank-holder{font-size:12px;color:#c2cde3;font-weight:650;overflow-wrap:anywhere}
+@media(max-width:390px){.access-bank-card{grid-template-columns:76px minmax(0,1fr);gap:9px;padding:9px}.access-bank-qr{width:76px}.access-bank-account{font-size:14px}}
+
 /* Preview Modal */
 .modal{display:none;position:fixed;inset:0;z-index:30;background:rgba(4,8,20,.82);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:16px}
 .modal.show{display:flex}
@@ -446,6 +497,41 @@ cho phiên bản OS phù hợp với thiết bị của bạn.
 <footer>© <span id="year"></span> Lợi Nguyễn Theme · Xiaomi &amp; HyperOS</footer>
 </div>
 
+<div class="modal" id="accessModal" aria-hidden="true">
+ <div class="access-dialog" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <div class="dialog-head">
+   <h3 class="access-title" id="accessTitle">DOWNLOAD THEME OS4</h3>
+   <button class="x" id="closeAccessModal" type="button" aria-label="Đóng">✕</button>
+  </div>
+  <div class="access-request">Xin quyền truy cập tải File</div>
+  <form id="accessRequestForm">
+   <label class="access-check"><input id="viewerCheck" type="checkbox" required><span><strong>NGƯỜI XEM</strong></span></label>
+   <label class="access-label" for="contactName">Lời nhắn (Tên Facebook hoặc Telegram)</label>
+   <input class="access-input" id="contactName" type="text" placeholder="Nhập tên Facebook hoặc Telegram..." required maxlength="100">
+   <div class="access-actions">
+    <button class="access-download" id="accessDownload" type="submit">Tải xuống</button>
+   </div>
+   <p class="access-hint">Điền thông tin rồi bấm Tải xuống để mở Google Drive. Tại đó, chọn “Yêu cầu quyền truy cập” bằng tài khoản Google của bạn.</p>
+  </form>
+  <section class="access-support" aria-label="Ủng hộ nhà phát triển">
+   <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
+   <div class="access-support-links">
+    <a class="access-supported" href="https://t.me/loiisme" target="_blank" rel="noopener">Đã ủng hộ 🥰</a>
+    <a class="access-notyet" href="#" id="accessNotYet">Tôi chưa😢</a>
+   </div>
+   <p class="access-coffee-text">Hãy mời nhà phát triển 1 cốc cà phê để được phê duyệt quyền truy cập.</p>
+   <div class="access-bank-card" id="accessBankCard">
+    <img class="access-bank-qr" src="designer_donation_qr.png" alt="Mã QR chuyển khoản Techcombank">
+    <div class="access-bank-details">
+     <span class="access-bank-name">Techcombank</span>
+     <div class="access-bank-account">19030390259015</div>
+     <div class="access-bank-holder">NGUYEN DUC LOI</div>
+    </div>
+   </div>
+  </section>
+ </div>
+</div>
+
 <div class="modal" id="previewModal" aria-hidden="true">
  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="dialog-head">
@@ -507,6 +593,13 @@ function renderList(id,items,mode){
    b.addEventListener("click",()=>openPreview(THEMES[b.dataset.os][Number(b.dataset.index)]));
   });
  }
+ const downloads=document.createElement("div");
+ downloads.className="theme-downloads";
+ downloads.innerHTML='<button class="theme-download-btn" type="button" data-download-os="os4">⬇ Download Theme OS4</button><button class="theme-download-btn os3" type="button" data-download-os="os3">⬇ Download Theme OS3</button>';
+ el.appendChild(downloads);
+ downloads.querySelectorAll("[data-download-os]").forEach(button=>{
+  button.addEventListener("click",()=>openAccess(button.dataset.downloadOs));
+ });
 }
 
 function updateSlideUI(index){
@@ -608,6 +701,56 @@ copyDonateButton.addEventListener("click",async()=>{
   copyDonateButton.textContent="Sao chép STK";
   copyDonateButton.classList.remove("copied");
  },2200);
+});
+
+const DOWNLOAD_LINKS={
+ os4:"https://drive.google.com/drive/folders/1RX8CmIgv9SYwnDCZdf8STGbsBYUTdFp_",
+ os3:"https://drive.google.com/drive/folders/1ihX8VqkzQ4VeYyjmtwl0uc1yivccgI5C"
+};
+let selectedDownloadOS="os4";
+function openAccess(os){
+ selectedDownloadOS=os;
+ const title=os==="os4"?"DOWNLOAD THEME OS4":"DOWNLOAD THEME OS3";
+ $("#accessTitle").textContent=title;
+ $("#accessDownload").dataset.link=DOWNLOAD_LINKS[os];
+ $("#accessModal").classList.add("show");
+ $("#accessModal").setAttribute("aria-hidden","false");
+ $("#viewerCheck").checked=false;
+ $("#contactName").value="";
+}
+function closeAccess(){
+ $("#accessModal").classList.remove("show");
+ $("#accessModal").setAttribute("aria-hidden","true");
+}
+$("#closeAccessModal").addEventListener("click",closeAccess);
+$("#accessNotYet").addEventListener("click",e=>{
+ e.preventDefault();
+ const dialog=$(".access-dialog");
+ const bankCard=$("#accessBankCard");
+ // Cuộn nội dung popup xuống phần thông tin ngân hàng, giữ popup đang mở.
+ bankCard.scrollIntoView({behavior:"smooth",block:"center"});
+ // Khởi động lại animation để mỗi lần bấm chỉ nhấp nháy đúng một lượt.
+ bankCard.classList.remove("nudge-once");
+ void bankCard.offsetWidth;
+ bankCard.classList.add("nudge-once");
+ bankCard.addEventListener("animationend",()=>bankCard.classList.remove("nudge-once"),{once:true});
+});
+$("#accessModal").addEventListener("click",e=>{
+ if(e.target.id==="accessModal")closeAccess();
+});
+$("#accessRequestForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const contact=$("#contactName").value.trim();
+ if(!$("#viewerCheck").checked){
+  $("#viewerCheck").reportValidity();
+  return;
+ }
+ if(!contact){
+  $("#contactName").reportValidity();
+  return;
+ }
+ // Mở Drive để khách tự gửi yêu cầu cấp quyền bằng tài khoản Google.
+ window.open(DOWNLOAD_LINKS[selectedDownloadOS],"_blank","noopener");
 });
 
 $("#year").textContent=new Date().getFullYear();
