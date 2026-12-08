@@ -315,25 +315,54 @@ header{padding:24px 0 14px}
 .theme-download-btn:focus-visible{outline:2px solid #b8f4ff;outline-offset:3px}
 
 /* Animated Download Arrow Icon */
+@keyframes dlGalaxyBorderShift{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+@keyframes dlGalaxyGlowPulse{
+ 0%,100%{
+  box-shadow:0 0 11px rgba(0,242,254,.55),0 0 18px rgba(255,78,205,.35),inset 0 1px 2px rgba(145,255,195,.45);
+ }
+ 50%{
+  box-shadow:0 0 15px rgba(57,255,136,.65),0 0 22px rgba(110,120,255,.55),inset 0 1px 3px rgba(255,255,255,.6);
+ }
+}
 .dl-arrow-badge{
  display:inline-flex;
  align-items:center;
  justify-content:center;
- width:24px;
- height:24px;
- flex:0 0 24px;
- border-radius:8px;
- background:rgba(255,255,255,.2);
- border:1px solid rgba(255,255,255,.45);
- box-shadow:0 2px 8px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.4);
+ width:28px;
+ height:28px;
+ flex:0 0 28px;
+ padding:1.8px;
+ border-radius:9px;
+ background:linear-gradient(125deg,#00f2fe,#6578ff,#ff4ecd,#ffd166,#2dff7a,#00f2fe);
+ background-size:260% 260%;
+ animation:dlGalaxyBorderShift 3.6s linear infinite, dlGalaxyGlowPulse 2.6s ease-in-out infinite;
  position:relative;
  overflow:hidden;
 }
+.dl-arrow-badge__inner{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:100%;
+ height:100%;
+ border-radius:7.2px;
+ background:linear-gradient(145deg,#093b33 0%,#0f5642 58%,#146b4c 100%);
+ box-shadow:inset 0 1px 2px rgba(168,255,206,.35);
+}
 .dl-arrow-svg{
- width:15px;
- height:15px;
+ width:16px;
+ height:16px;
  display:block;
  overflow:visible;
+ color:#3cff88;
+ filter:
+  drop-shadow(0 0 2px rgba(0,242,254,.95))
+  drop-shadow(0 0 5px rgba(255,78,205,.7))
+  drop-shadow(0 0 6px rgba(60,255,136,.75));
 }
 .dl-arrow-shaft{
  transform-origin:12px 10px;
@@ -344,16 +373,17 @@ header{padding:24px 0 14px}
  animation:dlTrayPulse 1.35s ease-in-out infinite;
 }
 @keyframes dlArrowBounce{
- 0%,100%{transform:translateY(-1.8px);opacity:.92}
+ 0%,100%{transform:translateY(-1.8px);opacity:1}
  45%{transform:translateY(2.2px);opacity:1}
  65%{transform:translateY(.4px);opacity:1}
 }
 @keyframes dlTrayPulse{
- 0%,100%{opacity:.72;transform:scaleX(.94)}
- 45%{opacity:1;transform:scaleX(1.06);filter:drop-shadow(0 0 4px #a5f8ff)}
+ 0%,100%{opacity:.92;transform:scaleX(.96)}
+ 45%{opacity:1;transform:scaleX(1.08);filter:drop-shadow(0 0 5px #5cff9d)}
 }
 @media(prefers-reduced-motion:reduce){
- .dl-arrow-shaft,.dl-arrow-tray{animation:none}
+ .dl-arrow-badge,.dl-arrow-shaft,.dl-arrow-tray{animation:none}
+ .dl-arrow-badge{background:linear-gradient(125deg,#00f2fe,#ff4ecd,#2dff7a)}
 }
 
 /* Theme rows */
@@ -842,7 +872,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
   <section class="access-contact" id="access-contact" aria-label="Ủng hộ nhà phát triển">
    <h2>Ủng hộ nhà phát triển</h2>
    <p class="donate-instruction">
-   <strong>Sau khi chuyển khoản, chụp Bill gửi qua Telegram của mình để nhận quyền truy cập.</strong>
+   <strong>Sau khi mời Cafe bạn hãy chụp Bill gửi qua Telegram của mình để nhận quyền truy cập nhé.Cảm ơn bạn đã ủng hộ❤️</strong>
    </p>
    <div class="access-support-prompt">
     <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
@@ -963,7 +993,7 @@ function renderList(id, items, mode){
   const downloads = document.createElement("div");
   downloads.className = "theme-downloads";
   const os = id.toUpperCase();
-  const arrowIcon = `<span class="dl-arrow-badge" aria-hidden="true"><svg class="dl-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="dl-arrow-shaft"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/></g><path class="dl-arrow-tray" d="M5 19.5h14"/></svg></span>`;
+  const arrowIcon = `<span class="dl-arrow-badge" aria-hidden="true"><span class="dl-arrow-badge__inner"><svg class="dl-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="dl-arrow-shaft"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/></g><path class="dl-arrow-tray" d="M5 19.5h14"/></svg></span></span>`;
   downloads.innerHTML = `<button class="theme-download-btn ${id}" type="button" data-download-os="${id}">${arrowIcon}<span>Download THEME ${os}</span></button><p class="theme-download-note">( Nhận Full THEME OS ${id === "os4" ? "4" : "3"} + các THEME mục tặng kèm )</p>`;
   el.appendChild(downloads);
   downloads.querySelectorAll("[data-download-os]").forEach(button => {
