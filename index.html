@@ -42,9 +42,14 @@ body{
 }
 .wrap{width:min(960px,calc(100% - 30px));margin:auto}
 
-/* Header & Brand */
-header{padding:25px 0 15px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.6px;font-size:20px;color:#fff;user-select:none}
+/* Header & Brand (đưa phần nhãn kiểu ToolProMax lên trên cùng, thay cho Lợi Nguyễn Theme hiện tại, nền & chữ hài hòa với web) */
+header{padding:24px 0 14px}
+.top-brand-bar{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
 .logo{
  width:44px;height:44px;flex:0 0 44px;display:block;
  border-radius:50%;object-fit:cover;
@@ -52,23 +57,126 @@ header{padding:25px 0 15px}
  background:#0b1020;
  box-shadow:0 0 24px #8b5cf688,0 8px 22px #0007;
 }
-.brand-text{display:inline-flex;align-items:center;gap:6px;text-transform:uppercase;font-weight:900}
-.brand-text .part1{color:#fff;text-shadow:0 2px 12px #9b75ff66}
-.brand-text .part2{color:#ffd36c;text-shadow:0 2px 12px #ffb84d55}
-.brand-text .part3{color:#5be8e4;text-shadow:0 2px 12px #27d7d055}
+
+.top-brand-pill{
+ position:relative;
+ overflow:hidden;
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ padding:8px 18px;
+ border-radius:999px;
+ font-size:clamp(13px,2.1vw,15px);
+ font-weight:900;
+ letter-spacing:.55px;
+ text-transform:uppercase;
+ background:linear-gradient(105deg,rgba(92,68,214,.55) 0%,rgba(62,115,232,.48) 52%,rgba(24,165,176,.46) 100%);
+ border:1px solid rgba(154,198,255,.58);
+ box-shadow:0 8px 24px rgba(6,11,26,.42),0 0 20px rgba(95,126,255,.22),inset 0 1px 0 rgba(255,255,255,.28);
+ user-select:none;
+}
+.top-brand-pill::before{
+ content:"";
+ position:absolute;
+ inset:-20% -35%;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.26) 50%,transparent 70%);
+ transform:translateX(-120%);
+ animation:pillGlintSweep 3.8s ease-in-out infinite;
+ pointer-events:none;
+}
+.top-brand-pill__dot{
+ position:relative;
+ z-index:1;
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#ffd36c;
+ box-shadow:0 0 10px #ffd36c,0 0 16px rgba(255,211,108,.75);
+ flex:0 0 8px;
+ animation:dotSparkle 2.2s ease-in-out infinite;
+}
+.top-brand-pill__text{
+ position:relative;
+ z-index:1;
+ display:inline-block;
+ background:linear-gradient(
+  110deg,
+  #ffffff 0%,
+  #ffe39e 24%,
+  #9cfaf2 46%,
+  #ffffff 54%,
+  #d8c2ff 76%,
+  #fff2c6 100%
+ );
+ background-size:240% 100%;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 0 7px rgba(255,235,175,.55)) drop-shadow(0 1px 4px rgba(6,10,24,.55));
+ animation:textShintGlint 2.8s linear infinite,textSparkleGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes textShintGlint{
+ 0%{background-position:180% 50%}
+ 55%{background-position:-40% 50%}
+ 100%{background-position:-40% 50%}
+}
+@keyframes textSparkleGlow{
+ 0%,100%{filter:drop-shadow(0 0 5px rgba(255,232,163,.5)) drop-shadow(0 1px 4px rgba(6,10,24,.55))}
+ 50%{filter:drop-shadow(0 0 11px rgba(255,255,255,.92)) drop-shadow(0 0 16px rgba(156,250,242,.6)) drop-shadow(0 1px 4px rgba(6,10,24,.55))}
+}
+@keyframes pillGlintSweep{
+ 0%,62%{transform:translateX(-125%);opacity:0}
+ 78%{opacity:1}
+ 100%{transform:translateX(125%);opacity:0}
+}
+@keyframes dotSparkle{
+ 0%,100%{transform:scale(1);box-shadow:0 0 8px #ffd36c}
+ 50%{transform:scale(1.28);box-shadow:0 0 14px #ffffff,0 0 18px #ffd36c}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .top-brand-pill::before,
+ .top-brand-pill__dot,
+ .top-brand-pill__text{animation:none}
+ .top-brand-pill__text{
+  background:none;
+  color:#fff2c6;
+  filter:drop-shadow(0 0 6px rgba(255,225,145,.5));
+ }
+}
 
 /* Hero */
-.hero{padding:35px 0 27px}
+.hero{padding:32px 0 27px}
+/* Phần KHO GIAO DIỆN VIỆT HÓA: phong cách thẻ vát góc/bo góc vuông vắn kiểu badge công nghệ & thanh tag riêng biệt, tránh trùng kiểu pill bo tròn phát sáng của Lợi Nguyễn Theme */
 .eyebrow{
- display:inline-flex;align-items:center;gap:8px;
- font-size:12px;letter-spacing:1.4px;font-weight:900;text-transform:uppercase;
- padding:7px 15px;border-radius:999px;
- color:#9af5f2;
- background:linear-gradient(90deg,#25245b,#124d59);
- border:1px solid #4c83d8;
- box-shadow:0 0 22px #3976e855;
+ display:inline-flex;align-items:center;gap:9px;
+ font-size:11.5px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase;
+ padding:6px 13px 6px 11px;border-radius:7px;
+ color:#dce7ff;
+ background:rgba(16,25,48,.82);
+ border:1px solid rgba(110,145,220,.45);
+ border-left:3.5px solid #38e2d8;
+ box-shadow:0 6px 18px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08);
 }
-.eyebrow::before{content:"✦";color:#ffd36c;font-size:13px;text-shadow:0 0 10px #ffc857}
+.eyebrow::before{
+ content:"//";
+ color:#38e2d8;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+.eyebrow__tag{
+ margin-left:2px;
+ padding:2px 6px;
+ border-radius:4px;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:.8px;
+ color:#0c152b;
+ background:#7ce8e2;
+}
+
 .hero h1{
  font-size:clamp(32px,6vw,48px);line-height:1.12;margin:12px 0;
  color:#fff;text-shadow:0 4px 25px #0007;
@@ -226,7 +334,6 @@ header{padding:25px 0 15px}
 .theme-icon.extra-1,
 .theme-icon.extra-2,
 .theme-icon.extra-3{
- /* Cùng một tông tím hồng, khác nền xanh-cyan của ba theme phía trên */
  background:linear-gradient(140deg,#a64de0 0%,#8b45d1 52%,#713dbb 100%);
  border-color:rgba(224,195,255,.92);
  box-shadow:0 4px 15px rgba(151,83,220,.45),inset 0 1px 0 rgba(255,255,255,.4);
@@ -504,7 +611,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 .access-bank-card.nudge-once,.donate-card.nudge-once{animation:bankNudge 1.05s ease-in-out 1;}
 .access-bank-qr{width:94px;aspect-ratio:1;background:#fff;padding:4px;border:2px solid #fff;border-radius:10px;object-fit:contain}
 .access-bank-details{min-width:0;display:flex;flex-direction:column;gap:4px}
-.access-bank-name{align-self:flex-start;padding:3px 9px;border:1px solid #4bbd9a;border-radius:99px;background:#174e48;color:#a9ffe0;font-size:11px;font-weight:900}
+.access-bank-name{align-self:flex-start;padding:3px 9px;border:1px solid #4bbd9a;border-radius:999px;background:#174e48;color:#a9ffe0;font-size:11px;font-weight:900}
 .access-bank-account{font-size:clamp(15px,3.8vw,19px);font-weight:950;letter-spacing:.25px;overflow-wrap:anywhere;color:#fff}
 .access-bank-holder{font-size:12px;color:#c2cde3;font-weight:650;overflow-wrap:anywhere}
 @media(max-width:390px){.access-bank-card{grid-template-columns:76px minmax(0,1fr);gap:9px;padding:9px}.access-bank-qr{width:76px}.access-bank-account{font-size:14px}}
@@ -582,18 +689,17 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 <body>
 <div class="wrap">
 <header>
- <div class="brand">
+ <div class="top-brand-bar">
   <img class="logo" src="favicon-LN.png" alt="LN – Lợi Nguyễn Theme" width="44" height="44">
-  <div class="brand-text">
-   <span class="part1">Lợi</span>
-   <span class="part2">Nguyễn</span>
-   <span class="part3">THEME</span>
+  <div class="top-brand-pill" aria-label="Lợi Nguyễn Theme">
+   <span class="top-brand-pill__dot" aria-hidden="true"></span>
+   <span class="top-brand-pill__text">Lợi Nguyễn Theme</span>
   </div>
  </div>
 </header>
 
 <section class="hero">
- <div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA</div>
+ <div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA <span class="eyebrow__tag">HYPEROS</span></div>
  <h1>Chọn theme phù hợp<br><span>cho thiết bị Xiaomi của bạn</span></h1>
  <p>Tổng hợp các bản theme Việt Hóa cho HyperOS 4, HyperOS 3 cùng danh mục tặng kèm và tác giả cộng đồng.</p>
 </section>
