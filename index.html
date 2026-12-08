@@ -42,7 +42,7 @@ body{
 }
 .wrap{width:min(960px,calc(100% - 30px));margin:auto}
 
-/* Header & Brand (đưa phần nhãn kiểu ToolProMax lên trên cùng, thay cho Lợi Nguyễn Theme hiện tại, nền & chữ hài hòa với web) */
+/* Header & Brand (Lồng logo bo tròn vào trong thanh pill + Hiệu ứng Galaxy cho chữ) */
 header{padding:24px 0 14px}
 .top-brand-bar{
  display:flex;
@@ -50,23 +50,16 @@ header{padding:24px 0 14px}
  gap:12px;
  flex-wrap:wrap;
 }
-.logo{
- width:44px;height:44px;flex:0 0 44px;display:block;
- border-radius:50%;object-fit:cover;
- border:1px solid #ffffff66;
- background:#0b1020;
- box-shadow:0 0 24px #8b5cf688,0 8px 22px #0007;
-}
 
 .top-brand-pill{
  position:relative;
  overflow:hidden;
  display:inline-flex;
  align-items:center;
- gap:9px;
- padding:8px 18px;
+ gap:10px;
+ padding:6px 20px 6px 8px;
  border-radius:999px;
- font-size:clamp(13px,2.1vw,15px);
+ font-size:clamp(14px,2.2vw,16px);
  font-weight:900;
  letter-spacing:.55px;
  text-transform:uppercase;
@@ -84,36 +77,44 @@ header{padding:24px 0 14px}
  animation:pillGlintSweep 3.8s ease-in-out infinite;
  pointer-events:none;
 }
-.top-brand-pill__dot{
+
+/* Ảnh logo bo tròn lồng bên trong pill */
+.top-brand-pill__logo{
+ width:34px;
+ height:34px;
+ flex:0 0 34px;
+ border-radius:50%;
+ object-fit:cover;
+ border:1px solid rgba(255,255,255,0.7);
+ background:#0b1020;
+ box-shadow:0 0 12px rgba(139,92,246,0.6), 0 2px 8px rgba(0,0,0,0.4);
  position:relative;
  z-index:1;
- width:8px;
- height:8px;
- border-radius:50%;
- background:#ffd36c;
- box-shadow:0 0 10px #ffd36c,0 0 16px rgba(255,211,108,.75);
- flex:0 0 8px;
- animation:dotSparkle 2.2s ease-in-out infinite;
 }
+
+/* Chữ Galaxy kết hợp các hiệu ứng cũ */
 .top-brand-pill__text{
  position:relative;
  z-index:1;
  display:inline-block;
- color:#ffffff;
- -webkit-text-stroke:1.1px rgba(255,244,204,.92);
+ background:linear-gradient(90deg, #ffffff 0%, #a5f3fc 25%, #f472b6 50%, #fbbf24 75%, #ffffff 100%);
+ background-size:200% auto;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ -webkit-text-stroke:0.8px rgba(255,244,204,.85);
  paint-order:stroke fill;
  text-shadow:
   0 0 8px rgba(255,255,255,.85),
   0 0 16px rgba(156,250,242,.65),
   0 1px 3px rgba(5,10,25,.85);
  filter:drop-shadow(0 0 6px rgba(255,240,190,.65));
- animation:textSparkleGlow 2.4s ease-in-out infinite;
+ animation:galaxyShift 4s linear infinite, textSparkleGlow 2.4s ease-in-out infinite;
 }
 
-@keyframes textShintGlint{
- 0%{background-position:180% 50%}
- 55%{background-position:-40% 50%}
- 100%{background-position:-40% 50%}
+@keyframes galaxyShift{
+ 0%{background-position:0% 50%}
+ 100%{background-position:200% 50%}
 }
 @keyframes textSparkleGlow{
  0%,100%{filter:drop-shadow(0 0 5px rgba(255,232,163,.5)) drop-shadow(0 1px 4px rgba(6,10,24,.55))}
@@ -124,14 +125,9 @@ header{padding:24px 0 14px}
  78%{opacity:1}
  100%{transform:translateX(125%);opacity:0}
 }
-@keyframes dotSparkle{
- 0%,100%{transform:scale(1);box-shadow:0 0 8px #ffd36c}
- 50%{transform:scale(1.28);box-shadow:0 0 14px #ffffff,0 0 18px #ffd36c}
-}
 
 @media(prefers-reduced-motion:reduce){
  .top-brand-pill::before,
- .top-brand-pill__dot,
  .top-brand-pill__text{animation:none}
  .top-brand-pill__text{
   background:none;
@@ -142,7 +138,6 @@ header{padding:24px 0 14px}
 
 /* Hero */
 .hero{padding:32px 0 27px}
-/* Phần KHO GIAO DIỆN VIỆT HÓA: phong cách thẻ vát góc/bo góc vuông vắn kiểu badge công nghệ & thanh tag riêng biệt, tránh trùng kiểu pill bo tròn phát sáng của Lợi Nguyễn Theme */
 .eyebrow{
  display:inline-flex;align-items:center;gap:9px;
  font-size:11.5px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase;
@@ -690,9 +685,8 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 <div class="wrap">
 <header>
  <div class="top-brand-bar">
-  <img class="logo" src="favicon-LN.png" alt="LN – Lợi Nguyễn Theme" width="44" height="44">
   <div class="top-brand-pill" aria-label="Lợi Nguyễn Theme">
-   <span class="top-brand-pill__dot" aria-hidden="true"></span>
+   <img class="top-brand-pill__logo" src="favicon-LN.png" alt="LN Logo" width="34" height="34">
    <span class="top-brand-pill__text">Lợi Nguyễn Theme</span>
   </div>
  </div>
@@ -766,7 +760,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
   <section class="access-contact" id="access-contact" aria-label="Ủng hộ nhà phát triển">
    <h2>Ủng hộ nhà phát triển</h2>
    <p class="donate-instruction">
-   <strong>Sau khi chuyển khoản, chụp Bill gửi qua Telegram của mình để được  duyệt truy cập.</strong>
+   <strong>Sau khi chuyển khoản, chụp Bill gửi qua Telegram của mình để nhận quyền truy cập.</strong>
    </p>
    <div class="access-support-prompt">
     <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
@@ -779,14 +773,10 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
     <a class="access-telegram" id="accessTelegramButton" href="https://t.me/loiisme" target="_blank" rel="noopener noreferrer">✈ Nhắn Telegram</a>
     <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
    </div>
-   <div class="access-instructions">
-   <ol>
-    <li>File được lưu trên <strong>Drive của Google </strong>Nên khi bấm Tải Xuống có thể được yêu cầu đăng nhập
-    <strong>Tài khoản Gmail</strong>
-    </li>
-   </ol>
-  </div>
   </section>
+  <div class="access-instructions">
+   File được lưu trên <strong>Drive của Google</strong> Nên khi bấm Tải Xuống có thể được yêu cầu đăng nhập <strong>Tài khoản Gmail</strong>
+  </div>
   <section class="access-support" aria-label="Thông tin ủng hộ">
    <p class="access-coffee-text">Hãy mời nhà phát triển 1 cốc cà phê ☕</p>
    <section class="donate-card" id="accessBankCard" aria-label="Thông tin ngân hàng">
