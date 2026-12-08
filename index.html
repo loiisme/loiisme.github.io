@@ -99,21 +99,15 @@ header{padding:24px 0 14px}
  position:relative;
  z-index:1;
  display:inline-block;
- background:linear-gradient(
-  110deg,
-  #ffffff 0%,
-  #ffe39e 24%,
-  #9cfaf2 46%,
-  #ffffff 54%,
-  #d8c2ff 76%,
-  #fff2c6 100%
- );
- background-size:240% 100%;
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
- filter:drop-shadow(0 0 7px rgba(255,235,175,.55)) drop-shadow(0 1px 4px rgba(6,10,24,.55));
- animation:textShintGlint 2.8s linear infinite,textSparkleGlow 2.4s ease-in-out infinite;
+ color:#ffffff;
+ -webkit-text-stroke:1.1px rgba(255,244,204,.92);
+ paint-order:stroke fill;
+ text-shadow:
+  0 0 8px rgba(255,255,255,.85),
+  0 0 16px rgba(156,250,242,.65),
+  0 1px 3px rgba(5,10,25,.85);
+ filter:drop-shadow(0 0 6px rgba(255,240,190,.65));
+ animation:textSparkleGlow 2.4s ease-in-out infinite;
 }
 
 @keyframes textShintGlint{
@@ -168,13 +162,17 @@ header{padding:24px 0 14px}
 }
 .eyebrow__tag{
  margin-left:2px;
- padding:2px 6px;
+ padding:2px 7px;
  border-radius:4px;
  font-size:10px;
- font-weight:800;
+ font-weight:900;
  letter-spacing:.8px;
- color:#0c152b;
+ color:#0b1326;
+ -webkit-text-stroke:0;
+ text-shadow:none;
  background:#7ce8e2;
+ border:1px solid rgba(185,250,246,.9);
+ box-shadow:0 0 8px rgba(124,232,226,.35);
 }
 
 .hero h1{
