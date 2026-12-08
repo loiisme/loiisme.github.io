@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#0b1020">
 <title>Lợi Nguyễn Theme | Kho theme Việt Hóa HyperOS</title>
 
+<!-- Favicon và biểu tượng website LN -->
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-LN.png">
+<link rel="apple-touch-icon" href="favicon-LN.png">
+
 <!-- Open Graph cho Facebook, Zalo, Telegram... -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://loiisme.github.io">
@@ -41,11 +45,11 @@ body{
 header{padding:25px 0 15px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.6px;font-size:20px;color:#fff;user-select:none}
 .logo{
- width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
- color:#fff;font-weight:950;font-size:17px;
- border:1px solid #ffffff55;
- background:linear-gradient(135deg,#8b5cf6 0%,#3979f6 48%,#17c9c3 100%);
- box-shadow:0 0 24px #5d73ff55,0 8px 22px #0005;
+ width:44px;height:44px;flex:0 0 44px;display:block;
+ border-radius:50%;object-fit:cover;
+ border:1px solid #ffffff66;
+ background:#0b1020;
+ box-shadow:0 0 24px #8b5cf688,0 8px 22px #0007;
 }
 .brand-text{display:inline-flex;align-items:center;gap:6px;text-transform:uppercase;font-weight:900}
 .brand-text .part1{color:#fff;text-shadow:0 2px 12px #9b75ff66}
@@ -218,14 +222,6 @@ header{padding:25px 0 15px}
  box-shadow:0 4px 15px rgba(54,111,230,.42),inset 0 1px 0 rgba(255,255,255,.35);
  position:relative;z-index:1;
 }
-.theme-icon.extra-1,
-.theme-icon.extra-2,
-.theme-icon.extra-3{
- /* Cùng một tông tím hồng, khác nền xanh-cyan của ba theme phía trên */
- background:linear-gradient(140deg,#a64de0 0%,#8b45d1 52%,#713dbb 100%);
- border-color:rgba(224,195,255,.92);
- box-shadow:0 4px 15px rgba(151,83,220,.45),inset 0 1px 0 rgba(255,255,255,.4);
-}
 .theme-info{min-width:0;flex:1;position:relative;z-index:1}
 .theme-name{
  font-size:clamp(15px,2.2vw,17.5px);font-weight:850;letter-spacing:.1px;
@@ -256,14 +252,6 @@ header{padding:25px 0 15px}
 .preview-btn:hover{
  background:linear-gradient(110deg,#6878ff,#a56bea);
  box-shadow:0 0 18px #7c73ff88;
-}
-.dtinh-label{
- display:inline-flex;align-items:center;justify-content:center;
- min-width:78px;min-height:38px;
- color:#ffe6a6;background:rgba(24,32,58,.45);
- border:1.5px solid #e8bd65;
- box-shadow:inset 0 1px 0 #ffffff22,0 3px 12px #0003;
- cursor:default;user-select:none;
 }
 .preview-btn:active,.contact-btn:active,.slider-nav:active,.donate-download:active,.donate-copy:active{transform:scale(.97)}
 .empty-preview{padding:28px 16px;text-align:center;border:1px dashed #53658d;border-radius:15px;color:#c3cde4;background:#1c2948}
@@ -578,7 +566,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 <div class="wrap">
 <header>
  <div class="brand">
-  <div class="logo">LN</div>
+  <img class="logo" src="favicon-LN.png" alt="LN – Lợi Nguyễn Theme" width="44" height="44">
   <div class="brand-text">
    <span class="part1">Lợi</span>
    <span class="part2">Nguyễn</span>
@@ -726,10 +714,7 @@ const THEMES = {
  bonus: [
   {name:"Việt hóa Premium Duo.mtz",desc:"Đang được bán giá 79k ở Tool XXX. Giao diện tối giản, Việt hóa 99% (theo lời QC).",icon:"🎁",previews:["viet-hoa-duo-1.jpg","viet-hoa-duo-2.jpg","viet-hoa-duo-3.jpg"]},
   {name:"IOS 27 Light Premium Duo.mtz",desc:"Đang được bán giá 79k ở Tool XXX. Giao diện iOS đẹp, Việt hóa 100% (theo lời QC).",icon:"🎁",previews:["viet-hoa-ios-27-duo-1.jpg","viet-hoa-ios-27-duo-2.jpg","viet-hoa-ios-27-duo-3.jpg"]},
-  {name:"Việt Hóa IOS27 Dark.mtz",desc:"Việt hóa đầy đủ,Icon Dark phù hợp cho người thích chế độ tối.",icon:"🎁",previews:["viet-hoa-bonus-3-1.jpg","viet-hoa-bonus-3-2.jpg","viet-hoa-bonus-3-3.jpg"]},
-  {name:"Việt Hóa 4",desc:"Theme dành cho OS4 của tác giả DTinh",icon:"🎁",iconStyle:"extra-1",dtinh:true},
-  {name:"Việt Hóa 3",desc:"Theme dành cho OS3 của tác giả DTinh.",icon:"🎁",iconStyle:"extra-2",dtinh:true},
-  {name:"Snow Việt",desc:"Bản Việt Hóa nổi đình đám được nhiều người sử dụng nhất của DTinh.",icon:"🎁",iconStyle:"extra-3",dtinh:true}
+  {name:"Việt Hóa IOS27 Dark.mtz",desc:"Việt hóa đầy đủ,Icon Dark phù hợp cho người thích chế độ tối.",icon:"🎁",previews:["viet-hoa-bonus-3-1.jpg","viet-hoa-bonus-3-2.jpg","viet-hoa-bonus-3-3.jpg"]}
  ]
 };
 
@@ -749,12 +734,9 @@ function renderList(id,items,mode){
  }
  el.innerHTML=items.map((t,i)=>{
   const rightSide=mode==="preview"
-   ? (t.dtinh
-      ? `<span class="preview-btn dtinh-label" aria-label="DTinh">DTinh</span>`
-      : `<button class="preview-btn" type="button" data-os="${id}" data-index="${i}">Xem trước</button>`)
+   ? `<button class="preview-btn" type="button" data-os="${id}" data-index="${i}">Xem trước</button>`
    : `<div class="rank-badge">${escapeHtml(t.rank||"Hạng : S")}</div>`;
-  const iconClass=t.iconStyle?` theme-icon ${escapeHtml(t.iconStyle)}`:"theme-icon";
-  return `<article class="theme-row"><div class="${iconClass}">${escapeHtml(t.icon||"👑")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-desc">${escapeHtml(t.desc||"")}</div></div>${rightSide}</article>`;
+  return `<article class="theme-row"><div class="theme-icon">${escapeHtml(t.icon||"👑")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-desc">${escapeHtml(t.desc||"")}</div></div>${rightSide}</article>`;
  }).join("");
 
  if(mode==="preview"){
