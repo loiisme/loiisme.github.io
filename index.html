@@ -309,6 +309,14 @@ header{padding:25px 0 15px}
 .contact-btn:hover{filter:brightness(1.13);transform:translateY(-2px)}
 
 /* Donate bank card */
+.donate-card-heading{
+ grid-column:1 / -1;display:block;width:min(100%,560px);margin:0 auto 2px;padding:13px 22px;
+ color:#ffe19a;text-align:center;font-size:clamp(20px,4vw,30px);line-height:1.2;font-weight:900;
+ border:1px solid #e7bd69;border-radius:22px;
+ background:linear-gradient(120deg,#523b30,#45305c 54%,#253b65);
+ box-shadow:0 8px 24px #0004,inset 0 1px 0 #ffffff22;
+ text-shadow:0 0 12px #ffc85755;
+}
 .donate-card{
  width:min(100%,720px);margin:0 auto 26px;padding:20px 23px;
  border:1px solid #485c83;border-radius:23px;
@@ -434,6 +442,12 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  border:1px solid #ffffff55;
  background:linear-gradient(110deg,#08a9b5,#4769f2 55%,#9b54d7);
  color:#fff;
+ transition:border-color .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.access-telegram.is-highlighted{
+ border:2px solid #ffd166;
+ box-shadow:0 0 0 3px rgba(255,209,102,.22),0 0 22px rgba(255,209,102,.62),0 6px 18px #0005;
+ filter:brightness(1.12);
 }
 .access-download:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .access-support{margin-top:17px;padding-top:15px;border-top:1px solid #ffffff2b;text-align:center}
@@ -585,6 +599,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 
 
 <section class="donate-card" aria-label="Donate ủng hộ">
+ <h2 class="donate-card-heading">Ủng hộ nhà phát triển</h2>
  <div class="donate-left">
   <div class="donate-qr-frame">
    <img src="designer_donation_qr.png" alt="Mã QR chuyển khoản Techcombank của Nguyễn Đức Lợi">
@@ -620,7 +635,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
     <li>Sau đó nhấn <strong>Gửi yêu cầu</strong>.</li>
    </ol>
   </div>
-  <section class="access-contact" aria-label="Ủng hộ nhà phát triển">
+  <section class="access-contact" id="access-contact" aria-label="Ủng hộ nhà phát triển">
    <h2>Ủng hộ nhà phát triển</h2>
    <p class="donate-instruction">
     Nội dung CK: <strong>Tên Telegram + OS đang dùng</strong>.<br>
@@ -628,14 +643,14 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
     Sau khi chuyển khoản, chụp Bill gửi qua Telegram của mình để nhận link tải file.
    </p>
    <div class="access-actions">
-    <a class="access-telegram" href="https://t.me/loiisme" target="_blank" rel="noopener">✈ Nhắn Telegram</a>
+    <a class="access-telegram" id="accessTelegramButton" href="https://t.me/loiisme" target="_blank" rel="noopener">✈ Nhắn Telegram</a>
     <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
    </div>
   </section>
   <section class="access-support" aria-label="Ủng hộ nhà phát triển">
    <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
    <div class="access-support-links">
-    <a class="access-supported" href="https://t.me/loiisme" target="_blank" rel="noopener">Đã ủng hộ 🥰</a>
+    <a class="access-supported" href="#access-contact" id="accessAlreadySupported">Đã ủng hộ 🥰</a>
     <a class="access-notyet" href="#" id="accessNotYet">Tôi chưa😢</a>
    </div>
    <p class="access-coffee-text">Hãy mời nhà phát triển 1 cốc cà phê để được phê duyệt quyền truy cập.</p>
@@ -884,6 +899,14 @@ function closeAccess(){
  $("#accessModal").setAttribute("aria-hidden","true");
 }
 $("#closeAccessModal").addEventListener("click",closeAccess);
+$("#accessAlreadySupported").addEventListener("click",e=>{
+ e.preventDefault();
+ const contactSection=$("#access-contact");
+ const telegramButton=$("#accessTelegramButton");
+ // Cuộn popup trở lại phần liên hệ và làm nổi bật nút Telegram.
+ telegramButton.classList.add("is-highlighted");
+ contactSection.scrollIntoView({behavior:"smooth",block:"center"});
+});
 $("#accessNotYet").addEventListener("click",e=>{
  e.preventDefault();
  const dialog=$(".access-dialog");
