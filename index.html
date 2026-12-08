@@ -401,13 +401,39 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 .access-label{display:block;color:#d8e3f7;font-size:13px;font-weight:750;margin:0 0 6px}
 .access-input{width:100%;padding:12px 13px;border:1px solid #5c719f;border-radius:11px;background:#0f1930;color:#fff;font:14px system-ui;outline:none}
 .access-input:focus{border-color:#65e1dc;box-shadow:0 0 0 3px #65e1dc22}
-.access-actions{display:flex;justify-content:center;margin:15px 0 2px}
+.access-contact{
+ margin:0 0 16px;padding:16px 13px;border-radius:17px;
+ border:1px solid #6378c5;text-align:center;
+ background:linear-gradient(125deg,#24225b 0%,#183c68 48%,#13545a 100%);
+ box-shadow:0 10px 25px #0004,inset 0 1px 0 #ffffff22;
+}
+.access-contact h2{
+ display:table;max-width:100%;margin:0 auto 12px;padding:9px 15px;
+ color:#ffe19a;font-size:18px;border:1px solid #e7bd69;border-radius:14px;
+ background:linear-gradient(120deg,#523b30,#45305c 54%,#253b65);
+}
+.access-contact .donate-instruction{margin:0 0 12px;font-size:13px;line-height:1.65}
+.access-actions{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;margin:15px 0 2px;align-items:stretch;
+}
+.access-download,.access-telegram{
+ width:100%;min-width:0;max-width:none;height:48px;min-height:48px;
+ padding:0 10px;display:inline-flex;align-items:center;justify-content:center;
+ box-sizing:border-box;border-radius:13px;white-space:nowrap;
+ font:900 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+ text-decoration:none;cursor:pointer;
+ box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;
+}
 .access-download{
- width:auto;min-width:145px;max-width:210px;padding:10px 25px;
- border:1px solid #83e8f4;border-radius:999px;
+ border:1px solid #83e8f4;
  background:linear-gradient(105deg,#10a9b8,#4168e9 58%,#9850d7);
- color:#fff;font-size:15px;font-weight:950;letter-spacing:.15px;
- cursor:pointer;box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;
+ color:#fff;letter-spacing:.15px;
+}
+.access-telegram{
+ border:1px solid #ffffff55;
+ background:linear-gradient(110deg,#08a9b5,#4769f2 55%,#9b54d7);
+ color:#fff;
 }
 .access-download:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .access-support{margin-top:17px;padding-top:15px;border-top:1px solid #ffffff2b;text-align:center}
@@ -556,17 +582,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  </section>
 </main>
 
-<section class="contact-panel">
- <h2>Ủng hộ nhà phát triển</h2>
 
- <p class="donate-instruction">
-  Nội dung CK: <strong>Tên Telegram + OS đang dùng</strong>.<br>
-  Ví dụ: <strong style="color:#86dcff">Lợi Nguyễn OS4</strong><br>
-  Sau khi chuyển khoản,chụp Bill gửi qua Telegram của mình để nhận link tải file.
- </p>
-
- <a class="contact-btn" href="https://t.me/loiisme" target="_blank" rel="noopener">✈ Nhắn Telegram</a>
-</section>
 
 <section class="donate-card" aria-label="Donate ủng hộ">
  <div class="donate-left">
@@ -604,6 +620,18 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
     <li>Sau đó nhấn <strong>Gửi yêu cầu</strong>.</li>
    </ol>
   </div>
+  <section class="access-contact" aria-label="Ủng hộ nhà phát triển">
+   <h2>Ủng hộ nhà phát triển</h2>
+   <p class="donate-instruction">
+    Nội dung CK: <strong>Tên Telegram + OS đang dùng</strong>.<br>
+    Ví dụ: <strong style="color:#86dcff">Lợi Nguyễn OS4</strong><br>
+    Sau khi chuyển khoản, chụp Bill gửi qua Telegram của mình để nhận link tải file.
+   </p>
+   <div class="access-actions">
+    <a class="access-telegram" href="https://t.me/loiisme" target="_blank" rel="noopener">✈ Nhắn Telegram</a>
+    <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
+   </div>
+  </section>
   <section class="access-support" aria-label="Ủng hộ nhà phát triển">
    <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
    <div class="access-support-links">
@@ -611,9 +639,6 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
     <a class="access-notyet" href="#" id="accessNotYet">Tôi chưa😢</a>
    </div>
    <p class="access-coffee-text">Hãy mời nhà phát triển 1 cốc cà phê để được phê duyệt quyền truy cập.</p>
-  <div class="access-actions">
-   <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
-  </div>
    <section class="donate-card" id="accessBankCard" aria-label="Thông tin ngân hàng">
     <div class="donate-left">
      <div class="donate-qr-frame">
