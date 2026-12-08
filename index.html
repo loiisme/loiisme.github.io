@@ -38,6 +38,7 @@ body{
   radial-gradient(ellipse at 92% 8%,rgba(0,210,190,.22),transparent 28%),
   radial-gradient(ellipse at 50% 100%,rgba(239,76,164,.13),transparent 36%),
   linear-gradient(145deg,#0a1020,#101a32 55%,#111329);
+ min-height:100vh;
 }
 .wrap{width:min(960px,calc(100% - 30px));margin:auto}
 
@@ -222,6 +223,14 @@ header{padding:25px 0 15px}
  box-shadow:0 4px 15px rgba(54,111,230,.42),inset 0 1px 0 rgba(255,255,255,.35);
  position:relative;z-index:1;
 }
+.theme-icon.extra-1,
+.theme-icon.extra-2,
+.theme-icon.extra-3{
+ /* Cùng một tông tím hồng, khác nền xanh-cyan của ba theme phía trên */
+ background:linear-gradient(140deg,#a64de0 0%,#8b45d1 52%,#713dbb 100%);
+ border-color:rgba(224,195,255,.92);
+ box-shadow:0 4px 15px rgba(151,83,220,.45),inset 0 1px 0 rgba(255,255,255,.4);
+}
 .theme-info{min-width:0;flex:1;position:relative;z-index:1}
 .theme-name{
  font-size:clamp(15px,2.2vw,17.5px);font-weight:850;letter-spacing:.1px;
@@ -252,6 +261,14 @@ header{padding:25px 0 15px}
 .preview-btn:hover{
  background:linear-gradient(110deg,#6878ff,#a56bea);
  box-shadow:0 0 18px #7c73ff88;
+}
+.dtinh-label{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:78px;min-height:38px;
+ color:#ffe6a6;background:rgba(24,32,58,.45);
+ border:1.5px solid #e8bd65;
+ box-shadow:inset 0 1px 0 #ffffff22,0 3px 12px #0003;
+ cursor:default;user-select:none;
 }
 .preview-btn:active,.contact-btn:active,.slider-nav:active,.donate-download:active,.donate-copy:active{transform:scale(.97)}
 .empty-preview{padding:28px 16px;text-align:center;border:1px dashed #53658d;border-radius:15px;color:#c3cde4;background:#1c2948}
@@ -578,6 +595,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 <section class="hero">
  <div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA</div>
  <h1>Chọn theme phù hợp<br><span>cho thiết bị Xiaomi của bạn</span></h1>
+ <p>Tổng hợp các bản theme Việt Hóa cho HyperOS 4, HyperOS 3 cùng danh mục tặng kèm và tác giả cộng đồng.</p>
 </section>
 
 <main class="catalog">
@@ -602,8 +620,6 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  </section>
 </main>
 
-
-
 <section class="donate-card" aria-label="Donate ủng hộ">
  <h2 class="donate-card-heading">Ủng hộ nhà phát triển</h2>
  <div class="donate-left">
@@ -626,6 +642,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 <footer>© <span id="year"></span> Lợi Nguyễn Theme · Xiaomi &amp; HyperOS</footer>
 </div>
 
+<!-- Modal xin quyền truy cập & tải file -->
 <div class="modal" id="accessModal" aria-hidden="true">
  <div class="access-dialog" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
   <div class="dialog-head">
@@ -649,18 +666,18 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
     Sau khi chuyển khoản, chụp Bill gửi qua Telegram của mình để nhận link tải file.
    </p>
    <div class="access-support-prompt">
-   <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
-   <div class="access-support-links">
-    <a class="access-supported" href="#access-contact" id="accessAlreadySupported">Đã ủng hộ 🥰</a>
-    <a class="access-notyet" href="#" id="accessNotYet">Tôi chưa😢</a>
-   </div>
+    <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
+    <div class="access-support-links">
+     <a class="access-supported" href="#access-contact" id="accessAlreadySupported">Đã ủng hộ 🥰</a>
+     <a class="access-notyet" href="#" id="accessNotYet">Tôi chưa😢</a>
+    </div>
    </div>
    <div class="access-actions">
-    <a class="access-telegram" id="accessTelegramButton" href="https://t.me/loiisme" target="_blank" rel="noopener">✈ Nhắn Telegram</a>
+    <a class="access-telegram" id="accessTelegramButton" href="https://t.me/loiisme" target="_blank" rel="noopener noreferrer">✈ Nhắn Telegram</a>
     <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
    </div>
   </section>
-  <section class="access-support" aria-label="Ủng hộ nhà phát triển">
+  <section class="access-support" aria-label="Thông tin ủng hộ">
    <p class="access-coffee-text">Hãy mời nhà phát triển 1 cốc cà phê để được phê duyệt quyền truy cập.</p>
    <section class="donate-card" id="accessBankCard" aria-label="Thông tin ngân hàng">
     <div class="donate-left">
@@ -683,6 +700,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  </div>
 </div>
 
+<!-- Modal xem trước ảnh -->
 <div class="modal" id="previewModal" aria-hidden="true">
  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="dialog-head">
@@ -700,6 +718,8 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 </div>
 
 <script>
+const DONATE_ACCOUNT = "19030390259015";
+
 const THEMES = {
  os4: [
   {name:"THEME_MTZOS4_kính lỏng.mtz",desc:"Việt hóa đầy đủ, giữ lại kính lỏng mặc định của máy.",rank:"Hạng : A",icon:"👑"},
@@ -714,239 +734,239 @@ const THEMES = {
  bonus: [
   {name:"Việt hóa Premium Duo.mtz",desc:"Đang được bán giá 79k ở Tool XXX. Giao diện tối giản, Việt hóa 99% (theo lời QC).",icon:"🎁",previews:["viet-hoa-duo-1.jpg","viet-hoa-duo-2.jpg","viet-hoa-duo-3.jpg"]},
   {name:"IOS 27 Light Premium Duo.mtz",desc:"Đang được bán giá 79k ở Tool XXX. Giao diện iOS đẹp, Việt hóa 100% (theo lời QC).",icon:"🎁",previews:["viet-hoa-ios-27-duo-1.jpg","viet-hoa-ios-27-duo-2.jpg","viet-hoa-ios-27-duo-3.jpg"]},
-  {name:"Việt Hóa IOS27 Dark.mtz",desc:"Việt hóa đầy đủ,Icon Dark phù hợp cho người thích chế độ tối.",icon:"🎁",previews:["viet-hoa-bonus-3-1.jpg","viet-hoa-bonus-3-2.jpg","viet-hoa-bonus-3-3.jpg"]}
+  {name:"Việt Hóa IOS27 Dark.mtz",desc:"Việt hóa đầy đủ, Icon Dark phù hợp cho người thích chế độ tối.",icon:"🎁",previews:["viet-hoa-bonus-3-1.jpg","viet-hoa-bonus-3-2.jpg","viet-hoa-bonus-3-3.jpg"]},
+  {name:"Việt Hóa 4",desc:"Theme dành cho OS4 của tác giả DTinh",icon:"🎁",iconStyle:"extra-1",dtinh:true},
+  {name:"Việt Hóa 3",desc:"Theme dành cho OS3 của tác giả DTinh.",icon:"🎁",iconStyle:"extra-2",dtinh:true},
+  {name:"Snow Việt",desc:"Bản Việt Hóa nổi đình đám được nhiều người sử dụng nhất của DTinh.",icon:"🎁",iconStyle:"extra-3",dtinh:true}
  ]
 };
 
-const $=s=>document.querySelector(s);
-let activeSlideIndex=0;
-let totalSlides=3;
+const $ = s => document.querySelector(s);
+let activeSlideIndex = 0;
+let totalSlides = 3;
 
 function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(s).replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
 
-function renderList(id,items,mode){
- const el=document.getElementById(id);
+function renderList(id, items, mode){
+ const el = document.getElementById(id);
  if(!items.length){
-  el.innerHTML='<div class="empty-preview">Danh mục đang được cập nhật.</div>';
+  el.innerHTML = '<div class="empty-preview">Danh mục đang được cập nhật.</div>';
   return;
  }
- el.innerHTML=items.map((t,i)=>{
-  const rightSide=mode==="preview"
-   ? `<button class="preview-btn" type="button" data-os="${id}" data-index="${i}">Xem trước</button>`
-   : `<div class="rank-badge">${escapeHtml(t.rank||"Hạng : S")}</div>`;
-  return `<article class="theme-row"><div class="theme-icon">${escapeHtml(t.icon||"👑")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-desc">${escapeHtml(t.desc||"")}</div></div>${rightSide}</article>`;
+ el.innerHTML = items.map((t, i) => {
+  const rightSide = mode === "preview"
+   ? (t.dtinh
+      ? `<span class="preview-btn dtinh-label" aria-label="DTinh">DTinh</span>`
+      : `<button class="preview-btn" type="button" data-os="${id}" data-index="${i}">Xem trước</button>`)
+   : `<div class="rank-badge">${escapeHtml(t.rank || "Hạng : S")}</div>`;
+  const iconClass = t.iconStyle ? `theme-icon ${escapeHtml(t.iconStyle)}` : "theme-icon";
+  return `<article class="theme-row"><div class="${iconClass}">${escapeHtml(t.icon || "👑")}</div><div class="theme-info"><div class="theme-name">${escapeHtml(t.name)}</div><div class="theme-desc">${escapeHtml(t.desc || "")}</div></div>${rightSide}</article>`;
  }).join("");
 
- if(mode==="preview"){
-  el.querySelectorAll(".preview-btn").forEach(b=>{
-   b.addEventListener("click",()=>openPreview(THEMES[b.dataset.os][Number(b.dataset.index)]));
+ if(mode === "preview"){
+  el.querySelectorAll(".preview-btn[data-os]").forEach(b => {
+   b.addEventListener("click", () => openPreview(THEMES[b.dataset.os][Number(b.dataset.index)]));
   });
  }
- if(id==="os4" || id==="os3"){
-  const downloads=document.createElement("div");
-  downloads.className="theme-downloads";
-  const os=id.toUpperCase();
-  downloads.innerHTML=`<button class="theme-download-btn ${id}" type="button" data-download-os="${id}">⬇ Download THEME ${os}</button><p class="theme-download-note">( Nhận Full THEME OS ${id==="os4"?"4":"3"} + các THEME mục tặng kèm )</p>`;
+
+ if(id === "os4" || id === "os3"){
+  const downloads = document.createElement("div");
+  downloads.className = "theme-downloads";
+  const os = id.toUpperCase();
+  downloads.innerHTML = `<button class="theme-download-btn ${id}" type="button" data-download-os="${id}">⬇ Download THEME ${os}</button><p class="theme-download-note">( Nhận Full THEME OS ${id === "os4" ? "4" : "3"} + các THEME mục tặng kèm )</p>`;
   el.appendChild(downloads);
-  downloads.querySelectorAll("[data-download-os]").forEach(button=>{
-   button.addEventListener("click",()=>openAccess(button.dataset.downloadOs));
+  downloads.querySelectorAll("[data-download-os]").forEach(button => {
+   button.addEventListener("click", () => openAccess(button.dataset.downloadOs));
   });
  }
 }
 
 function updateSlideUI(index){
- const dots=[...$("#sliderDots").querySelectorAll(".slider-dot")];
- totalSlides=dots.length||3;
- activeSlideIndex=Math.max(0,Math.min(index,totalSlides-1));
- dots.forEach((d,idx)=>d.classList.toggle("active",idx===activeSlideIndex));
+ const dots = [...$("#sliderDots").querySelectorAll(".slider-dot")];
+ totalSlides = dots.length || 3;
+ activeSlideIndex = Math.max(0, Math.min(index, totalSlides - 1));
+ dots.forEach((d, idx) => d.classList.toggle("active", idx === activeSlideIndex));
 }
 
 function goToSlide(index){
- const track=$("#sliderTrack");
- const dots=[...$("#sliderDots").querySelectorAll(".slider-dot")];
- totalSlides=dots.length||3;
- const target=((index%totalSlides)+totalSlides)%totalSlides;
- activeSlideIndex=target;
- track.scrollTo({left:target*track.clientWidth,behavior:"smooth"});
+ const track = $("#sliderTrack");
+ const dots = [...$("#sliderDots").querySelectorAll(".slider-dot")];
+ totalSlides = dots.length || 3;
+ const target = ((index % totalSlides) + totalSlides) % totalSlides;
+ activeSlideIndex = target;
+ track.scrollTo({left: target * track.clientWidth, behavior: "smooth"});
  updateSlideUI(target);
 }
 
 function openPreview(theme){
- $("#modalTitle").textContent=theme.name+" — Xem trước";
- const list=Array.isArray(theme.previews)&&theme.previews.length?theme.previews:["","",""];
- const slides=[list[0]||"",list[1]||"",list[2]||""];
- const track=$("#sliderTrack");
- const dots=$("#sliderDots");
+ $("#modalTitle").textContent = theme.name + " — Xem trước";
+ const list = Array.isArray(theme.previews) && theme.previews.length ? theme.previews : ["", "", ""];
+ const slides = [list[0] || "", list[1] || "", list[2] || ""];
+ const track = $("#sliderTrack");
+ const dots = $("#sliderDots");
 
- track.innerHTML=slides.map((src,idx)=>`
+ track.innerHTML = slides.map((src, idx) => `
   <div class="slide-item">
    ${src
-    ? `<img src="${escapeHtml(src)}" alt="Ảnh preview ${idx+1} của ${escapeHtml(theme.name)}">`
-    : `<div class="shot-placeholder"><b>ẢNH PREVIEW ${idx+1}</b><span>Chưa gắn đường dẫn ảnh #${idx+1} cho theme này</span></div>`
+    ? `<img src="${escapeHtml(src)}" alt="Ảnh preview ${idx + 1} của ${escapeHtml(theme.name)}">`
+    : `<div class="shot-placeholder"><b>ẢNH PREVIEW ${idx + 1}</b><span>Chưa gắn đường dẫn ảnh #${idx + 1} cho theme này</span></div>`
    }
   </div>
  `).join("");
 
- dots.innerHTML=slides.map((_,idx)=>`
-  <button class="slider-dot${idx===0?" active":""}" type="button" aria-label="Ảnh ${idx+1}" data-slide="${idx}"></button>
+ dots.innerHTML = slides.map((_, idx) => `
+  <button class="slider-dot${idx === 0 ? " active" : ""}" type="button" aria-label="Ảnh ${idx + 1}" data-slide="${idx}"></button>
  `).join("");
 
- dots.querySelectorAll(".slider-dot").forEach(dot=>{
-  dot.addEventListener("click",()=>goToSlide(Number(dot.dataset.slide)));
+ dots.querySelectorAll(".slider-dot").forEach(dot => {
+  dot.addEventListener("click", () => goToSlide(Number(dot.dataset.slide)));
  });
 
- activeSlideIndex=0;
+ activeSlideIndex = 0;
  $("#previewModal").classList.add("show");
- $("#previewModal").setAttribute("aria-hidden","false");
- track.scrollLeft=0;
+ $("#previewModal").setAttribute("aria-hidden", "false");
+ track.scrollLeft = 0;
 }
 
 function closePreview(){
  $("#previewModal").classList.remove("show");
- $("#previewModal").setAttribute("aria-hidden","true");
+ $("#previewModal").setAttribute("aria-hidden", "true");
 }
 
-$("#sliderTrack").addEventListener("scroll",()=>{
- const track=$("#sliderTrack");
- if(!track.clientWidth)return;
- const idx=Math.round(track.scrollLeft/track.clientWidth);
+$("#sliderTrack").addEventListener("scroll", () => {
+ const track = $("#sliderTrack");
+ if(!track.clientWidth) return;
+ const idx = Math.round(track.scrollLeft / track.clientWidth);
  updateSlideUI(idx);
-},{passive:true});
+}, {passive: true});
 
-$("#prevSlide").addEventListener("click",()=>goToSlide(activeSlideIndex-1));
-$("#nextSlide").addEventListener("click",()=>goToSlide(activeSlideIndex+1));
-$("#closeModal").addEventListener("click",closePreview);
-$("#previewModal").addEventListener("click",e=>{
- if(e.target.id==="previewModal")closePreview();
-});
-document.addEventListener("keydown",e=>{
- if(!$("#previewModal").classList.contains("show"))return;
- if(e.key==="Escape")closePreview();
- if(e.key==="ArrowLeft")goToSlide(activeSlideIndex-1);
- if(e.key==="ArrowRight")goToSlide(activeSlideIndex+1);
+$("#prevSlide").addEventListener("click", () => goToSlide(activeSlideIndex - 1));
+$("#nextSlide").addEventListener("click", () => goToSlide(activeSlideIndex + 1));
+$("#closeModal").addEventListener("click", closePreview);
+$("#previewModal").addEventListener("click", e => {
+ if(e.target.id === "previewModal") closePreview();
 });
 
-const copyDonateButton=document.getElementById("copyDonateAccount");
-copyDonateButton.addEventListener("click",async()=>{
- const account="19030390259015";
- let copied=false;
+async function copyAccountToClipboard(button, textToCopy){
+ let copied = false;
  try{
-  if(navigator.clipboard&&window.isSecureContext){
-   await navigator.clipboard.writeText(account);
-   copied=true;
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(textToCopy);
+   copied = true;
   }
  }catch(error){}
+
  if(!copied){
-  const field=document.createElement("textarea");
-  field.value=account;
-  field.setAttribute("readonly","");
-  field.style.position="fixed";
-  field.style.opacity="0";
+  const field = document.createElement("textarea");
+  field.value = textToCopy;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
   document.body.appendChild(field);
   field.select();
-  try{copied=document.execCommand("copy");}catch(error){}
+  try{
+   copied = document.execCommand("copy");
+  }catch(error){}
   field.remove();
  }
- copyDonateButton.textContent=copied?"Đã sao chép STK":"Không thể sao chép";
- copyDonateButton.classList.toggle("copied",copied);
- window.setTimeout(()=>{
-  copyDonateButton.textContent="Sao chép STK";
-  copyDonateButton.classList.remove("copied");
- },2200);
-});
 
-const accessCopyDonateButton=document.getElementById("accessCopyDonateAccount");
-accessCopyDonateButton.addEventListener("click",async()=>{
- const account="19030390259015";
- let copied=false;
- try{
-  if(navigator.clipboard&&window.isSecureContext){
-   await navigator.clipboard.writeText(account);
-   copied=true;
-  }
- }catch(error){}
- if(!copied){
-  const field=document.createElement("textarea");
-  field.value=account;
-  field.setAttribute("readonly","");
-  field.style.position="fixed";
-  field.style.opacity="0";
-  document.body.appendChild(field);
-  field.select();
-  try{copied=document.execCommand("copy");}catch(error){}
-  field.remove();
- }
- accessCopyDonateButton.textContent=copied?"Đã sao chép STK":"Không thể sao chép";
- accessCopyDonateButton.classList.toggle("copied",copied);
- window.setTimeout(()=>{
-  accessCopyDonateButton.textContent="Sao chép STK";
-  accessCopyDonateButton.classList.remove("copied");
- },2200);
-});
-
-const DOWNLOAD_LINKS={
- os4:"https://drive.google.com/drive/folders/1RX8CmIgv9SYwnDCZdf8STGbsBYUTdFp_",
- os3:"https://drive.google.com/drive/folders/1ihX8VqkzQ4VeYyjmtwl0uc1yivccgI5C"
-};
-let selectedDownloadOS="os4";
-function openAccess(os){
- selectedDownloadOS=os;
- const title=os==="os4"?"DOWNLOAD THEME OS4":"DOWNLOAD THEME OS3";
- $("#accessTitle").textContent=title;
- const popupHead=$(".access-dialog .dialog-head");
- popupHead.classList.remove("dialog-head--os4","dialog-head--os3");
- popupHead.classList.add(os==="os4"?"dialog-head--os4":"dialog-head--os3");
- $("#accessDownload").dataset.link=DOWNLOAD_LINKS[os];
- $("#accessModal").classList.add("show");
- $("#accessModal").setAttribute("aria-hidden","false");
+ button.textContent = copied ? "Đã sao chép STK" : "Không thể sao chép";
+ button.classList.toggle("copied", copied);
+ window.setTimeout(() => {
+  button.textContent = "Sao chép STK";
+  button.classList.remove("copied");
+ }, 2200);
 }
+
+$("#copyDonateAccount").addEventListener("click", function(){
+ copyAccountToClipboard(this, DONATE_ACCOUNT);
+});
+
+$("#accessCopyDonateAccount").addEventListener("click", function(){
+ copyAccountToClipboard(this, DONATE_ACCOUNT);
+});
+
+const DOWNLOAD_LINKS = {
+ os4: "https://drive.google.com/drive/folders/1RX8CmIgv9SYwnDCZdf8STGbsBYUTdFp_",
+ os3: "https://drive.google.com/drive/folders/1ihX8VqkzQ4VeYyjmtwl0uc1yivccgI5C"
+};
+let selectedDownloadOS = "os4";
+
+function openAccess(os){
+ selectedDownloadOS = os;
+ const title = os === "os4" ? "DOWNLOAD THEME OS4" : "DOWNLOAD THEME OS3";
+ $("#accessTitle").textContent = title;
+ const popupHead = $(".access-dialog .dialog-head");
+ popupHead.classList.remove("dialog-head--os4", "dialog-head--os3");
+ popupHead.classList.add(os === "os4" ? "dialog-head--os4" : "dialog-head--os3");
+ $("#accessDownload").dataset.link = DOWNLOAD_LINKS[os];
+ $("#accessModal").classList.add("show");
+ $("#accessModal").setAttribute("aria-hidden", "false");
+}
+
 function closeAccess(){
  $("#accessModal").classList.remove("show");
- $("#accessModal").setAttribute("aria-hidden","true");
+ $("#accessModal").setAttribute("aria-hidden", "true");
 }
-$("#closeAccessModal").addEventListener("click",closeAccess);
-$("#accessAlreadySupported").addEventListener("click",e=>{
+
+$("#closeAccessModal").addEventListener("click", closeAccess);
+$("#accessAlreadySupported").addEventListener("click", e => {
  e.preventDefault();
- const contactSection=$("#access-contact");
- const telegramButton=$("#accessTelegramButton");
- // Cuộn popup trở lại phần liên hệ và nhấp nháy viền vàng đúng một lần.
+ const contactSection = $("#access-contact");
+ const telegramButton = $("#accessTelegramButton");
  telegramButton.classList.remove("is-highlighted");
- void telegramButton.offsetWidth; // Khởi động lại hiệu ứng nếu khách bấm nhiều lần.
+ void telegramButton.offsetWidth;
  telegramButton.classList.add("is-highlighted");
- telegramButton.addEventListener("animationend",()=>{
+ telegramButton.addEventListener("animationend", () => {
   telegramButton.classList.remove("is-highlighted");
- },{once:true});
- contactSection.scrollIntoView({behavior:"smooth",block:"center"});
+ }, {once: true});
+ contactSection.scrollIntoView({behavior: "smooth", block: "center"});
 });
-$("#accessNotYet").addEventListener("click",e=>{
+
+$("#accessNotYet").addEventListener("click", e => {
  e.preventDefault();
- const dialog=$(".access-dialog");
- const bankCard=$("#accessBankCard");
- // Cuộn nội dung popup xuống phần thông tin ngân hàng, giữ popup đang mở.
- bankCard.scrollIntoView({behavior:"smooth",block:"center"});
- // Khởi động lại animation để mỗi lần bấm chỉ nhấp nháy đúng một lượt.
+ const bankCard = $("#accessBankCard");
+ bankCard.scrollIntoView({behavior: "smooth", block: "center"});
  bankCard.classList.remove("nudge-once");
  void bankCard.offsetWidth;
  bankCard.classList.add("nudge-once");
- bankCard.addEventListener("animationend",()=>bankCard.classList.remove("nudge-once"),{once:true});
-});
-$("#accessModal").addEventListener("click",e=>{
- if(e.target.id==="accessModal")closeAccess();
-});
-$("#accessDownload").addEventListener("click",()=>{
- // Mở đúng thư mục Drive theo phiên bản theme khách đã chọn.
- window.open(DOWNLOAD_LINKS[selectedDownloadOS],"_blank","noopener");
+ bankCard.addEventListener("animationend", () => bankCard.classList.remove("nudge-once"), {once: true});
 });
 
-$("#year").textContent=new Date().getFullYear();
-renderList("os4",THEMES.os4,"rank");
-renderList("os3",THEMES.os3,"rank");
-renderList("bonus",THEMES.bonus,"preview");
+$("#accessModal").addEventListener("click", e => {
+ if(e.target.id === "accessModal") closeAccess();
+});
+
+$("#accessDownload").addEventListener("click", () => {
+ window.open(DOWNLOAD_LINKS[selectedDownloadOS], "_blank", "noopener,noreferrer");
+});
+
+document.addEventListener("keydown", e => {
+ if(e.key === "Escape"){
+  if($("#accessModal").classList.contains("show")) closeAccess();
+  else if($("#previewModal").classList.contains("show")) closePreview();
+ }
+ if($("#previewModal").classList.contains("show")){
+  if(e.key === "ArrowLeft") goToSlide(activeSlideIndex - 1);
+  if(e.key === "ArrowRight") goToSlide(activeSlideIndex + 1);
+ }
+});
+
+$("#year").textContent = new Date().getFullYear();
+renderList("os4", THEMES.os4, "rank");
+renderList("os3", THEMES.os3, "rank");
+renderList("bonus", THEMES.bonus, "preview");
 </script>
+
 <!-- Bắt đầu bộ đếm truy cập theo ngày & tổng lượt (Firebase Realtime Database) -->
-<!-- Bắt đầu bộ đếm truy cập theo ngày & tổng lượt -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
   import { getDatabase, ref, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
