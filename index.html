@@ -715,23 +715,53 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 .access-telegram{grid-column:1;grid-row:1}
 .access-facebook{grid-column:2;grid-row:1}
 .access-telegram::before,.access-facebook::before{
- content:"";position:absolute;inset:-3px;z-index:-1;border-radius:16px;
+ content:"";position:absolute;inset:-2px;z-index:-1;border-radius:15px;
  padding:2px;pointer-events:none;
- background:conic-gradient(from 0deg,
-  #72f7ff 0deg,#a78bfa 55deg,#ff72d2 105deg,#fff5b8 150deg,
-  #55eaff 205deg,#7c6bff 260deg,#f58cff 315deg,#72f7ff 360deg);
+ background:linear-gradient(120deg,#78f7ff 0%,#a78bfa 22%,#ff8bd7 42%,#fff3b0 58%,#66eaff 78%,#b58cff 100%);
  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
  -webkit-mask-composite:xor;mask-composite:exclude;
- animation:galaxyBorderSpin 5s linear infinite;
- filter:drop-shadow(0 0 4px rgba(105,226,255,.8))
-        drop-shadow(0 0 9px rgba(186,105,255,.55));
+ opacity:.92;
+ filter:drop-shadow(0 0 4px rgba(105,226,255,.78))
+        drop-shadow(0 0 8px rgba(186,105,255,.48));
+ animation:galaxyGlowPulse 3.4s ease-in-out infinite;
 }
+.access-telegram::after,.access-facebook::after{
+ content:"";position:absolute;inset:-3px;z-index:1;border-radius:16px;
+ pointer-events:none;
+ background:
+  radial-gradient(circle at 7% 18%,#fff 0 1.2px,transparent 2.8px),
+  radial-gradient(circle at 19% 0%,#bafaff 0 1px,transparent 2.5px),
+  radial-gradient(circle at 36% 100%,#fff2bb 0 1.2px,transparent 2.8px),
+  radial-gradient(circle at 53% 0%,#fff 0 1.3px,transparent 3px),
+  radial-gradient(circle at 72% 100%,#d7faff 0 1px,transparent 2.7px),
+  radial-gradient(circle at 91% 20%,#fff 0 1.2px,transparent 2.8px),
+  radial-gradient(circle at 100% 68%,#ffc5ef 0 1.3px,transparent 3px),
+  radial-gradient(circle at 0% 76%,#fff0b8 0 1.1px,transparent 2.7px);
+ opacity:.18;
+ animation:galaxyStarsBlink 2.7s steps(1,end) infinite;
+}
+.access-facebook::before{animation-delay:-1.6s}
+.access-facebook::after{animation-delay:-1.1s}
 .access-telegram:hover,.access-facebook:hover{
  filter:brightness(1.14);transform:translateY(-1px);
 }
-@keyframes galaxyBorderSpin{to{transform:rotate(360deg)}}
+@keyframes galaxyGlowPulse{
+ 0%,100%{opacity:.72;filter:drop-shadow(0 0 3px rgba(105,226,255,.58)) drop-shadow(0 0 7px rgba(186,105,255,.38))}
+ 38%{opacity:1;filter:drop-shadow(0 0 7px rgba(105,226,255,1)) drop-shadow(0 0 13px rgba(255,114,210,.72))}
+ 67%{opacity:.82;filter:drop-shadow(0 0 5px rgba(255,245,184,.82)) drop-shadow(0 0 10px rgba(124,107,255,.58))}
+}
+@keyframes galaxyStarsBlink{
+  0%,13%,29%,46%,63%,81%,100%{opacity:.12;filter:brightness(1)}
+  7%{opacity:.95;filter:brightness(2.4)}
+  21%{opacity:.35;filter:brightness(1.3)}
+  38%{opacity:1;filter:brightness(2.8)}
+  54%{opacity:.2;filter:brightness(1)}
+  72%{opacity:.88;filter:brightness(2.2)}
+  91%{opacity:.28;filter:brightness(1.2)}
+}
 @media(prefers-reduced-motion:reduce){
- .access-telegram::before,.access-facebook::before{animation:none}
+ .access-telegram::before,.access-facebook::before,
+ .access-telegram::after,.access-facebook::after{animation:none}
 }
 .access-facebook svg{width:20px;height:20px;flex:0 0 20px;fill:none;display:block}
 .access-facebook-note{
