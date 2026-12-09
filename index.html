@@ -13,10 +13,12 @@
 
 <!-- Open Graph cho Facebook, Zalo, Telegram... -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://loiisme.github.io">
+<meta property="og:url" content="https://loiisme.github.io/">
 <meta property="og:title" content="Lợi Nguyễn Theme – Theme Việt Hóa Xiaomi, HyperOS 4 & HyperOS 3">
-<meta property="og:description" content="Khám phá theme Việt Hóa Xiaomi cho HyperOS 4 và HyperOS 3, theme MTZ, giao diện tiếng Việt và tiện ích hỗ trợ thiết bị Xiaomi tại Lợi Nguyễn Theme.">
+<meta property="og:description" content="Kho theme Việt Hóa Xiaomi cho HyperOS 4 và HyperOS 3, theme MTZ tiếng Việt cùng tiện ích hỗ trợ thiết bị Xiaomi.">
 <meta property="og:image" content="https://loiisme.github.io/share-banner.jpg">
+<meta property="og:image:alt" content="Lợi Nguyễn Theme – kho theme Việt Hóa Xiaomi và HyperOS">
+<meta name="author" content="Lợi Nguyễn Theme">
 
 <style>
 :root{
@@ -152,6 +154,20 @@ header{padding:24px 0 14px}
   filter:drop-shadow(0 0 6px rgba(255,225,145,.5));
  }
 }
+
+/* SEO introduction: readable page content, styled to match the current theme */
+.seo-intro{
+ margin:0 0 28px;padding:19px 20px 18px;border:1px solid rgba(111,143,202,.28);
+ border-radius:18px;background:linear-gradient(135deg,rgba(20,29,52,.82),rgba(17,26,48,.62));
+ color:#dce6fb;
+}
+.seo-intro h2{margin:0 0 9px;color:#fff;font-size:clamp(18px,3.2vw,22px);line-height:1.35}
+.seo-intro h3{margin:16px 0 5px;color:#eaf2ff;font-size:15px}
+.seo-intro p{margin:7px 0;line-height:1.65;color:#c5d1e8}
+.seo-intro__links{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 4px}
+.seo-intro__links a{display:inline-flex;padding:6px 11px;border:1px solid rgba(41,215,229,.35);border-radius:999px;color:#a9f3f5;text-decoration:none;font-size:13px;font-weight:700}
+.seo-intro__links a:hover{background:rgba(41,215,229,.12);border-color:var(--cyan)}
+@media(max-width:520px){.seo-intro{padding:16px 14px}.seo-intro__links{gap:6px}}
 
 /* Hero */
 .hero{padding:32px 0 27px}
@@ -810,14 +826,14 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  .donate-holder{font-size:clamp(11px,2.9vw,13px)}
 }
 </style>
-<meta name="description" content="Khám phá theme Việt Hóa Xiaomi cho HyperOS 4 và HyperOS 3, theme MTZ, giao diện tiếng Việt và tiện ích hỗ trợ thiết bị Xiaomi tại Lợi Nguyễn Theme.">
+<meta name="description" content="Lợi Nguyễn Theme chia sẻ theme Việt Hóa Xiaomi cho HyperOS 4, HyperOS 3, theme MTZ tiếng Việt và tiện ích hỗ trợ điện thoại Xiaomi.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://loiisme.github.io/">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Lợi Nguyễn Theme">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lợi Nguyễn Theme – Theme Việt Hóa Xiaomi, HyperOS 4 & HyperOS 3">
-<meta name="twitter:description" content="Khám phá theme Việt Hóa Xiaomi cho HyperOS 4 và HyperOS 3, theme MTZ, giao diện tiếng Việt và tiện ích hỗ trợ thiết bị Xiaomi tại Lợi Nguyễn Theme.">
+<meta name="twitter:description" content="Lợi Nguyễn Theme chia sẻ theme Việt Hóa Xiaomi cho HyperOS 4, HyperOS 3, theme MTZ tiếng Việt và tiện ích hỗ trợ điện thoại Xiaomi.">
 <meta name="twitter:image" content="https://loiisme.github.io/share-banner.jpg">
 <script type="application/ld+json">
 {
@@ -828,55 +844,40 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
       "@id": "https://loiisme.github.io/#website",
       "url": "https://loiisme.github.io/",
       "name": "Lợi Nguyễn Theme",
-      "description": "Khám phá theme Việt Hóa Xiaomi cho HyperOS 4 và HyperOS 3, theme MTZ, giao diện tiếng Việt và tiện ích hỗ trợ thiết bị Xiaomi tại Lợi Nguyễn Theme.",
+      "description": "Theme Việt Hóa Xiaomi cho HyperOS 4 và HyperOS 3, theme MTZ tiếng Việt và tiện ích hỗ trợ thiết bị Xiaomi.",
       "inLanguage": "vi-VN",
-      "publisher": {
-        "@id": "https://loiisme.github.io/#organization"
-      }
+      "publisher": {"@id": "https://loiisme.github.io/#organization"}
     },
     {
       "@type": "Organization",
       "@id": "https://loiisme.github.io/#organization",
       "name": "Lợi Nguyễn Theme",
       "url": "https://loiisme.github.io/",
-      "logo": "https://loiisme.github.io/favicon-LN.png",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer support",
-        "url": "https://t.me/loiisme",
-        "availableLanguage": [
-          "Vietnamese"
-        ]
-      }
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://loiisme.github.io/favicon-LN.png"
+      },
+      "sameAs": ["https://t.me/loiisme"]
     },
     {
       "@type": "WebPage",
       "@id": "https://loiisme.github.io/#webpage",
       "url": "https://loiisme.github.io/",
       "name": "Lợi Nguyễn Theme – Theme Việt Hóa Xiaomi, HyperOS 4 & HyperOS 3",
-      "description": "Khám phá theme Việt Hóa Xiaomi cho HyperOS 4 và HyperOS 3, theme MTZ, giao diện tiếng Việt và tiện ích hỗ trợ thiết bị Xiaomi tại Lợi Nguyễn Theme.",
+      "description": "Kho theme Việt Hóa Xiaomi cho HyperOS 4 và HyperOS 3, theme MTZ tiếng Việt cùng tiện ích hỗ trợ thiết bị Xiaomi.",
       "inLanguage": "vi-VN",
-      "isPartOf": {
-        "@id": "https://loiisme.github.io/#website"
-      },
+      "isPartOf": {"@id": "https://loiisme.github.io/#website"},
       "about": [
-        {
-          "@type": "Thing",
-          "name": "Theme Việt Hóa Xiaomi"
-        },
-        {
-          "@type": "Thing",
-          "name": "HyperOS 4"
-        },
-        {
-          "@type": "Thing",
-          "name": "HyperOS 3"
-        },
-        {
-          "@type": "Thing",
-          "name": "Theme MTZ"
-        }
-      ]
+        {"@type": "Thing", "name": "Theme Việt Hóa Xiaomi"},
+        {"@type": "Thing", "name": "HyperOS 4"},
+        {"@type": "Thing", "name": "HyperOS 3"},
+        {"@type": "Thing", "name": "Theme MTZ tiếng Việt"},
+        {"@type": "Thing", "name": "Tiện ích Xiaomi"}
+      ],
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://loiisme.github.io/share-banner.jpg"
+      }
     }
   ]
 }
@@ -887,7 +888,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 <header>
  <div class="top-brand-bar">
   <div class="top-brand-pill" aria-label="Lợi Nguyễn Theme">
-   <img class="top-brand-pill__logo" src="favicon-LN.png" alt="LN Logo" width="34" height="34">
+   <img class="top-brand-pill__logo" src="favicon-LN.png" alt="Logo Lợi Nguyễn Theme" width="34" height="34">
    <span class="top-brand-pill__text">Lợi Nguyễn Theme</span>
   </div>
  </div>
@@ -897,6 +898,21 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  <div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA <span class="eyebrow__tag">HYPEROS</span></div>
  <h1>Chọn theme phù hợp<br><span>cho thiết bị Xiaomi của bạn</span></h1>
 <p>Kho theme Việt Hóa Xiaomi dành cho HyperOS 4 và HyperOS 3. Khám phá giao diện tiếng Việt, theme MTZ và tiện ích hỗ trợ thiết bị Xiaomi.</p>
+</section>
+
+<section class="seo-intro" aria-labelledby="seoIntroTitle">
+ <h2 id="seoIntroTitle">Theme Việt Hóa Xiaomi – Lợi Nguyễn Theme</h2>
+ <p><strong>Lợi Nguyễn Theme</strong> là nơi giới thiệu và chia sẻ theme Việt Hóa Xiaomi, tập trung vào giao diện dành cho <strong>HyperOS 4</strong> và <strong>HyperOS 3</strong>. Bạn có thể xem các mẫu theme, lựa chọn giao diện phù hợp và truy cập liên kết tải được cung cấp trong từng mục.</p>
+ <nav class="seo-intro__links" aria-label="Đi nhanh đến danh mục">
+  <a href="#os4">Theme HyperOS 4</a>
+  <a href="#os3">Theme HyperOS 3</a>
+  <a href="#bonus">Theme tặng kèm</a>
+  <a href="#xiaomiTools">Tiện ích Xiaomi</a>
+ </nav>
+ <h3>Theme MTZ tiếng Việt và giao diện Xiaomi</h3>
+ <p>Các danh mục được sắp xếp theo phiên bản hệ điều hành để bạn dễ tìm theme MTZ, giao diện tiếng Việt và nội dung liên quan đến tùy biến điện thoại Xiaomi. Hãy kiểm tra thông tin tương thích của từng theme trước khi cài đặt.</p>
+ <h3>Tiện ích và hướng dẫn dành cho Xiaomi</h3>
+ <p>Ngoài theme, website còn tổng hợp một số tiện ích hỗ trợ thiết bị Xiaomi, bao gồm công cụ liên quan đến thông báo và phông chữ tiếng Việt. Mỗi tiện ích có mô tả và liên kết riêng để bạn tham khảo.</p>
 </section>
 
 <main class="catalog">
@@ -919,7 +935,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
   <div class="hanger-bridge" aria-hidden="true"><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span></div>
   <div class="theme-list" id="bonus"></div>
 
-  <section class="xiaomi-tools" aria-labelledby="xiaomiToolsTitle">
+  <section class="xiaomi-tools" id="xiaomiTools" aria-labelledby="xiaomiToolsTitle">
    <h3 class="xiaomi-tools__heading" id="xiaomiToolsTitle"><span class="xiaomi-tools__heading-icon" aria-hidden="true">📱</span><span>TIỆN ÍCH XIAOMI</span></h3>
    <div class="xiaomi-tool-list">
     <article class="xiaomi-tool">
