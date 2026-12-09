@@ -706,19 +706,33 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  background:linear-gradient(105deg,#10a9b8,#4168e9 58%,#9850d7);
  color:#fff;letter-spacing:.15px;
 }
-.access-telegram{
- grid-column:1;grid-row:1;
- border:1px solid #ffffff55;
- background:linear-gradient(110deg,#08a9b5,#4769f2 55%,#9b54d7);
- transition:border-color .2s ease,box-shadow .2s ease,filter .2s ease;
-}
-.access-facebook{
- grid-column:2;grid-row:1;
- border:1px solid #83e8f4;
- background:linear-gradient(110deg,#08a9b5,#4769f2 55%,#9b54d7);
+.access-telegram,.access-facebook{
+ position:relative;isolation:isolate;z-index:0;
+ border:2px solid transparent;
+ background:linear-gradient(110deg,#08a9b5,#4769f2 55%,#9b54d7) padding-box;
  transition:filter .2s ease,transform .2s ease;
 }
-.access-facebook:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.access-telegram{grid-column:1;grid-row:1}
+.access-facebook{grid-column:2;grid-row:1}
+.access-telegram::before,.access-facebook::before{
+ content:"";position:absolute;inset:-3px;z-index:-1;border-radius:16px;
+ padding:2px;pointer-events:none;
+ background:conic-gradient(from 0deg,
+  #72f7ff 0deg,#a78bfa 55deg,#ff72d2 105deg,#fff5b8 150deg,
+  #55eaff 205deg,#7c6bff 260deg,#f58cff 315deg,#72f7ff 360deg);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ animation:galaxyBorderSpin 5s linear infinite;
+ filter:drop-shadow(0 0 4px rgba(105,226,255,.8))
+        drop-shadow(0 0 9px rgba(186,105,255,.55));
+}
+.access-telegram:hover,.access-facebook:hover{
+ filter:brightness(1.14);transform:translateY(-1px);
+}
+@keyframes galaxyBorderSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ .access-telegram::before,.access-facebook::before{animation:none}
+}
 .access-facebook svg{width:20px;height:20px;flex:0 0 20px;fill:none;display:block}
 .access-facebook-note{
  grid-column:1 / -1;margin:0;padding:0 5px 2px;
@@ -1010,7 +1024,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
    <ol>
     <li>Hãy tích chọn mục <strong>Người xem</strong>.</li>
     <li>Trong phần lời nhắn, ghi tên Facebook hoặc Telegram của bạn.</li>
-    <li>Sau đó nhấn <strong>Gửi yêu cầu</strong>.</li>
+    <li>Sau đó bấm <strong>Gửi yêu cầu</strong>.</li>
    </ol>
   </div>
   <div class="access-instructions">
@@ -1035,7 +1049,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
     </a>
     <a class="access-facebook" id="accessFacebookButton" href="https://m.me/viethoaxiaomithemeln" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Facebook">
      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="4" fill="#ffffff"/><path d="M14.2 20v-7h2.35l.35-2.73H14.2V8.53c0-.79.22-1.33 1.36-1.33H17V4.76c-.25-.03-1.1-.11-2.1-.11-2.08 0-3.5 1.27-3.5 3.61v2.01H9.05V13h2.35v7z" fill="#4769f2"/></svg>
-     <span>✈ Nhắn Facebook</span>
+     <span>Nhắn Facebook</span>
     </a>
     <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
     <p class="access-facebook-note">💌 Nhắn tin vào Facebok hoặc Telegram nếu 1 trong 2 bị lỗi.</p>
