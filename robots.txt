@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loiisme.github.io/sitemap.xml
