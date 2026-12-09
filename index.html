@@ -701,29 +701,31 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;
 }
 .access-download{
+ grid-column:1 / -1;
  border:1px solid #83e8f4;
  background:linear-gradient(105deg,#10a9b8,#4168e9 58%,#9850d7);
  color:#fff;letter-spacing:.15px;
 }
 .access-telegram{
+ grid-column:1;
  border:1px solid #ffffff55;
  background:linear-gradient(110deg,#08a9b5,#4769f2 55%,#9b54d7);
  color:#fff;
  transition:border-color .2s ease,box-shadow .2s ease,filter .2s ease;
 }
 .access-facebook{
- grid-column:1 / -1;
+ grid-column:2;
  width:100%;min-height:48px;padding:0 14px;
  display:inline-flex;align-items:center;justify-content:center;gap:10px;
- box-sizing:border-box;border:1px solid #9bc8ff;border-radius:13px;
- background:linear-gradient(105deg,#1557b0 0%,#1877f2 58%,#3998ff 100%);
+ box-sizing:border-box;border:1px solid #83e8f4;border-radius:13px;
+ background:linear-gradient(110deg,#08a9b5,#4769f2 55%,#9b54d7);
  color:#fff;font:900 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
  text-decoration:none;white-space:nowrap;
- box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff55;
+ box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;
  transition:filter .2s ease,transform .2s ease;
 }
 .access-facebook:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.access-facebook svg{width:19px;height:19px;flex:0 0 19px;fill:currentColor}
+.access-facebook svg{width:20px;height:20px;flex:0 0 20px;fill:none;display:block}
 .access-facebook-note{
  grid-column:1 / -1;margin:0;padding:0 5px 2px;
  color:#dce8ff;font-size:12px;line-height:1.5;text-align:center;
@@ -1017,6 +1019,9 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
     <li>Sau đó nhấn <strong>Gửi yêu cầu</strong>.</li>
    </ol>
   </div>
+  <div class="access-instructions">
+   File được lưu trên <strong>Drive của Google</strong> Nên khi bấm Tải Xuống có thể được yêu cầu đăng nhập <strong>Tài khoản Gmail</strong>
+  </div>
   <section class="access-contact" id="access-contact" aria-label="Ủng hộ nhà phát triển">
    <h2>Ủng hộ nhà phát triển</h2>
    <p class="donate-instruction">
@@ -1030,18 +1035,18 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
     </div>
    </div>
    <div class="access-actions">
-    <a class="access-telegram" id="accessTelegramButton" href="https://t.me/loiisme" target="_blank" rel="noopener noreferrer">✈ Nhắn Telegram</a>
+    <a class="access-telegram" id="accessTelegramButton" href="https://t.me/loiisme" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Telegram">
+     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:20px;height:20px;flex:0 0 20px;display:block;fill:currentColor"><path d="M21.7 4.35a1.2 1.2 0 0 0-1.27-.18L2.1 11.3a1.25 1.25 0 0 0 .1 2.36l4.72 1.52 1.8 5.47a1.24 1.24 0 0 0 2.2.35l2.67-3.47 4.62 3.4a1.25 1.25 0 0 0 1.96-.75l2.02-14.5a1.2 1.2 0 0 0-.49-1.33ZM9.2 14.7l8.8-7.2-6.9 8.6-.35 2.66L9.2 14.7Z"/></svg>
+     <span>Nhắn Telegram</span>
+    </a>
     <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
-    <a class="access-facebook" id="accessFacebookButton" href="https://www.facebook.com/viethoaxiaomithemeln" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Facebook">
-     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 11.016 10.125 11.927v-8.437H7.078v-3.49h3.047V9.412c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.973h-1.513c-1.49 0-1.956.931-1.956 1.886v2.263h3.328l-.532 3.49h-2.796V24C19.612 23.089 24 18.092 24 12.073z"/></svg>
+    <a class="access-facebook" id="accessFacebookButton" href="https://m.me/viethoaxiaomithemeln" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Facebook">
+     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="4" fill="#ffffff"/><path d="M14.2 20v-7h2.35l.35-2.73H14.2V8.53c0-.79.22-1.33 1.36-1.33H17V4.76c-.25-.03-1.1-.11-2.1-.11-2.08 0-3.5 1.27-3.5 3.61v2.01H9.05V13h2.35v7z" fill="#4769f2"/></svg>
      <span>✈ Nhắn Facebook</span>
     </a>
     <p class="access-facebook-note">💌 Nhắn tin vào Facebok hoặc Telegram nếu 1 trong 2 bị lỗi.</p>
    </div>
   </section>
-  <div class="access-instructions">
-   File được lưu trên <strong>Drive của Google</strong> Nên khi bấm Tải Xuống có thể được yêu cầu đăng nhập <strong>Tài khoản Gmail</strong>
-  </div>
   <section class="access-support" aria-label="Thông tin ủng hộ">
    <p class="access-coffee-text">Mời nhà phát triển 1 cốc cà phê ☕</p>
    <section class="donate-card" id="accessBankCard" aria-label="Thông tin ngân hàng">
