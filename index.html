@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://loiisme.github.io/">
 <meta property="og:title" content="Lợi Nguyễn Theme – Theme Việt Hóa Xiaomi, HyperOS 4 & HyperOS 3">
-<meta property="og:description" content="Kho theme Việt Hóa Xiaomi cho HyperOS 4 và HyperOS 3, theme MTZ tiếng Việt cùng tiện ích hỗ trợ thiết bị Xiaomi.">
+<meta property="og:description" content="Kho theme Việt Hóa Xiaomi cho HyperOS 4 , HyperOS 3 , HyperOS 2 , Hyper OS 1 ,  theme MTZ tiếng Việt cùng tiện ích hỗ trợ thiết bị Xiaomi.">
 <meta property="og:image" content="https://loiisme.github.io/share-banner.jpg">
 <meta property="og:image:alt" content="Lợi Nguyễn Theme – kho theme Việt Hóa Xiaomi và HyperOS">
 <meta name="author" content="Lợi Nguyễn Theme">
@@ -711,12 +711,29 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  color:#fff;
  transition:border-color .2s ease,box-shadow .2s ease,filter .2s ease;
 }
+.access-facebook{
+ grid-column:1 / -1;
+ width:100%;min-height:48px;padding:0 14px;
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ box-sizing:border-box;border:1px solid #9bc8ff;border-radius:13px;
+ background:linear-gradient(105deg,#1557b0 0%,#1877f2 58%,#3998ff 100%);
+ color:#fff;font:900 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+ text-decoration:none;white-space:nowrap;
+ box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff55;
+ transition:filter .2s ease,transform .2s ease;
+}
+.access-facebook:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.access-facebook svg{width:19px;height:19px;flex:0 0 19px;fill:currentColor}
+.access-facebook-note{
+ grid-column:1 / -1;margin:0;padding:0 5px 2px;
+ color:#dce8ff;font-size:12px;line-height:1.5;text-align:center;
+}
 @keyframes telegramBorderFlash{
  0%,100%{border:1px solid #ffffff55;box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;filter:brightness(1)}
  20%,60%{border:2px solid #ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.24),0 0 24px rgba(255,209,102,.78),0 6px 18px #0005;filter:brightness(1.16)}
  40%,80%{border:1px solid #ffffff55;box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;filter:brightness(1)}
 }
-.access-telegram.is-highlighted{animation:telegramBorderFlash 1.2s ease-in-out 1;}
+.access-telegram.is-highlighted,.access-facebook.is-highlighted{animation:telegramBorderFlash 1.5s ease-in-out 1;}
 .access-download:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .access-support{margin-top:17px;padding-top:15px;border-top:1px solid #ffffff2b;text-align:center}
 .access-support-prompt{margin:12px 0 8px;padding-top:10px;border-top:1px solid #ffffff2b;text-align:center}
@@ -747,7 +764,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  25%,75%{border-color:#ffd166;box-shadow:0 0 0 4px rgba(255,209,102,.28),0 0 22px rgba(255,209,102,.42)}
  50%{border-color:#fff0b3;box-shadow:0 0 0 6px rgba(255,209,102,.16),0 0 28px rgba(255,209,102,.55)}
 }
-.access-bank-card.nudge-once,.donate-card.nudge-once{animation:bankNudge 1.05s ease-in-out 1;}
+.access-bank-card.nudge-once,.donate-card.nudge-once{animation:bankNudge 1.8s ease-in-out 1;}
 .access-bank-qr{width:94px;aspect-ratio:1;background:#fff;padding:4px;border:2px solid #fff;border-radius:10px;object-fit:contain}
 .access-bank-details{min-width:0;display:flex;flex-direction:column;gap:4px}
 .access-bank-name{align-self:flex-start;padding:3px 9px;border:1px solid #4bbd9a;border-radius:999px;background:#174e48;color:#a9ffe0;font-size:11px;font-weight:900}
@@ -1003,7 +1020,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
   <section class="access-contact" id="access-contact" aria-label="Ủng hộ nhà phát triển">
    <h2>Ủng hộ nhà phát triển</h2>
    <p class="donate-instruction">
-   <strong>Sau khi mời Cafe bạn hãy chụp Bill gửi qua Telegram của mình để nhận quyền truy cập nhé.Cảm ơn bạn rất nhiều vì đã ủng hộ mình❤️</strong>
+   <strong>🎁Mời Cafe xong bạn hãy chụp Bill gửi qua Telegram của mình để nhận quyền truy cập nhé.Cảm ơn bạn rất nhiều vì đã ủng hộ mình❤️</strong>
    </p>
    <div class="access-support-prompt">
     <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
@@ -1015,6 +1032,11 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
    <div class="access-actions">
     <a class="access-telegram" id="accessTelegramButton" href="https://t.me/loiisme" target="_blank" rel="noopener noreferrer">✈ Nhắn Telegram</a>
     <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
+    <a class="access-facebook" id="accessFacebookButton" href="https://www.facebook.com/viethoaxiaomithemeln" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Facebook">
+     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 11.016 10.125 11.927v-8.437H7.078v-3.49h3.047V9.412c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.973h-1.513c-1.49 0-1.956.931-1.956 1.886v2.263h3.328l-.532 3.49h-2.796V24C19.612 23.089 24 18.092 24 12.073z"/></svg>
+     <span>✈ Nhắn Facebook</span>
+    </a>
+    <p class="access-facebook-note">💌 Nhắn tin vào Facebok hoặc Telegram nếu 1 trong 2 bị lỗi.</p>
    </div>
   </section>
   <div class="access-instructions">
@@ -1265,13 +1287,16 @@ $("#closeAccessModal").addEventListener("click", closeAccess);
 $("#accessAlreadySupported").addEventListener("click", e => {
  e.preventDefault();
  const contactSection = $("#access-contact");
- const telegramButton = $("#accessTelegramButton");
- telegramButton.classList.remove("is-highlighted");
- void telegramButton.offsetWidth;
- telegramButton.classList.add("is-highlighted");
- telegramButton.addEventListener("animationend", () => {
-  telegramButton.classList.remove("is-highlighted");
- }, {once: true});
+ const contactButtons = [$("#accessTelegramButton"), $("#accessFacebookButton")];
+ contactButtons.forEach(button => {
+  if(!button) return;
+  button.classList.remove("is-highlighted");
+  void button.offsetWidth;
+  button.classList.add("is-highlighted");
+  button.addEventListener("animationend", () => {
+   button.classList.remove("is-highlighted");
+  }, {once: true});
+ });
  contactSection.scrollIntoView({behavior: "smooth", block: "center"});
 });
 
