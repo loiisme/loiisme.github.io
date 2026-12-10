@@ -688,6 +688,25 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  background:linear-gradient(120deg,#523b30,#45305c 54%,#253b65);
 }
 .access-contact .donate-instruction{margin:0 0 12px;font-size:13px;line-height:1.65}
+.access-donate-amounts{
+ display:flex;justify-content:center;align-items:center;gap:12px;
+ margin:0 auto 15px;width:min(100%,440px);
+}
+.access-donate-amount{
+ flex:1;min-width:0;min-height:66px;
+ display:flex;align-items:center;justify-content:center;
+ padding:12px 18px;border-radius:17px;
+ color:#fff;font-size:clamp(21px,4vw,27px);font-weight:950;letter-spacing:.5px;
+ border:1px solid rgba(255,255,255,.62);
+ box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.32);
+ text-shadow:0 2px 7px rgba(0,0,0,.22);
+}
+.access-donate-amount--35{background:linear-gradient(135deg,#087eaa,#21c5ce)}
+.access-donate-amount--50{background:linear-gradient(135deg,#c17b18,#f2b83f)}
+@media(max-width:420px){
+ .access-donate-amounts{gap:9px;margin-bottom:13px}
+ .access-donate-amount{min-height:58px;padding:10px 12px;border-radius:14px;font-size:22px}
+}
 .access-actions{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
  gap:10px;margin:15px 0 2px;align-items:stretch;
@@ -1038,6 +1057,10 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
   </div>
   <section class="access-contact" id="access-contact" aria-label="Ủng hộ nhà phát triển">
    <h2>Hãy mời nhà phát triển 1 cốc Cafe ☕</h2>
+   <div class="access-donate-amounts" aria-label="Mức ủng hộ">
+    <div class="access-donate-amount access-donate-amount--35">35K</div>
+    <div class="access-donate-amount access-donate-amount--50">50K</div>
+   </div>
    <p class="donate-instruction">
    <strong>🎁Mời Cafe xong bạn gửi bill CK qua Facebook hoặc Telegram của mình để nhận quyền truy cập tải file nhé.Cảm ơn bạn rất nhiều vì đã ủng hộ mình❤️</strong>
    </p>
