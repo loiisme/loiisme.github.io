@@ -764,9 +764,12 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  color:#dce8ff;font-size:12px;line-height:1.5;text-align:center;
 }
 .access-download-warning{
- grid-column:1 / -1;grid-row:3;margin:0;padding:3px 5px 5px;
- color:#ff7777;font-size:13px;line-height:1.55;font-weight:850;text-align:center;
- text-shadow:0 0 10px rgba(255,65,65,.22);
+ grid-column:1 / -1;grid-row:3;margin:2px 0 4px;padding:10px 12px;
+ color:#ffffff;font-size:13px;line-height:1.55;font-weight:850;text-align:center;
+ border:1px solid rgba(255,255,255,.72);border-radius:12px;
+ background:linear-gradient(110deg,rgba(255,255,255,.08),rgba(255,255,255,.035));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.18);
+ text-shadow:0 1px 5px rgba(0,0,0,.35);
 }
 .access-download-warning .donate-emphasis{
  display:inline-block;color:#ffe16b;font-weight:1000;letter-spacing:.65px;
@@ -1090,7 +1093,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
      <span>Nhắn Facebook</span>
     </a>
     <p class="access-facebook-note">💌 Nhắn tin vào Facebook hoặc Telegram nếu 1 trong 2 bị lỗi.</p>
- <span class="donate-emphasis">DONATE trước khi bấm nút TẢI XUỐNG 🤭</span>
+    <p class="access-download-warning">🔴 Chú Ý: Hãy <span class="donate-emphasis">DONATE TRƯỚC KHI BẤM NÚT TẢI XUỐNG</span> để được cấp quyền truy cập.</p>
     <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
    </div>
   </section>
@@ -1136,6 +1139,15 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 
 <script>
 const DONATE_ACCOUNT = "19030390259015";
+
+/*
+ * CHỈNH SỬA CHÚ THÍCH DƯỚI NÚT DOWNLOAD TẠI ĐÂY
+ * Hai nội dung OS4 và OS3 được tách riêng để tiện thay đổi.
+ */
+const DOWNLOAD_NOTES = {
+ os4: "( Nhận Full THEME OS 4 + các THEME mục tặng kèm )",
+ os3: "( Nhận Full THEME OS 3, 2, 1 + các THEME mục tặng kèm )"
+};
 
 const THEMES = {
  os4: [
@@ -1199,7 +1211,7 @@ function renderList(id, items, mode){
   downloads.className = "theme-downloads";
   const os = id.toUpperCase();
   const arrowIcon = `<span class="dl-arrow-badge" aria-hidden="true"><span class="dl-arrow-badge__inner"><svg class="dl-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="dl-arrow-shaft"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/></g><path class="dl-arrow-tray" d="M5 19.5h14"/></svg></span></span>`;
-  downloads.innerHTML = `<button class="theme-download-btn ${id}" type="button" data-download-os="${id}">${arrowIcon}<span>Download THEME ${os}</span></button><p class="theme-download-note">( Nhận Full THEME OS ${id === "os4" ? "4" : "3"} + các THEME mục tặng kèm )</p>`;
+  downloads.innerHTML = `<button class="theme-download-btn ${id}" type="button" data-download-os="${id}">${arrowIcon}<span>Download THEME ${os}</span></button><p class="theme-download-note">${escapeHtml(DOWNLOAD_NOTES[id])}</p>`;
   el.appendChild(downloads);
   downloads.querySelectorAll("[data-download-os]").forEach(button => {
    button.addEventListener("click", () => openAccess(button.dataset.downloadOs));
