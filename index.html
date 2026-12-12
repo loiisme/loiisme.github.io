@@ -772,8 +772,10 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  text-shadow:0 1px 5px rgba(0,0,0,.35);
 }
 .access-download-warning .donate-emphasis{
- display:inline-block;color:#ffe16b;font-weight:1000;letter-spacing:.65px;
- text-shadow:0 0 7px rgba(255,196,60,.8),0 0 15px rgba(255,120,40,.55);
+ display:inline-block;color:#ff35c7;font-weight:1000;letter-spacing:.65px;
+ -webkit-text-stroke:0.65px #ffffff;
+ paint-order:stroke fill;
+ text-shadow:0 0 5px rgba(255,53,199,.9),0 0 13px rgba(255,53,199,.65);
 }
 @keyframes telegramBorderFlash{
  0%,100%{border:1px solid #ffffff55;box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;filter:brightness(1)}
@@ -889,6 +891,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  .donate-account{font-size:clamp(14px,3.7vw,18px);letter-spacing:.3px}
  .donate-holder{font-size:clamp(11px,2.9vw,13px)}
 }
+
 </style>
 <meta name="description" content="Lợi Nguyễn Theme chia sẻ theme Việt Hóa Xiaomi cho HyperOS 4, HyperOS 3, HyperOS 2 và HyperOS 1.theme MTZ tiếng Việt và tiện ích hỗ trợ điện thoại Xiaomi.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -1151,6 +1154,15 @@ const DOWNLOAD_NOTES = {
  os3: "( Nhận Full THEME + các THEME mục tặng kèm.Các theme bên trên hỗ trợ cả Hyper OS 3,2,1 )"
 };
 
+/*
+ * CHỈNH SỬA VĂN BẢN HIỂN THỊ TRÊN NÚT DOWNLOAD TẠI ĐÂY
+ * Có thể thay đổi riêng tên nút OS4 và OS3.
+ */
+const DOWNLOAD_BUTTON_TEXTS = {
+ os4: "Download THEME OS4",
+ os3: "Download THEME OS3,2,1"
+};
+
 const THEMES = {
  os4: [
   {name:"THEME_MTZOS4_kính lỏng.mtz",desc:"Việt hóa đầy đủ, giữ lại kính lỏng mặc định của máy.",rank:"Hạng : A",icon:"👑"},
@@ -1213,7 +1225,7 @@ function renderList(id, items, mode){
   downloads.className = "theme-downloads";
   const os = id.toUpperCase();
   const arrowIcon = `<span class="dl-arrow-badge" aria-hidden="true"><span class="dl-arrow-badge__inner"><svg class="dl-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="dl-arrow-shaft"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/></g><path class="dl-arrow-tray" d="M5 19.5h14"/></svg></span></span>`;
-  downloads.innerHTML = `<button class="theme-download-btn ${id}" type="button" data-download-os="${id}">${arrowIcon}<span>Download THEME ${os}</span></button><p class="theme-download-note">${escapeHtml(DOWNLOAD_NOTES[id])}</p>`;
+  downloads.innerHTML = `<button class="theme-download-btn ${id}" type="button" data-download-os="${id}">${arrowIcon}<span>${escapeHtml(DOWNLOAD_BUTTON_TEXTS[id])}</span></button><p class="theme-download-note">${escapeHtml(DOWNLOAD_NOTES[id])}</p>`;
   el.appendChild(downloads);
   downloads.querySelectorAll("[data-download-os]").forEach(button => {
    button.addEventListener("click", () => openAccess(button.dataset.downloadOs));
