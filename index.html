@@ -720,7 +720,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;
 }
 .access-download{
- grid-column:1 / -1;grid-row:2;
+ grid-column:1 / -1;grid-row:4;
  border:1px solid #83e8f4;
  background:linear-gradient(105deg,#10a9b8,#4168e9 58%,#9850d7);
  color:#fff;letter-spacing:.15px;
@@ -760,8 +760,17 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 }
 .access-facebook svg{width:20px;height:20px;flex:0 0 20px;fill:none;display:block}
 .access-facebook-note{
- grid-column:1 / -1;margin:0;padding:0 5px 2px;
+ grid-column:1 / -1;grid-row:2;margin:0;padding:2px 5px 0;
  color:#dce8ff;font-size:12px;line-height:1.5;text-align:center;
+}
+.access-download-warning{
+ grid-column:1 / -1;grid-row:3;margin:0;padding:3px 5px 5px;
+ color:#ff7777;font-size:13px;line-height:1.55;font-weight:850;text-align:center;
+ text-shadow:0 0 10px rgba(255,65,65,.22);
+}
+.access-download-warning .donate-emphasis{
+ display:inline-block;color:#ffe16b;font-weight:1000;letter-spacing:.65px;
+ text-shadow:0 0 7px rgba(255,196,60,.8),0 0 15px rgba(255,120,40,.55);
 }
 @keyframes telegramBorderFlash{
  0%,100%{border:1px solid #ffffff55;box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;filter:brightness(1)}
@@ -949,7 +958,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 <section class="hero">
  <div class="eyebrow">KHO GIAO DIỆN VIỆT HÓA <span class="eyebrow__tag">HYPEROS</span></div>
  <h1>Chọn theme phù hợp<br><span>cho thiết bị Xiaomi của bạn</span></h1>
-<p>Kho theme Việt Hóa Xiaomi dành cho HyperOS 4 , Hyper OS 3 , Hyper OS 2 , Hyper OS 1. Khám phá giao diện tiếng Việt, theme MTZ và tiện ích hỗ trợ thiết bị Xiaomi.</p>
+<p>Kho theme Việt Hóa Xiaomi dành cho HyperOS 4 và HyperOS 3. Khám phá giao diện tiếng Việt, theme MTZ và tiện ích hỗ trợ thiết bị Xiaomi.</p>
 </section>
 
 
@@ -964,7 +973,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  </section>
 
  <section class="category">
-  <h3 class="category-title category-title--os3"><span>Theme dành cho HyperOS 3,2,1</span><span class="os-badge">OS 3<</span></h3>
+  <h3 class="category-title category-title--os3"><span>Theme dành cho HyperOS 3</span><span class="os-badge">OS 3</span></h3>
   <div class="hanger-bridge" aria-hidden="true"><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span><span class="hanger-cord"></span></div>
   <div class="theme-list" id="os3"></div>
  </section>
@@ -1020,12 +1029,10 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 
 <section class="seo-intro" aria-labelledby="seoIntroTitle">
  <h2 id="seoIntroTitle">Theme Việt Hóa Xiaomi – Lợi Nguyễn Theme</h2>
- <p><strong>Lợi Nguyễn Theme</strong> là nơi giới thiệu và chia sẻ theme Việt Hóa Xiaomi, tập trung vào giao diện dành cho <strong>HyperOS 4 , HyperOS 3 , HyperOS 2 , HyperOS 1</strong>. Bạn có thể xem các mẫu theme, lựa chọn giao diện phù hợp và truy cập liên kết tải được cung cấp trong từng mục.</p>
+ <p><strong>Lợi Nguyễn Theme</strong> là nơi giới thiệu và chia sẻ theme Việt Hóa Xiaomi, tập trung vào giao diện dành cho <strong>HyperOS 4</strong> và <strong>HyperOS 3</strong>. Bạn có thể xem các mẫu theme, lựa chọn giao diện phù hợp và truy cập liên kết tải được cung cấp trong từng mục.</p>
  <nav class="seo-intro__links" aria-label="Đi nhanh đến danh mục">
   <a href="#os4">Theme HyperOS 4</a>
   <a href="#os3">Theme HyperOS 3</a>
-  <a href="#os3">Theme HyperOS 2</a>
-  <a href="#os3">Theme HyperOS 1</a>
   <a href="#bonus">Theme tặng kèm</a>
   <a href="#themeviethoaxiaomi">Tiện ích Xiaomi</a>
  </nav>
@@ -1082,8 +1089,9 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="4" fill="#ffffff"/><path d="M14.2 20v-7h2.35l.35-2.73H14.2V8.53c0-.79.22-1.33 1.36-1.33H17V4.76c-.25-.03-1.1-.11-2.1-.11-2.08 0-3.5 1.27-3.5 3.61v2.01H9.05V13h2.35v7z" fill="#4769f2"/></svg>
      <span>Nhắn Facebook</span>
     </a>
+    <p class="access-facebook-note">💌 Nhắn tin vào Facebook hoặc Telegram nếu 1 trong 2 bị lỗi.</p>
+    <p class="access-download-warning">🔴 Chú Ý: Hãy <span class="donate-emphasis">DONATE TRƯỚC KHI BẤM NÚT TẢI XUỐNG</span> để được cấp quyền truy cập.</p>
     <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
-    <p class="access-facebook-note">💌 Nhắn tin vào Facebok hoặc Telegram nếu 1 trong 2 bị lỗi.</p>
    </div>
   </section>
   <section class="access-support" aria-label="Thông tin ủng hộ">
