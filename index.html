@@ -772,10 +772,25 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  text-shadow:0 1px 5px rgba(0,0,0,.35);
 }
 .access-download-warning .donate-emphasis{
- display:inline-block;color:#ff00b8;font-weight:1000;letter-spacing:.65px;
- -webkit-text-stroke:1.35px #ffffff;
- paint-order:stroke fill;
- text-shadow:0 0 6px rgba(255,0,184,.98),0 0 15px rgba(255,0,184,.78);
+  display:inline-block;
+  font-weight:1000;
+  letter-spacing:.65px;
+  background:linear-gradient(90deg,#ffffff 0%,#00f2fe 20%,#4facfe 40%,#ff0844 60%,#ffb199 80%,#ff0844 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-stroke:1.35px #ffffff;
+  paint-order:stroke fill;
+  filter:drop-shadow(0 0 8px rgba(0,242,254,.8)) drop-shadow(0 0 16px rgba(255,8,68,.6));
+  animation:galaxyShift 3.5s linear infinite,textSparkleGlow 2.4s ease-in-out infinite;
+}
+@media(prefers-reduced-motion:reduce){
+  .access-download-warning .donate-emphasis{
+    animation:none;
+    background-position:50% 50%;
+    filter:drop-shadow(0 0 6px rgba(0,242,254,.65)) drop-shadow(0 0 12px rgba(255,8,68,.45));
+  }
 }
 @keyframes telegramBorderFlash{
  0%,100%{border:1px solid #ffffff55;box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff45;filter:brightness(1)}
