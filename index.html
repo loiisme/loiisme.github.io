@@ -914,6 +914,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  box-shadow:0 16px 38px rgba(0,0,0,.48),0 0 26px rgba(196,113,255,.28),0 0 22px rgba(118,229,255,.18),inset 0 1px 0 rgba(255,255,255,.32);
  overflow:hidden;opacity:1;transform:none;transition:none;
 }
+.donor-toast--popup{margin:12px auto 16px;max-width:100%;}
 .donor-toast__art{
  position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;
  opacity:.62;pointer-events:none;
@@ -1199,6 +1200,18 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
    <p class="donate-instruction">
    <strong>🎁Mời Cafe xong bạn gửi bill CK qua Facebook hoặc Telegram của mình để nhận quyền truy cập tải file nhé.Cảm ơn bạn rất nhiều vì đã ủng hộ mình❤️</strong>
    </p>
+   <aside class="donor-toast donor-toast--popup" role="status" aria-label="Khung tri ân người ủng hộ">
+  <img class="donor-toast__art" alt="" aria-hidden="true">
+  <div class="donor-toast__icon" aria-hidden="true"><img alt=""></div>
+  <div class="donor-toast__content">
+   <p class="donor-toast__eyebrow"><span class="donor-toast__dot"></span> TRI ÂN NGƯỜI ỦNG HỘ</p>
+   <div class="donor-toast__entries">
+    <div class="donor-toast__entry donor-toast__entry--current"><span class="donor-toast__name">ĐANG CẬP NHẬT</span><span class="donor-toast__amount">50.000đ</span></div>
+    <div class="donor-toast__entry donor-toast__entry--previous"><span class="donor-toast__name">CẢM ƠN BẠN ĐÃ ĐỒNG HÀNH</span><span class="donor-toast__amount">35.000đ</span></div>
+   </div>
+   <p class="donor-toast__note">Cảm ơn bạn đã đồng hành cùng loiisme.github.io !</p>
+  </div>
+ </aside>
    <div class="access-support-prompt">
     <p class="access-support-question">Bạn đã ủng hộ nhà phát triển chưa?</p>
     <div class="access-support-links">
@@ -1575,6 +1588,16 @@ document.querySelectorAll("[data-tool-download]").forEach(link => {
 <!-- Kết thúc bộ đếm truy cập -->
 
 <script>
+;(()=>{
+ const shareImageSource=selector=>{
+  const images=[...document.querySelectorAll(selector)];
+  const source=images.map(image=>image.getAttribute("src")).find(value=>value&&value.startsWith("data:image/"));
+  if(source)images.forEach(image=>{if(!image.hasAttribute("src"))image.setAttribute("src",source);});
+ };
+ shareImageSource(".donor-toast__art");
+ shareImageSource(".donor-toast__icon img");
+})();
+
 /* Danh sách tên minh họa; hai người được luân phiên hiển thị cố định trong khung tri ân. */
 (function(){
  const toast=document.getElementById("donorToast");
@@ -1760,59 +1783,115 @@ document.querySelectorAll("[data-tool-download]").forEach(link => {
  const femaleNames=[
   "NGUYEN THI NGOC",
   "NGUYEN NGOC ANH",
-  "NGUYEN THI HANH",
+  "NGUYEN MAI HANH",
   "TRAN THI NGOC",
   "TRAN NGOC ANH",
-  "TRAN THI HANH",
+  "TRAN MAI HANH",
   "LE THI NGOC",
   "LE NGOC ANH",
-  "LE THI HANH",
+  "LE MAI HANH",
   "PHAM THI NGOC",
   "PHAM NGOC ANH",
-  "PHAM THI HANH",
+  "PHAM MAI HANH",
   "HOANG THI NGOC",
   "HOANG NGOC ANH",
-  "HOANG THI HANH",
+  "HOANG MAI HANH",
   "HUYNH THI NGOC",
   "HUYNH NGOC ANH",
-  "HUYNH THI HANH",
+  "HUYNH MAI HANH",
   "PHAN THI NGOC",
   "PHAN NGOC ANH",
-  "PHAN THI HANH",
+  "PHAN MAI HANH",
   "VU THI NGOC",
   "VU NGOC ANH",
-  "VU THI HANH",
+  "VU MAI HANH",
   "VO THI NGOC",
   "VO NGOC ANH",
-  "VO THI HANH",
+  "VO MAI HANH",
   "DANG THI NGOC",
   "DANG NGOC ANH",
-  "DANG THI HANH"
+  "DANG MAI HANH"
  ];
- const names=[...maleNames,...femaleNames];
+ // ============================================================
+ // DANH SÁCH NGƯỜI ỦNG HỘ - DỄ BỔ SUNG / CHỈNH SỬA
+ // Cách thêm: thêm một dòng vào additionalDonors theo mẫu:
+ // { name: "NGUYEN VAN A", amount: 50000 },
+ // amount tính bằng VND (ví dụ 35000 = 35.000đ).
+ // Có thể để trùng tên gọi; mỗi người nên có họ tên đầy đủ riêng.
+ // Danh sách 200 tên minh họa bên trên vẫn được giữ nguyên.
+ // ============================================================
+ const additionalDonors=[
+  // { name: "NGUYEN VAN A", amount: 50000 },
+  // { name: "TRAN THI B", amount: 35000 },
+ ];
+
  const randomAmount=()=>Math.random()<.7?50000:35000;
  const formatAmount=value=>value.toLocaleString("vi-VN")+"đ";
- const pickName=excluded=>{
-  let candidate;
-  do{candidate=names[Math.floor(Math.random()*names.length)];}while(candidate===excluded&&names.length>1);
-  return candidate;
+ const baseDonors=[...maleNames,...femaleNames].map(name=>({name,amount:null}));
+ const nameKey=name=>String(name||"").trim().toLocaleUpperCase("vi").replace(/\\s+/g," ");
+ const surnameMiddle=name=>nameKey(name).split(" ").slice(0,-1).join(" ");
+ const usedSurnameMiddle=new Set(baseDonors.map(item=>surnameMiddle(item.name)));
+ const acceptedAdditionalDonors=[];
+ additionalDonors.forEach(item=>{
+  if(!item||typeof item.name!=="string"||!Number.isFinite(Number(item.amount))||Number(item.amount)<=0)return;
+  const cleanName=item.name.trim().replace(/\\s+/g," ");
+  const parts=cleanName.split(" ");
+  if(parts.length<3)return;
+  const key=surnameMiddle(cleanName);
+  // Không nhận cặp họ + tên đệm đã có; tên gọi (từ cuối) vẫn được phép trùng.
+  if(usedSurnameMiddle.has(key))return;
+  usedSurnameMiddle.add(key);
+  acceptedAdditionalDonors.push({name:cleanName,amount:Number(item.amount)});
+ });
+ const donorEntries=[...baseDonors,...acceptedAdditionalDonors];
+ const pickDonor=excluded=>{
+  let candidates=donorEntries.filter(item=>item.name!==excluded);
+  if(!candidates.length)candidates=donorEntries;
+  const donor=candidates[Math.floor(Math.random()*candidates.length)];
+  return {name:donor.name.trim(),amount:donor.amount==null?randomAmount():Number(donor.amount)};
  };
- let current={name:pickName(""),amount:randomAmount()};
- let previous={name:pickName(current.name),amount:randomAmount()};
+ let current=pickDonor("");
+ let previous=pickDonor(current.name);
  function render(){
   nameNode.textContent=current.name;
   amountNode.textContent=formatAmount(current.amount);
   previousNameNode.textContent=previous.name;
   previousAmountNode.textContent=formatAmount(previous.amount);
+  const popupToast=document.querySelector(".donor-toast--popup");
+  if(popupToast){
+   const popupEntries=popupToast.querySelector(".donor-toast__entries");
+   const popupCurrent=popupToast.querySelector(".donor-toast__entry--current");
+   const popupPrevious=popupToast.querySelector(".donor-toast__entry--previous");
+   if(popupCurrent){
+    const n=popupCurrent.querySelector(".donor-toast__name");
+    const a=popupCurrent.querySelector(".donor-toast__amount");
+    if(n)n.textContent=current.name;
+    if(a)a.textContent=formatAmount(current.amount);
+   }
+   if(popupPrevious){
+    const n=popupPrevious.querySelector(".donor-toast__name");
+    const a=popupPrevious.querySelector(".donor-toast__amount");
+    if(n)n.textContent=previous.name;
+    if(a)a.textContent=formatAmount(previous.amount);
+   }
+   if(popupEntries)popupEntries.classList.add("is-changing");
+  }
  }
  function rotateDonors(){
   previous={...current};
-  current={name:pickName(previous.name),amount:randomAmount()};
+  current=pickDonor(previous.name);
   render();
   // Chạy lại hoạt ảnh mỗi lượt để tên mới trượt vào, tên cũ lùi xuống mờ dần.
   entriesNode.classList.remove("is-changing");
   void entriesNode.offsetWidth;
   entriesNode.classList.add("is-changing");
+  const popupEntries=document.querySelector(".donor-toast--popup .donor-toast__entries");
+  if(popupEntries){
+   popupEntries.classList.remove("is-changing");
+   void popupEntries.offsetWidth;
+   popupEntries.classList.add("is-changing");
+   window.setTimeout(()=>popupEntries.classList.remove("is-changing"),900);
+  }
   window.setTimeout(()=>entriesNode.classList.remove("is-changing"),900);
  }
  render();
