@@ -907,11 +907,11 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 /* Khung tri ân Donate cố định - ảnh ngân hà nhúng trực tiếp trong HTML */
 .donor-toast{
  position:relative;isolation:isolate;z-index:2;margin-top:18px;width:100%;max-width:650px;
- min-height:148px;padding:34px 20px 16px;display:grid;grid-template-columns:76px minmax(0,1fr);
+ min-height:148px;padding:18px 20px;display:grid;grid-template-columns:76px minmax(0,1fr);
  gap:14px;align-items:center;color:#fff8ff;border-radius:22px;border:1.5px solid transparent;
  background:linear-gradient(125deg,rgba(15,13,39,.88),rgba(26,18,58,.76) 52%,rgba(10,29,62,.84)) padding-box,
- linear-gradient(115deg,#a7ffbd 0%,#35ff83 32%,#00e86b 65%,#baffd0 100%) border-box;
- box-shadow:0 16px 38px rgba(0,0,0,.48),0 0 18px rgba(55,255,137,.42),0 0 32px rgba(20,235,105,.30),inset 0 1px 0 rgba(220,255,230,.42);
+ linear-gradient(115deg,#ffe28a 0%,#ff7ae2 32%,#76e5ff 65%,#e4b8ff 100%) border-box;
+ box-shadow:0 16px 38px rgba(0,0,0,.48),0 0 26px rgba(196,113,255,.28),0 0 22px rgba(118,229,255,.18),inset 0 1px 0 rgba(255,255,255,.32);
  overflow:hidden;opacity:1;transform:none;transition:none;
 }
 .donor-toast__art{
@@ -934,16 +934,14 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  background:transparent;border:0;box-shadow:none;animation:none;
 }
 .donor-toast__icon img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.38))}
-.donor-toast__content{position:relative;z-index:2;min-width:0;padding-top:16px}
+.donor-toast__content{position:relative;z-index:2;min-width:0}
 .donor-toast__eyebrow{
- position:absolute;z-index:4;top:9px;left:50%;transform:translateX(-50%);
- display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;padding:4px 13px;
- max-width:calc(100% - 24px);white-space:nowrap;border-radius:999px;
- color:#fff;font-size:10px;font-weight:950;letter-spacing:1.1px;text-transform:uppercase;
- background:linear-gradient(90deg,rgba(14,91,55,.82),rgba(16,112,66,.72));
+ display:inline-flex;align-items:center;gap:6px;margin:0 0 7px;padding:3px 10px;border-radius:999px;
+ color:#fff;font-size:10px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;
+ background:linear-gradient(90deg,rgba(138,79,224,.68),rgba(176,84,198,.58));
  border:1.5px solid #4dff91;
- box-shadow:0 0 10px rgba(55,255,137,.38),inset 0 1px 0 rgba(255,255,255,.22);
- text-shadow:0 1px 5px rgba(0,0,0,.5);
+ box-shadow:0 0 10px rgba(55,255,137,.48),0 0 17px rgba(20,235,105,.34),inset 0 0 7px rgba(77,255,145,.12);
+ text-shadow:0 1px 5px rgba(0,0,0,.35);
 }
 .donor-toast__dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#8dffb6;box-shadow:0 0 8px #48ff91,0 0 14px #21d96b}
 .donor-toast__entries{display:grid;gap:5px;min-width:0;perspective:700px}
