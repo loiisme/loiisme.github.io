@@ -623,7 +623,7 @@ header{padding:24px 0 14px}
 
 
 /* Khung 3 lượt donate bổ sung gần nhất */
-.recent-donors{width:min(100%,720px);margin:-8px auto 28px;padding:17px 20px;border:1px solid rgba(231,189,105,.72);border-radius:20px;background:linear-gradient(135deg,#202b4b 0%,#242044 52%,#173b4c 100%);box-shadow:0 12px 30px #0004,inset 0 1px 0 #ffffff20;color:#fff}
+.recent-donors{width:min(100%,720px);margin:14px auto 22px;padding:17px 20px;border:1px solid rgba(231,189,105,.72);border-radius:20px;background:linear-gradient(135deg,#202b4b 0%,#242044 52%,#173b4c 100%);box-shadow:0 12px 30px #0004,inset 0 1px 0 #ffffff20;color:#fff}
 .recent-donors__title{margin:0 0 12px;text-align:center;color:#ffe19a;font-size:15px;font-weight:900;letter-spacing:.45px}
 .recent-donors__list{display:grid;gap:8px}
 .recent-donors__row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #ffffff20;border-radius:12px;background:rgba(7,15,35,.42);min-width:0}
@@ -1085,7 +1085,12 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  </aside>
 </section>
 
-
+<section class="recent-donors" id="recentDonors" aria-label="Ba người donate gần nhất">
+ <h2 class="recent-donors__title">✨ 3 NGƯỜI DONATE GẦN NHẤT ✨</h2>
+ <div class="recent-donors__list" id="recentDonorsList" aria-live="polite">
+  <p class="recent-donors__empty">Chưa có lượt donate bổ sung.</p>
+ </div>
+</section>
 
 <main class="catalog">
  <div class="catalog-head"><h2>Danh mục chủ đề</h2><span>💎</span></div>
@@ -1163,12 +1168,6 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  </div>
 </section>
 
-<section class="recent-donors" id="recentDonors" aria-label="Ba người donate gần nhất">
- <h2 class="recent-donors__title">✨ 3 NGƯỜI DONATE GẦN NHẤT ✨</h2>
- <div class="recent-donors__list" id="recentDonorsList" aria-live="polite">
-  <p class="recent-donors__empty">Chưa có lượt donate bổ sung.</p>
- </div>
-</section>
 
 <section class="seo-intro" aria-labelledby="seoIntroTitle">
  <h2 id="seoIntroTitle">Theme Việt Hóa Xiaomi – Lợi Nguyễn Theme</h2>
@@ -1874,6 +1873,8 @@ const femaleNames=[
  const renderRecentDonors=()=>{
   if(!recentDonorsList)return;
   recentDonorsList.replaceChildren();
+  // Top 3 lấy trực tiếp từ danh sách bổ sung được duyệt; không đối chiếu với
+  // danh sách 200 tên nền nên tên trùng toàn bộ vẫn được hiển thị ở đây.
   const recent=acceptedAdditionalDonors.slice(-3).reverse();
   if(!recent.length){
    const empty=document.createElement("p");
