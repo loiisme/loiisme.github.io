@@ -1856,7 +1856,8 @@ const femaleNames=[
   if(!item||typeof item.name!=="string"||!Number.isFinite(Number(item.amount))||Number(item.amount)<=0)return;
   const cleanName=item.name.normalize("NFC").trim().replace(/\s+/g," ");
   const parts=cleanName.split(" ");
-  if(parts.length<3)return;
+  // Chấp nhận họ tên từ 2 từ trở lên (ví dụ: "PHAM VU").
+  if(parts.length<2)return;
   const key=nameKey(cleanName);
   // Chỉ loại tên trùng toàn bộ họ + tên đệm + tên; giữ bản bổ sung thủ công.
   if(manualFullNames.has(key))return;
