@@ -621,6 +621,17 @@ header{padding:24px 0 14px}
 .donate-copy{min-width:156px}
 .donate-copy.copied{color:#9ff3c5;border-color:#58bf91;background:#174b3e}
 
+
+/* Khung 3 lượt donate bổ sung gần nhất */
+.recent-donors{width:min(100%,720px);margin:-8px auto 28px;padding:17px 20px;border:1px solid rgba(231,189,105,.72);border-radius:20px;background:linear-gradient(135deg,#202b4b 0%,#242044 52%,#173b4c 100%);box-shadow:0 12px 30px #0004,inset 0 1px 0 #ffffff20;color:#fff}
+.recent-donors__title{margin:0 0 12px;text-align:center;color:#ffe19a;font-size:15px;font-weight:900;letter-spacing:.45px}
+.recent-donors__list{display:grid;gap:8px}
+.recent-donors__row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #ffffff20;border-radius:12px;background:rgba(7,15,35,.42);min-width:0}
+.recent-donors__name{min-width:0;overflow-wrap:anywhere;color:#d9f7ff;font-size:13px;font-weight:800}
+.recent-donors__amount{flex:none;color:#ffe39a;font-size:13px;font-weight:950;white-space:nowrap}
+.recent-donors__empty{margin:0;text-align:center;color:#b9c7df;font-size:12px;padding:9px}
+@media(max-width:540px){.recent-donors{padding:14px 12px;border-radius:17px}.recent-donors__title{font-size:13px}.recent-donors__row{padding:9px 10px}.recent-donors__name,.recent-donors__amount{font-size:11.5px}}
+
 footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 
 /* Access / download popup */
@@ -1149,6 +1160,13 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
    <div class="donate-holder">NGUYEN DUC LOI</div>
   </div>
   <button class="donate-copy" id="copyDonateAccount" type="button">Sao chép STK</button>
+ </div>
+</section>
+
+<section class="recent-donors" id="recentDonors" aria-label="Ba người donate gần nhất">
+ <h2 class="recent-donors__title">✨ 3 NGƯỜI DONATE GẦN NHẤT ✨</h2>
+ <div class="recent-donors__list" id="recentDonorsList" aria-live="polite">
+  <p class="recent-donors__empty">Chưa có lượt donate bổ sung.</p>
  </div>
 </section>
 
@@ -1822,29 +1840,56 @@ const femaleNames=[
  // ============================================================
  const additionalDonors=[
   { name: "NGUYEN PHAM THANH TIEN", amount: 35000 },
+  { name: "PHAM VU", amount: 35000 },
+  { name: "DANG QUOC DUY", amount: 35000 },
+
   // { name: "NGUYEN VAN A", amount: 50000 },
   // { name: "TRAN THI B", amount: 35000 },
  ];
 
  const randomAmount=()=>Math.random()<.7?50000:35000;
  const formatAmount=value=>value.toLocaleString("vi-VN")+"đ";
+ const nameKey=name=>String(name||"").normalize("NFC").trim().toLocaleUpperCase("vi").replace(/\s+/g," ");
  const baseDonors=[...maleNames,...femaleNames].map(name=>({name,amount:null}));
- const nameKey=name=>String(name||"").trim().toLocaleUpperCase("vi").replace(/\\s+/g," ");
- const surnameMiddle=name=>nameKey(name).split(" ").slice(0,-1).join(" ");
- const usedSurnameMiddle=new Set(baseDonors.map(item=>surnameMiddle(item.name)));
  const acceptedAdditionalDonors=[];
+ const manualFullNames=new Set();
  additionalDonors.forEach(item=>{
   if(!item||typeof item.name!=="string"||!Number.isFinite(Number(item.amount))||Number(item.amount)<=0)return;
-  const cleanName=item.name.trim().replace(/\\s+/g," ");
+  const cleanName=item.name.normalize("NFC").trim().replace(/\s+/g," ");
   const parts=cleanName.split(" ");
   if(parts.length<3)return;
-  const key=surnameMiddle(cleanName);
-  // Không nhận cặp họ + tên đệm đã có; tên gọi (từ cuối) vẫn được phép trùng.
-  if(usedSurnameMiddle.has(key))return;
-  usedSurnameMiddle.add(key);
+  const key=nameKey(cleanName);
+  // Chỉ loại tên trùng toàn bộ họ + tên đệm + tên; giữ bản bổ sung thủ công.
+  if(manualFullNames.has(key))return;
+  manualFullNames.add(key);
   acceptedAdditionalDonors.push({name:cleanName,amount:Number(item.amount)});
  });
- const donorEntries=[...baseDonors,...acceptedAdditionalDonors];
+ // Tên thêm thủ công được ưu tiên; tên nền trùng toàn bộ sẽ không hiển thị lần hai.
+ const donorEntries=[
+  ...acceptedAdditionalDonors,
+  ...baseDonors.filter(item=>!manualFullNames.has(nameKey(item.name)))
+ ];
+ // additionalDonors được khai báo theo thứ tự cũ -> mới; hiển thị 3 mục cuối theo mới -> cũ.
+ const recentDonorsList=document.getElementById("recentDonorsList");
+ const renderRecentDonors=()=>{
+  if(!recentDonorsList)return;
+  recentDonorsList.replaceChildren();
+  const recent=acceptedAdditionalDonors.slice(-3).reverse();
+  if(!recent.length){
+   const empty=document.createElement("p");
+   empty.className="recent-donors__empty";
+   empty.textContent="Chưa có lượt donate bổ sung.";
+   recentDonorsList.appendChild(empty);
+   return;
+  }
+  recent.forEach(donor=>{
+   const row=document.createElement("div");row.className="recent-donors__row";
+   const name=document.createElement("span");name.className="recent-donors__name";name.textContent=donor.name;
+   const amount=document.createElement("span");amount.className="recent-donors__amount";amount.textContent=formatAmount(donor.amount);
+   row.append(name,amount);recentDonorsList.appendChild(row);
+  });
+ };
+ renderRecentDonors();
  const pickDonor=excluded=>{
   let candidates=donorEntries.filter(item=>item.name!==excluded);
   if(!candidates.length)candidates=donorEntries;
