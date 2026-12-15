@@ -1835,6 +1835,12 @@ const femaleNames=[
  // Có thể để trùng tên gọi; mỗi người nên có họ tên đầy đủ riêng.
  // Danh sách 200 tên minh họa bên trên vẫn được giữ nguyên.
  // ============================================================
+ // ============================================================
+ // BẬT / TẮT KHUNG 3 NGƯỜI DONATE GẦN NHẤT
+ // Chỉ cần sửa giá trị thành "ON" để hiện hoặc "OFF" để ẩn khung.
+ // ============================================================
+ const RECENT_DONORS_DISPLAY = "OFF";
+
  const additionalDonors=[
   { name: "PHAM VU", amount: 35000 },
   { name: "NGUYEN PHAM THANH TIEN", amount: 35000 },
@@ -1869,6 +1875,10 @@ const femaleNames=[
   ...baseDonors.filter(item=>!manualFullNames.has(nameKey(item.name)))
  ];
  // additionalDonors được khai báo theo thứ tự cũ -> mới; hiển thị 3 mục cuối theo mới -> cũ.
+ const recentDonorsSection=document.getElementById("recentDonors");
+ if(recentDonorsSection){
+  recentDonorsSection.hidden=String(RECENT_DONORS_DISPLAY).trim().toUpperCase()!=="ON";
+ }
  const recentDonorsList=document.getElementById("recentDonorsList");
  const renderRecentDonors=()=>{
   if(!recentDonorsList)return;
