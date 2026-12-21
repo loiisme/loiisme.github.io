@@ -1320,9 +1320,24 @@ const THEMES = {
   {name:"THEME_VHOS4_Thường.mtz",desc:"Việt hóa đầy đủ, thêm Âm lịch thanh trạng thái.",rank:"Hạng : A",icon:"👑"}
  ],
  os3: [
-  {name:"THEME_VHPremium_AL_Official.mtz",desc:"Việt hóa đầy đủ nhất, giao diện đẹp, thêm âm lịch thanh trạng thái.",rank:"Hạng : S",icon:"👑"},
-  {name:"THEMEVH_Standard Version.mtz",desc:"Việt hóa đầy đủ, giao diện đẹp.",rank:"Hạng : A",icon:"👑"},
-  {name:"THEMEVH_Bản Tối Giản.mtz",desc:"Việt hóa đầy đủ, giao diện tối giản.",rank:"Hạng : B",icon:"👑"},
+  {
+   name:"THEME_VHPremium_AL_Official.mtz",
+   desc:"Việt hóa đầy đủ nhất, giao diện đẹp, thêm âm lịch thanh trạng thái.",
+   icon:"👑",
+   previews:["os3-premium-standard-preview-1.jpg","os3-premium-standard-preview-2.jpg","os3-premium-standard-preview-3.jpg"]
+  },
+  {
+   name:"THEMEVH_Standard Version.mtz",
+   desc:"Việt hóa đầy đủ, giao diện đẹp.",
+   icon:"👑",
+   previews:["os3-premium-standard-preview-1.jpg","os3-premium-standard-preview-2.jpg","os3-premium-standard-preview-3.jpg"]
+  },
+  {
+   name:"THEMEVH_Bản Tối Giản.mtz",
+   desc:"Việt hóa đầy đủ, giao diện tối giản.",
+   icon:"👑",
+   previews:["os3-toi-gian-preview-1.jpg","os3-toi-gian-preview-2.jpg","os3-toi-gian-preview-3.jpg"]
+  },
  ],
  bonus: [
   {name:"THEME Flow Glass VH",desc:"Giao diện đẹp,Việt hóa đầy đủ,đẹp hơn khi kết hợp với kính lỏng của OS4",icon:"🎁",previews:["theme-moi-1.jpg","theme-moi-2.jpg","theme-moi-3.jpg"]},
@@ -1560,7 +1575,7 @@ document.addEventListener("keydown", e => {
 
 $("#year").textContent = new Date().getFullYear();
 renderList("os4", THEMES.os4, "rank");
-renderList("os3", THEMES.os3, "rank");
+renderList("os3", THEMES.os3, "preview");
 
 renderList("bonus", THEMES.bonus, "preview");
 document.querySelectorAll("[data-tool-download]").forEach(link => {
