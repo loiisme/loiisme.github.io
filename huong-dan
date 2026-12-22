@@ -1,1 +1,103 @@
 
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Hướng dẫn Xiaomi, HyperOS và cài theme MTZ | Lợi Nguyễn Theme</title>
+<meta name="description" content="Hướng dẫn sử dụng theme Xiaomi, tìm hiểu file MTZ, cách áp dụng giao diện và lưu ý khi tùy biến HyperOS, MIUI trên Xiaomi, Redmi và POCO.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loiisme.github.io/huong-dan/">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-LN.png">
+<link rel="apple-touch-icon" href="/favicon-LN.png">
+<meta name="author" content="Lợi Nguyễn Theme">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lợi Nguyễn Theme">
+<meta property="og:url" content="https://loiisme.github.io/huong-dan/">
+<meta property="og:title" content="Hướng dẫn Xiaomi, HyperOS và cài theme MTZ | Lợi Nguyễn Theme">
+<meta property="og:description" content="Hướng dẫn sử dụng theme Xiaomi, tìm hiểu file MTZ, cách áp dụng giao diện và lưu ý khi tùy biến HyperOS, MIUI trên Xiaomi, Redmi và POCO.">
+<meta property="og:image" content="https://loiisme.github.io/share-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hướng dẫn Xiaomi, HyperOS và cài theme MTZ | Lợi Nguyễn Theme">
+<meta name="twitter:description" content="Hướng dẫn sử dụng theme Xiaomi, tìm hiểu file MTZ, cách áp dụng giao diện và lưu ý khi tùy biến HyperOS, MIUI trên Xiaomi, Redmi và POCO.">
+<meta name="twitter:image" content="https://loiisme.github.io/share-banner.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://loiisme.github.io/#website","url":"https://loiisme.github.io/","name":"Lợi Nguyễn Theme","inLanguage":"vi-VN"},{"@type":"WebPage","@id":"https://loiisme.github.io/huong-dan/#webpage","url":"https://loiisme.github.io/huong-dan/","name":"Hướng dẫn Xiaomi, HyperOS và cài theme MTZ | Lợi Nguyễn Theme","description":"Hướng dẫn sử dụng theme Xiaomi, tìm hiểu file MTZ, cách áp dụng giao diện và lưu ý khi tùy biến HyperOS, MIUI trên Xiaomi, Redmi và POCO.","isPartOf":{"@id":"https://loiisme.github.io/#website"},"inLanguage":"vi-VN","breadcrumb":{"@id":"https://loiisme.github.io/huong-dan/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://loiisme.github.io/huong-dan/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://loiisme.github.io/"},{"@type":"ListItem","position":2,"name":"Hướng dẫn Xiaomi & HyperOS","item":"https://loiisme.github.io/huong-dan/"}]}]}</script>
+<style>
+:root{--bg:#0b1020;--panel:#141d34;--line:#354568;--muted:#b8c3dc;--cyan:#29d7e5;--blue:#6578ff;--gold:#ffc857}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#f7f8ff;font:15px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 8% 3%,rgba(113,72,255,.34),transparent 32%),radial-gradient(ellipse at 92% 8%,rgba(0,210,190,.22),transparent 28%),radial-gradient(ellipse at 50% 100%,rgba(239,76,164,.13),transparent 36%),linear-gradient(145deg,#0a1020,#101a32 55%,#111329);min-height:100vh}
+.wrap{width:min(960px,calc(100% - 30px));margin:auto}header{padding:24px 0 12px}.brand{display:inline-flex;align-items:center;gap:10px;padding:7px 18px 7px 8px;border-radius:999px;border:2px solid #25d7e5;background:linear-gradient(105deg,rgba(92,68,214,.55),rgba(24,165,176,.46));box-shadow:0 0 15px #00d8e555,inset 0 0 10px #00d8e522;font-weight:900;letter-spacing:.4px;color:#fff;text-decoration:none}.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid #fff}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 5px}nav a{color:#c8faff;text-decoration:none;padding:7px 12px;border:1px solid #29d7e555;border-radius:999px;background:#101a32aa;font-size:13px;font-weight:750}nav a[aria-current=page]{background:linear-gradient(100deg,#256b83,#4a4ca0);border-color:#9cecff;color:white}
+.hero{padding:28px 0 22px}.eyebrow{display:inline-flex;padding:6px 13px;border-radius:7px;color:#dce7ff;background:#101930;border:1px solid #6e91dc77;border-left:4px solid #38e2d8;font-size:11px;letter-spacing:1.5px;font-weight:850}.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.13;margin:13px 0;color:#fff;text-shadow:0 4px 25px #0007}.hero h1 span{background:linear-gradient(90deg,#4ee7e2,#7da0ff 52%,#d18cff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#c3cde4;max-width:760px;margin:0}
+.panel,.tool-card{margin:15px 0;padding:22px;border:1px solid #354568;border-radius:21px;background:linear-gradient(145deg,#192440f2,#0f172bf2);box-shadow:0 16px 45px #0004,inset 0 1px 0 #ffffff12}.panel h2,.tool-card h2{font-size:21px;line-height:1.3;margin:0 0 10px;color:#fff}.panel h3{font-size:16px;margin:18px 0 5px;color:#eaf2ff}.panel p,.tool-card p{color:#c5d1e8;margin:8px 0}.panel ul,.panel ol{color:#dce6fb;padding-left:22px}.panel li{margin:8px 0}.steps li::marker{color:#43e1df;font-weight:900}.note{padding:11px 13px;border-left:3px solid #ffc857;background:#ffc85712;border-radius:8px;color:#e8dfc9!important;font-size:13px}
+.link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:15px}.link-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid #53638c;border-radius:15px;background:linear-gradient(110deg,#252d57,#214d61);text-decoration:none;color:#f7f8ff;transition:transform .18s,border-color .18s}.link-card:hover{transform:translateY(-2px);border-color:#8c9fff}.link-card strong{font-size:16px}.link-card span:last-child{color:#c5d1e8;font-size:13px}.tag{display:inline-flex;align-self:flex-start;padding:3px 8px;border-radius:99px;border:1px solid #29d7e577;color:#9ff5f3;font-size:10px;letter-spacing:.7px;font-weight:850}
+.tool-card{display:flex;gap:17px;align-items:flex-start}.tool-icon{flex:0 0 54px;height:54px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#5546a7,#167e91);font-size:26px;box-shadow:0 0 18px #29d7e533}.tool-body{min-width:0}.tool-body h2{margin:7px 0}.button{display:inline-flex;align-items:center;justify-content:center;margin-top:9px;padding:10px 17px;border:1px solid #9beaff;border-radius:12px;background:linear-gradient(105deg,#12aeb9,#3978ed 52%,#9850d8);color:white;text-decoration:none;font-weight:850;box-shadow:0 7px 20px #0005}.button:hover{filter:brightness(1.12)}
+.breadcrumb{font-size:12px;color:#aebbd5;margin:8px 0}.breadcrumb a{color:#9ff5f3;text-decoration:none}footer{margin:30px 0 0;padding:18px 0 28px;border-top:1px solid #354568;color:#9eacc9;font-size:13px;text-align:center}
+@media(max-width:560px){.panel,.tool-card{padding:17px;border-radius:17px}.tool-card{gap:12px}.tool-icon{flex-basis:43px;height:43px;font-size:22px}.hero{padding-top:23px}nav{gap:6px}nav a{font-size:12px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.link-card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/" aria-label="Lợi Nguyễn Theme - Trang chủ"><img src="/favicon-LN.png" width="34" height="34" alt="Logo Lợi Nguyễn Theme"><span>Lợi Nguyễn Theme</span></a>
+  <nav aria-label="Điều hướng chính">
+    <a href="/">Trang chủ</a>
+    <a href="/huong-dan/" aria-current="page">Hướng dẫn</a>
+    <a href="/tien-ich/" >Tiện ích</a>
+    <a href="/gioi-thieu/" >Giới thiệu</a>
+  </nav>
+</header>
+<div class="breadcrumb"><a href="/">Trang chủ</a> › Hướng dẫn Xiaomi & HyperOS</div>
+<main>
+<section class="hero">
+  <div class="eyebrow">TRUNG TÂM HƯỚNG DẪN</div>
+  <h1><span>Hướng dẫn Xiaomi & HyperOS</span></h1>
+  <p>Tổng hợp hướng dẫn sử dụng theme, file MTZ và một số lưu ý khi tùy biến giao diện trên điện thoại Xiaomi. Hãy chọn đúng phiên bản hệ điều hành và đọc kỹ thông tin tương thích trước khi thực hiện.</p>
+</section>
+
+<section class="panel">
+  <h2>Hướng dẫn cài theme MTZ trên Xiaomi</h2>
+  <p>File <strong>.mtz</strong> là định dạng gói theme thường được dùng trong hệ sinh thái MIUI/HyperOS. Cách nhập theme có thể khác nhau tùy phiên bản ứng dụng Chủ đề, ROM và chính sách của thiết bị.</p>
+  <ol class="steps">
+    <li>Tải file MTZ từ liên kết được cung cấp trên trang theme và kiểm tra tên, phiên bản tệp.</li>
+    <li>Mở ứng dụng <strong>Chủ đề (Themes)</strong> trên điện thoại.</li>
+    <li>Nếu phiên bản ứng dụng có chức năng nhập theme, tìm mục nhập/import trong phần quản lý theme hoặc trang cá nhân.</li>
+    <li>Chọn file MTZ đã tải về và chờ quá trình nhập hoàn tất.</li>
+    <li>Chọn theme vừa nhập để áp dụng. Nếu giao diện chưa cập nhật đầy đủ, khởi động lại thiết bị rồi kiểm tra lại.</li>
+  </ol>
+  <p class="note"><strong>Lưu ý:</strong> Không phải mọi ROM hoặc phiên bản Themes đều cho phép nhập MTZ. Nếu không thấy chức năng Import, hãy kiểm tra hướng dẫn dành riêng cho ROM/phiên bản của bạn; không nên cài ứng dụng không rõ nguồn gốc hoặc cấp quyền không cần thiết.</p>
+</section>
+<section class="panel">
+  <h2>Trước khi cài theme, hãy kiểm tra</h2>
+  <ul>
+    <li>Phiên bản hệ điều hành: HyperOS hoặc MIUI và số phiên bản cụ thể.</li>
+    <li>ROM đang sử dụng: Global, nội địa Trung Quốc hay ROM tùy chỉnh.</li>
+    <li>Thông tin tương thích và ghi chú riêng trên trang tải theme.</li>
+    <li>Dung lượng lưu trữ còn trống và nguồn tải tệp.</li>
+  </ul>
+</section>
+<section class="panel">
+  <h2>Cách chọn theme phù hợp</h2>
+  <p>Hãy xem ảnh xem trước, đọc mô tả và đối chiếu phiên bản hệ điều hành trước khi tải. Một theme có thể hiển thị khác nhau giữa các dòng máy, độ phân giải màn hình hoặc phiên bản ROM.</p>
+  <div class="link-grid">
+    <a class="link-card" href="/#os4"><span class="tag">HYPEROS 4</span><strong>Theme HyperOS 4</strong><span>Xem danh sách theme trên trang chủ.</span></a>
+    <a class="link-card" href="/#os3"><span class="tag">HYPEROS 3 / 2 / 1</span><strong>Theme các phiên bản khác</strong><span>Kiểm tra lựa chọn theo hệ điều hành.</span></a>
+  </div>
+</section>
+<section class="panel">
+  <h2>Khắc phục sự cố thường gặp</h2>
+  <h3>Không tìm thấy mục nhập MTZ</h3>
+  <p>Giao diện ứng dụng Chủ đề có thể khác theo ROM và phiên bản. Kiểm tra tài liệu hoặc hướng dẫn chính thức tương ứng với thiết bị; không cố cài tệp hệ thống không rõ nguồn.</p>
+  <h3>Theme áp dụng nhưng một số thành phần chưa đổi</h3>
+  <p>Một số thành phần giao diện phụ thuộc phiên bản hệ điều hành hoặc ứng dụng hệ thống. Thử khởi động lại, kiểm tra cập nhật và xem ghi chú tương thích của theme.</p>
+  <h3>Giao diện bị lỗi sau khi áp dụng</h3>
+  <p>Quay lại theme mặc định hoặc một theme ổn định đã dùng trước đó. Nếu lỗi vẫn còn, ghi lại dòng máy, phiên bản HyperOS/MIUI và tên theme để kiểm tra nguyên nhân.</p>
+</section>
+
+</main>
+<footer>© <span id="year">2026</span> Lợi Nguyễn Theme · Xiaomi &amp; HyperOS · <a href="/" style="color:#9ff5f3;text-decoration:none">Trang chủ</a></footer>
+</div>
+</body>
+</html>
