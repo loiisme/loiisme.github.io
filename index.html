@@ -732,6 +732,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
  display:flex;justify-content:center;align-items:center;gap:12px;
  margin:0 auto 15px;width:min(100%,440px);
 }
+.access-donate-amounts .access-donate-amount{flex:1 1 0;min-width:0;padding:10px 8px;}
 .access-donate-amount{
  flex:0 0 auto;min-width:0;min-height:58px;
  display:inline-flex;align-items:center;justify-content:center;
@@ -743,9 +744,10 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 }
 .access-donate-amount--35{background:linear-gradient(135deg,#087eaa,#21c5ce)}
 .access-donate-amount--50{background:linear-gradient(135deg,#c17b18,#f2b83f)}
+.access-donate-amount--100{background:linear-gradient(135deg,#16834b,#36c879)}
 @media(max-width:420px){
  .access-donate-amounts{gap:9px;margin-bottom:13px}
- .access-donate-amount{min-height:52px;padding:9px 22px;border-radius:10px;font-size:22px}
+ .access-donate-amount{min-height:52px;padding:9px 4px;border-radius:10px;font-size:22px}
 }
 .access-actions{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -1344,6 +1346,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 <div aria-label="Mức ủng hộ" class="access-donate-amounts">
 <div class="access-donate-amount access-donate-amount--35">35K</div>
 <div class="access-donate-amount access-donate-amount--50">50K</div>
+<div class="access-donate-amount access-donate-amount--100">100K</div>
 </div>
 <p class="donate-instruction">
 <strong>🎁Mời Cafe xong bạn gửi bill CK qua Facebook hoặc Telegram của mình để nhận quyền truy cập tải file nhé.Cảm ơn bạn rất nhiều vì đã ủng hộ mình❤️</strong>
@@ -1975,7 +1978,15 @@ const femaleNames=[
  const randomAmount=()=>Math.random()<.7?50000:35000;
  const formatAmount=value=>value.toLocaleString("vi-VN")+"đ";
  const nameKey=name=>String(name||"").normalize("NFC").trim().toLocaleUpperCase("vi").replace(/\s+/g," ");
- const baseDonors=[...maleNames,...femaleNames].map(name=>({name,amount:null}));
+ // Phân bổ cố định 15/100 người trong danh sách data có sẵn ở mức 100K.
+ // Các tên được chọn rải đều trong danh sách; additionalDonors do chủ web tự thêm
+ // vẫn giữ nguyên số tiền đã khai báo.
+ const baseDonorNames=[...maleNames,...femaleNames];
+ const hundredKIndexes=new Set(Array.from({length:15},(_,i)=>Math.round((i+0.5)*baseDonorNames.length/15)));
+ const baseDonors=baseDonorNames.map((name,index)=>({
+  name,
+  amount:hundredKIndexes.has(index)?100000:null
+ }));
  const acceptedAdditionalDonors=[];
  const manualFullNames=new Set();
  additionalDonors.forEach(item=>{
