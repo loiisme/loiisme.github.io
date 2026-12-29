@@ -1141,7 +1141,48 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
         {"@type": "Thing", "name": "Theme Việt Hóa Xiaomi"},
         {"@type": "Thing", "name": "HyperOS 4"},
         {"@type": "Thing", "name": "HyperOS 3"},
-        {"@type": "Thing", "name": "Theme MTZ tiếng Việt"},
+        /* Nút tải Gói VIP màu vàng, huy hiệu VIP chuyển động */
+.theme-vip-download-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ min-height:46px;max-width:100%;padding:9px 22px;border-radius:14px;
+ border:1px solid #ffe18a;color:#4b2d00;text-decoration:none;
+ background:linear-gradient(105deg,#ffe58b,#ffbd32 48%,#fff0ad);
+ font:950 15px/1.25 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+ box-shadow:0 7px 20px rgba(0,0,0,.28),0 0 16px rgba(255,190,55,.3),inset 0 1px 0 #fff9;
+ transition:transform .18s ease,filter .18s ease;
+}
+.theme-vip-download-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.theme-vip-download-btn:active{transform:scale(.97)}
+.theme-vip-badge{
+ display:inline-flex;align-items:center;justify-content:center;gap:3px;
+ padding:4px 8px;border-radius:8px;background:linear-gradient(135deg,#6d4300,#b87908);
+ color:#fff3bd;font-size:12px;font-weight:1000;letter-spacing:.5px;
+ animation:vipBadgePulse 1.25s ease-in-out infinite;
+ box-shadow:0 0 10px rgba(255,193,54,.8);
+}
+.theme-vip-sparkle{animation:vipSparkle 1s ease-in-out infinite alternate}
+@keyframes vipBadgePulse{
+ 0%,100%{transform:scale(1);filter:brightness(1);box-shadow:0 0 7px #ffc13b88}
+ 50%{transform:scale(1.09);filter:brightness(1.25);box-shadow:0 0 16px #ffd45dcc}
+}
+@keyframes vipSparkle{from{opacity:.55;transform:rotate(-12deg) scale(.85)}to{opacity:1;transform:rotate(12deg) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){
+ .theme-vip-badge,.theme-vip-sparkle{animation:none}
+}
+
+.access-vip-download{
+ grid-column:1 / -1;grid-row:5;width:100%;box-sizing:border-box;min-height:46px;
+}
+.donate-tier-note{
+ width:min(100%,560px);box-sizing:border-box;margin:-4px auto 15px;padding:10px 13px;
+ border:1px solid rgba(135,211,255,.62);border-radius:12px;
+ background:linear-gradient(125deg,rgba(16,42,78,.82),rgba(23,72,83,.78));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 5px 15px rgba(0,0,0,.16);
+ color:#edf7ff;text-align:left;font-size:13px;line-height:1.6;
+}
+.donate-tier-note p{margin:3px 0}
+.donate-tier-note strong{color:#ffe39a;font-weight:950}
+{"@type": "Thing", "name": "Theme MTZ tiếng Việt"},
         {"@type": "Thing", "name": "Tiện ích Xiaomi"}
       ],
       "primaryImageOfPage": {
@@ -1346,7 +1387,12 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 <div aria-label="Mức ủng hộ" class="access-donate-amounts">
 <div class="access-donate-amount access-donate-amount--35">35K</div>
 <div class="access-donate-amount access-donate-amount--50">50K</div>
-<div class="access-donate-amount access-donate-amount--100">100K</div>
+<div class="access-donate-amount access-donate-amount--100">70K</div>
+</div>
+<div class="donate-tier-note" role="note" aria-label="Thông tin các mức quyền truy cập">
+ <p><strong>35K:</strong> Quyền truy cập có thời hạn</p>
+ <p><strong>50K:</strong> Quyền truy cập vĩnh viễn theo từng OS</p>
+ <p><strong>70K:</strong> Quyền truy cập vĩnh viễn gói VIP, nhận FULL THEME trên Website đang phát hành và các Theme mới được cập nhật trong tương lai.</p>
 </div>
 <p class="donate-instruction">
 <strong>🎁Mời Cafe xong bạn gửi bill CK qua Facebook hoặc Telegram của mình để nhận quyền truy cập tải file nhé.Cảm ơn bạn rất nhiều vì đã ủng hộ mình❤️</strong>
@@ -1382,6 +1428,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 <p class="access-facebook-note">💌 Nhắn tin vào Facebook hoặc Telegram nếu 1 trong 2 bị lỗi.</p>
 <p class="access-download-warning"><span class="donate-emphasis">DONATE trước khi bấm nút TẢI XUỐNG</span><br>để được cấp quyền truy cập.</p>
 <button class="access-download" id="accessDownload" type="button">Tải xuống</button>
+<a class="theme-vip-download-btn access-vip-download" href="https://drive.google.com/drive/folders/1OtUNKBYCg5ZlbU5Gv8B3L2Wy_uVJdkxO" target="_blank" rel="noopener noreferrer"><span class="theme-vip-badge" aria-hidden="true">👑 VIP</span><span>Tải xuống Gói VIP</span><span class="theme-vip-sparkle" aria-hidden="true">✨</span></a>
 </div>
 </section>
 <section aria-label="Thông tin ủng hộ" class="access-support">
@@ -1477,8 +1524,8 @@ const THEMES = {
   {name:"THEME Kính Lỏng Việt Hóa.mtz",desc:"Giao diện kính lỏng đẹp,Việt hóa đầy đủ",icon:"🎁",previews:["kinh-long-1.jpg","kinh-long-2.jpg","kinh-long-3.jpg"]},
   {name:"Theme Dtinh Việt Hóa 4",desc:"Theme dành cho OS4 của tác giả DTinh",icon:"🎁",iconStyle:"extra-1",dtinh:true},
   {name:"Theme Dtinh Việt Hóa 3",desc:"Theme dành cho OS3 của tác giả DTinh.",icon:"🎁",iconStyle:"extra-2",dtinh:true},
-  {name:"Theme Dtinh Hoang Sa",desc:"Theme của tác giả DTinh.",icon:"🎁",iconStyle:"extra-2",dtinh:true},
-  {name:"Theme Dtinh Truong Sa",desc:"Theme của tác giả DTinh.",icon:"🎁",iconStyle:"extra-2",dtinh:true},
+  {name:"Theme Hoang Sa",desc:"Theme của tác giả DTinh.",icon:"🎁",iconStyle:"extra-2",dtinh:true},
+  {name:"Theme Truong Sa",desc:"Theme của tác giả DTinh.",icon:"🎁",iconStyle:"extra-2",dtinh:true},
   {name:"Theme Snow Việt",desc:"Bản Việt Hóa nổi đình đám được nhiều người sử dụng nhất của DTinh.",icon:"🎁",iconStyle:"extra-3",dtinh:true}
  ]
 };
