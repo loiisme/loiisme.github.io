@@ -2047,10 +2047,10 @@ const femaleNames=[
  // Các tên được chọn rải đều trong danh sách; additionalDonors do chủ web tự thêm
  // vẫn giữ nguyên số tiền đã khai báo.
  const baseDonorNames=[...maleNames,...femaleNames];
- const hundredKIndexes=new Set(Array.from({length:15},(_,i)=>Math.round((i+0.5)*baseDonorNames.length/15)));
+ const seventyKIndexes=new Set(Array.from({length:15},(_,i)=>Math.round((i+0.5)*baseDonorNames.length/15)));
  const baseDonors=baseDonorNames.map((name,index)=>({
   name,
-  amount:hundredKIndexes.has(index)?100000:null
+  amount:seventyKIndexes.has(index)?70000:null
  }));
  const acceptedAdditionalDonors=[];
  const manualFullNames=new Set();
