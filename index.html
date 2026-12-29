@@ -1095,6 +1095,56 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
 /* Nội dung SEO bổ sung nằm chung trong khung SEO hiện có */
 .seo-intro h3{margin:17px 0 6px}
 .seo-intro p{line-height:1.75}
+/* Nút tải Gói VIP màu vàng, huy hiệu VIP chuyển động */
+.theme-vip-download-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ min-height:46px;max-width:100%;padding:9px 22px;border-radius:14px;
+ border:1px solid #ffe18a;color:#4b2d00;text-decoration:none;
+ background:linear-gradient(105deg,#ffe58b,#ffbd32 48%,#fff0ad);
+ font:950 15px/1.25 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+ box-shadow:0 7px 20px rgba(0,0,0,.28),0 0 16px rgba(255,190,55,.3),inset 0 1px 0 #fff9;
+ transition:transform .18s ease,filter .18s ease;
+}
+.theme-vip-download-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.theme-vip-download-btn:active{transform:scale(.97)}
+.theme-vip-badge{
+ display:inline-flex;align-items:center;justify-content:center;gap:3px;
+ padding:4px 8px;border-radius:8px;background:linear-gradient(135deg,#6d4300,#b87908);
+ color:#fff3bd;font-size:12px;font-weight:1000;letter-spacing:.5px;
+ animation:vipBadgePulse 1.25s ease-in-out infinite;
+ box-shadow:0 0 10px rgba(255,193,54,.8);
+}
+.theme-vip-sparkle{animation:vipSparkle 1s ease-in-out infinite alternate}
+@keyframes vipBadgePulse{
+ 0%,100%{transform:scale(1);filter:brightness(1);box-shadow:0 0 7px #ffc13b88}
+ 50%{transform:scale(1.09);filter:brightness(1.25);box-shadow:0 0 16px #ffd45dcc}
+}
+@keyframes vipSparkle{from{opacity:.55;transform:rotate(-12deg) scale(.85)}to{opacity:1;transform:rotate(12deg) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){
+ .theme-vip-badge,.theme-vip-sparkle{animation:none}
+}
+
+.access-vip-download{
+ grid-column:1 / -1;grid-row:5;width:100%;box-sizing:border-box;min-height:46px;
+}
+
+
+/* Khung giải thích 3 mức quyền truy cập */
+.donate-tier-note{
+ width:100%;box-sizing:border-box;margin:2px auto 16px;padding:10px 13px;
+ border:1px solid rgba(135,211,255,.62);border-radius:14px;
+ background:linear-gradient(125deg,rgba(16,42,78,.92),rgba(23,72,83,.88));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 15px rgba(0,0,0,.2);
+ color:#edf7ff;text-align:left;font-size:13px;line-height:1.55;
+}
+.donate-tier-note p{display:block;margin:0;padding:8px 2px;}
+.donate-tier-note p+p{border-top:1px solid rgba(190,220,255,.2);}
+.donate-tier-note strong{display:inline-block;min-width:43px;color:#ffe39a;font-weight:950;}
+.access-vip-download{
+ grid-column:1 / -1;grid-row:5;width:100%;min-height:48px;height:48px;
+ box-sizing:border-box;margin-top:2px;
+}
+
 </style>
 <meta content="Lợi Nguyễn Theme chia sẻ theme Việt Hóa Xiaomi cho HyperOS 4, HyperOS 3, HyperOS 2 và HyperOS 1.theme MTZ tiếng Việt và tiện ích hỗ trợ điện thoại Xiaomi." name="description"/>
 <meta content="index,follow,max-image-preview:large" name="robots"/>
@@ -1141,47 +1191,7 @@ footer{text-align:center;padding:8px 0 28px;color:#9aa9c7;font-size:12px}
         {"@type": "Thing", "name": "Theme Việt Hóa Xiaomi"},
         {"@type": "Thing", "name": "HyperOS 4"},
         {"@type": "Thing", "name": "HyperOS 3"},
-        /* Nút tải Gói VIP màu vàng, huy hiệu VIP chuyển động */
-.theme-vip-download-btn{
- display:inline-flex;align-items:center;justify-content:center;gap:10px;
- min-height:46px;max-width:100%;padding:9px 22px;border-radius:14px;
- border:1px solid #ffe18a;color:#4b2d00;text-decoration:none;
- background:linear-gradient(105deg,#ffe58b,#ffbd32 48%,#fff0ad);
- font:950 15px/1.25 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
- box-shadow:0 7px 20px rgba(0,0,0,.28),0 0 16px rgba(255,190,55,.3),inset 0 1px 0 #fff9;
- transition:transform .18s ease,filter .18s ease;
-}
-.theme-vip-download-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
-.theme-vip-download-btn:active{transform:scale(.97)}
-.theme-vip-badge{
- display:inline-flex;align-items:center;justify-content:center;gap:3px;
- padding:4px 8px;border-radius:8px;background:linear-gradient(135deg,#6d4300,#b87908);
- color:#fff3bd;font-size:12px;font-weight:1000;letter-spacing:.5px;
- animation:vipBadgePulse 1.25s ease-in-out infinite;
- box-shadow:0 0 10px rgba(255,193,54,.8);
-}
-.theme-vip-sparkle{animation:vipSparkle 1s ease-in-out infinite alternate}
-@keyframes vipBadgePulse{
- 0%,100%{transform:scale(1);filter:brightness(1);box-shadow:0 0 7px #ffc13b88}
- 50%{transform:scale(1.09);filter:brightness(1.25);box-shadow:0 0 16px #ffd45dcc}
-}
-@keyframes vipSparkle{from{opacity:.55;transform:rotate(-12deg) scale(.85)}to{opacity:1;transform:rotate(12deg) scale(1.15)}}
-@media(prefers-reduced-motion:reduce){
- .theme-vip-badge,.theme-vip-sparkle{animation:none}
-}
-
-.access-vip-download{
- grid-column:1 / -1;grid-row:5;width:100%;box-sizing:border-box;min-height:46px;
-}
-.donate-tier-note{
- width:min(100%,560px);box-sizing:border-box;margin:-4px auto 15px;padding:10px 13px;
- border:1px solid rgba(135,211,255,.62);border-radius:12px;
- background:linear-gradient(125deg,rgba(16,42,78,.82),rgba(23,72,83,.78));
- box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 5px 15px rgba(0,0,0,.16);
- color:#edf7ff;text-align:left;font-size:13px;line-height:1.6;
-}
-.donate-tier-note p{margin:3px 0}
-.donate-tier-note strong{color:#ffe39a;font-weight:950}
+        
 {"@type": "Thing", "name": "Theme MTZ tiếng Việt"},
         {"@type": "Thing", "name": "Tiện ích Xiaomi"}
       ],
