@@ -2089,7 +2089,7 @@ const femaleNames=[
  const setDonorName=(node,donor,previous=false)=>{
   if(!node)return;
   node.replaceChildren();
-  const isVip=Number(donor?.amount)===70000;
+  const isVip=Number(donor?.amount)>=70000;
   if(isVip){
    node.classList.add("donor-vip-name");
    const crown=document.createElement("span");
