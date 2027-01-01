@@ -2052,11 +2052,11 @@ const femaleNames=[
  const randomAmount=()=>Math.random()<.7?50000:35000;
  const formatAmount=value=>value.toLocaleString("vi-VN")+"đ";
  const nameKey=name=>String(name||"").normalize("NFC").trim().toLocaleUpperCase("vi").replace(/\s+/g," ");
- // Phân bổ cố định 15/100 người trong danh sách data có sẵn ở mức 100K.
+ // Phân bổ cố định 30/100 người trong danh sách data có sẵn ở mức 70K.
  // Các tên được chọn rải đều trong danh sách; additionalDonors do chủ web tự thêm
  // vẫn giữ nguyên số tiền đã khai báo.
  const baseDonorNames=[...maleNames,...femaleNames];
- const seventyKIndexes=new Set(Array.from({length:15},(_,i)=>Math.round((i+0.5)*baseDonorNames.length/15)));
+ const seventyKIndexes=new Set(Array.from({length:30},(_,i)=>Math.round((i+0.5)*baseDonorNames.length/30)));
  const baseDonors=baseDonorNames.map((name,index)=>({
   name,
   amount:seventyKIndexes.has(index)?70000:null
